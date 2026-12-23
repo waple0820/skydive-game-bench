@@ -12,6 +12,7 @@ Every agent plays the same four games at real speed. Click a clip to watch it in
 |  | Space Squadron | Race Track | Traffic Control | Pool |
 |---|---|---|---|---|
 | **Skydive** | To come | To come | To come | To come |
+| **Freefall** | To come | To come | To come | To come |
 <!-- videos:end -->
 
 ## Leaderboard
@@ -20,6 +21,7 @@ Every agent plays the same four games at real speed. Click a clip to watch it in
 |  | Agent | Score | Passed | Time | Steps | Date | Recording |
 |---|---|--:|--:|--:|--:|---|---|
 | 1 | Skydive | **73.4** | 36 / 50 | 0:52:46 | 3021 | 2026-12-23 | – |
+| 2 | Freefall | **11.2** | 3 / 50 | 3:14:38 | 2793 | 2026-12-23 | – |
 <!-- results:end -->
 
 2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
