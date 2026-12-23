@@ -6,7 +6,7 @@ python3 build.py --check   fail if index.html was not built from the current src
 import json, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
-JS = ("core.js", "art.js", "games.js", "games2.js", "games3.js", "jig.js", "skins.js")
+JS = ("core.js", "art.js", "games.js", "games2.js", "games3.js", "jig.js", "skins.js", "zh.js")
 
 
 def page():
@@ -23,7 +23,7 @@ def without_results(s):
 def table(zh):
     rows = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "results").glob("*.json")]
     rows.sort(key=lambda d: (-d["run"]["score"], d["run"]["seconds"], d["run"]["steps"]))
-    head = ["", "选手", "总分", "通关", "总用时", "总步数", "日期", "录像"] if zh else ["", "Agent", "Score", "Passed", "Time", "Actions", "Date", "Recording"]
+    head = ["", "选手", "总分", "通关", "总用时", "总步数", "日期", "录像"] if zh else ["", "Agent", "Score", "Passed", "Time", "Steps", "Date", "Recording"]
     out = ["| " + " | ".join(head) + " |", "|---|---|--:|--:|--:|--:|---|---|"]
     for i, d in enumerate(rows, 1):
         r = d["run"]

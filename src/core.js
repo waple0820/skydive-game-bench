@@ -6,6 +6,15 @@
   var COL = ["#d8433f", "#2b66cf", "#f1b52c", "#2a9a60", "#7d4cc4", "#ec7b2d", "#1a9aa6", "#d65497", "#7a5a3c", "#5c6472"];
   var FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace';
 
+  // ---------- language ----------
+  // Everything is written in English here. ZH (zh.js) has the Chinese, keyed by the English text; # stands for any number, in the same order.
+  var lang = "en", LANG_KEY = "game-bench-lang"; try { if (localStorage.getItem(LANG_KEY) === "zh") lang = "zh"; } catch (_) { /* no storage here */ }
+  function T(s) {
+    if (lang === "en" || typeof s !== "string") return s; if (ZH.hasOwnProperty(s)) return ZH[s];
+    var n = [], k = s.replace(/\d+(\.\d+)?/g, function (m) { n.push(m); return "#"; }), i = 0; return ZH.hasOwnProperty(k) ? ZH[k].replace(/#/g, function () { return n[i++]; }) : s;
+  }
+  function F(s) { var a = arguments; return T(s).replace(/\$(\d)/g, function (_, n) { return a[n]; }); } // $1, $2… are filled in after translating
+
   // ---------- helpers ----------
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function int(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
@@ -13,7 +22,7 @@
   function range(n, f) { var o = []; for (var i = 0; i < n; i++) o.push(f ? f(i) : i); return o; }
   function box(x, y, w, h, rad, fill, line, lw) { g.beginPath(); if (rad) g.roundRect(x, y, w, h, rad); else g.rect(x, y, w, h); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = lw || 2; g.stroke(); } }
   function disc(x, y, r, fill, line, lw) { g.beginPath(); g.arc(x, y, r, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = lw || 2; g.stroke(); } }
-  function txt(s, x, y, size, color, align, weight, font) { g.font = (weight || 600) + " " + size + "px " + (font || FONT); g.fillStyle = color || INK; g.textAlign = align || "center"; g.textBaseline = "middle"; g.fillText(s, x, y); }
+  function txt(s, x, y, size, color, align, weight, font) { s = T(s); g.font = (weight || 600) + " " + size + "px " + (font || FONT); g.fillStyle = color || INK; g.textAlign = align || "center"; g.textBaseline = "middle"; g.fillText(s, x, y); }
   function cellAt(x, y, x0, y0, s, c, r) { var i = Math.floor((x - x0) / s), j = Math.floor((y - y0) / s); return i >= 0 && j >= 0 && i < c && j < r ? j * c + i : -1; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function near(x, y, a, b, r) { return Math.hypot(x - a, y - b) <= r; }

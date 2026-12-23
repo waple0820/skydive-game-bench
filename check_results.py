@@ -16,8 +16,8 @@ LEVEL = {"game", "state", "sec", "steps", "miss", "far"}
 def limits():
     """The line-up and the time limit of each game, read from the page's own source."""
     src = (ROOT / "src/engine.js").read_text(encoding="utf-8")
-    out = [(g, int(sec)) for sec, games in re.findall(r'limit: (\d+), about: "[^"]*", games: "([^"]*)"', src) for g in games.split()]
-    return dict(out + [("100 块拼图", 600)])
+    out = [(g, int(sec)) for sec, games in re.findall(r'limit: (\d+), about: "[^"]*", games: "([^"]*)"', src) for g in games.split("|")]
+    return dict(out + [("100-Piece Jigsaw", 600)])
 
 
 def number(v, whole=False):
@@ -57,7 +57,7 @@ def check(path, games):
     if [q["game"] for q in r["levels"]] != list(games):
         return bad + [f"run.levels must list the {len(games)} games in order"]
     if r["seed"] != 1:
-        bad.append("use seed 1 (局面编号 1), so that everyone plays the same openings")
+        bad.append("use seed 1, so that everyone plays the same openings")
     for q in r["levels"]:
         w = q["game"]
         if q["state"] not in ("pass", "giveup", "timeout", "none") or not (number(q["sec"]) and number(q["far"]) and number(q["steps"], True) and number(q["miss"], True)):

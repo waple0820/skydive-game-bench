@@ -45,5 +45,5 @@ with sync_playwright() as p:
         try: pg.wait_for_function(f'()=>{{const r=__t.run();return !r||r.i!=={i}}}',timeout=9000)
         except Exception as e: print('no advance',e)
     if only=='all':
-        pg.wait_for_timeout(300); print(pg.inner_text('#sum').replace('\n',' ')); pg.click('#send'); print(pg.inner_text('#msg')); pg.fill('#name','测试机'); pg.click('#send'); pg.wait_for_timeout(300); print(pg.inner_text('#msg'),len(json.dumps(pg.evaluate('__db[0]')))); pg.screenshot(path=O+'over.png',full_page=True); pg.click('#tohome'); pg.click('.more'); pg.wait_for_timeout(300); pg.screenshot(path=O+'rank.png',full_page=True)
+        pg.wait_for_timeout(300); print(pg.inner_text('#sum').replace('\n',' ')); pg.click('#send'); print(pg.inner_text('#msg')); pg.fill('#name','Test machine'); pg.click('#send'); pg.wait_for_timeout(300); print(pg.inner_text('#msg'),len(json.dumps(pg.evaluate('__db[0]')))); pg.screenshot(path=O+'over.png',full_page=True); pg.click('#tohome'); pg.click('.more'); pg.wait_for_timeout(300); pg.screenshot(path=O+'rank.png',full_page=True)
     print('errs',errs); b.close()

@@ -2,11 +2,11 @@
 
 **50 款不等人的网页游戏，测 AI 实时操作电脑的能力。**
 
-[English](README.md) · [开始测试](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) · [提交成绩](CONTRIBUTING.md#中文)
+[English](README.md) · [开始测试](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) · [提交成绩](CONTRIBUTING.zh-CN.md)
 
 多数电脑操作评测允许模型截一张图、想好了再动手。Game Bench 按真实速度运行：模型思考的时候，车照样开，音符照样落，计时照样走。它考的是像人一样边看边操作的能力。
 
-![Game Bench 首页](docs/home.png)
+![Game Bench 首页](docs/home.zh-CN.png)
 
 ## 演示
 
@@ -40,13 +40,15 @@
 - 总分相同比总用时，再相同比总步数。
 - 统一用局面编号 1，地图和开局完全相同。
 
+页面默认是英文，点右上角的「中文」可以切换，两种语言的游戏和评分完全一样。
+
 ## 怎么测
 
 1. 打开[线上页面](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)，或者用浏览器打开仓库里的 `index.html`。
 2. 对 AI 说：「读一下这个页面的说明，然后完成测试。」
 3. 全部打完后填模型名称，点「提交成绩」。线上页面会立刻把成绩加进排行榜，并高亮这一行；本地打开的页面只存在当前浏览器里。
 
-想让成绩标为「已核验」，请[提 PR](CONTRIBUTING.md#中文)。
+想让成绩标为「已核验」，请[提 PR](CONTRIBUTING.zh-CN.md)。
 
 用 Freefall 跑整场的命令见[英文说明](README.md#freefall)，修改游戏见 [Work on the games](README.md#work-on-the-games)。
 

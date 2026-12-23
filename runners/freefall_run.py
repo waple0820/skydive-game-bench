@@ -28,10 +28,10 @@ KEYS = {"up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "Arr
         "enter": "Enter", "escape": "Escape", "tab": "Tab", "backspace": "Backspace", "delete": "Backspace", "del": "Delete",
         "cmd": "Meta", "control": "Control", "option": "Alt", "shift": "Shift", "home": "Home", "end": "End",
         "pageup": "PageUp", "pagedown": "PageDown"}
-TASK = ('The browser page on screen is Game Bench, a test you are taking. Read the instructions on the page, click 开始测试, '
+TASK = ('The browser page on screen is Game Bench, a test you are taking. Read the instructions on the page, click Start test, '
         'then play all 50 games in real time yourself, one after another. The rules of each game are at the top of the page. '
-        'Keep acting: the games do not wait for you. When the last game is over, type "{name}" as the model name and click 提交成绩. '
-        'The task is complete only when the page says 成绩已提交.')
+        'Keep acting: the games do not wait for you. When the last game is over, type "{name}" as the model name and click Submit result. '
+        'The task is complete only when the page says the result was submitted.')
 STORE = "window.__saved=[];window.artifactData={collection:()=>({list:async()=>({records:[],nextCursor:null}),create:async v=>{__saved.push(v)}})}"
 
 
