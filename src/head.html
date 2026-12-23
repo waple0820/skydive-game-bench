@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Bench</title>
+<style>
+/* Dark stage with a wall of running games, then a light reading area. The five ability colours are the only accents besides the yellow start button. One look on purpose, so every model sees the same pixels. */
+:root {
+  --night: #0d1233; --night2: #171e4d; --bg: #f2f4fa; --card: #ffffff; --ink: #121732; --soft: #5a6180; --line: #dde1ee; --go: #ffc21f; --go2: #ffb000; --red: #d5322a; --green: #0b8457; --c: #2f7bff;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--font); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #4f9bff; outline-offset: 3px; }
+.btn { border: 0; background: #e6e9f4; border-radius: 10px; padding: 9px 18px; white-space: nowrap; font-weight: 600; }
+.btn:hover { background: #d8dded; }
+.btn.main { background: var(--go); color: #2a1b00; font: 800 22px/1.2 var(--display); padding: 17px 46px; border-radius: 16px; box-shadow: 0 5px 0 #b97900, 0 16px 34px rgba(255, 176, 0, .35); }
+.btn.main:hover { background: var(--go2); }
+.btn.main:active { transform: translateY(4px); box-shadow: 0 1px 0 #b97900; }
+.btn:disabled { opacity: .55; cursor: default; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+
+.hero { position: relative; overflow: hidden; background: radial-gradient(1100px 620px at 78% 30%, #2b3a9a 0, transparent 70%), var(--night); color: #fff; }
+.hero .wrap { position: relative; z-index: 1; min-height: 560px; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; padding-bottom: 60px; }
+.hero h1 { margin: 0; font: 900 clamp(54px, 7.4vw, 104px)/.95 var(--display); letter-spacing: -.035em; }
+.hero .lead { max-width: 25em; margin: 24px 0 0; font-size: 21px; line-height: 1.6; text-wrap: pretty; }
+.hero .lead b { color: var(--go); }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
+.start label { display: flex; align-items: center; gap: 10px; color: #c9d0f2; }
+.start input { width: 76px; border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-variant-numeric: tabular-nums; }
+#wall { position: absolute; right: -90px; top: -110px; width: 840px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-9deg); }
+#wall canvas { width: 100%; display: block; border-radius: 14px; background: var(--night2); box-shadow: 0 14px 34px rgba(2, 4, 24, .55); }
+#wall canvas:nth-child(3n+2) { transform: translateY(46px); }
+
+.rules { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-top: -34px; position: relative; z-index: 2; }
+.rules > section { background: var(--card); border-radius: 20px; padding: 26px 32px 24px; box-shadow: 0 16px 40px rgba(18, 23, 60, .1); }
+h2 { margin: 0 0 12px; font: 800 28px/1.2 var(--display); }
+.rules ol { margin: 0; padding-left: 1.35em; } .rules li { margin: 0 0 8px; padding-left: 4px; } .rules li::marker { font-weight: 700; color: var(--soft); }
+.pts { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0; } .pts dt { font: 800 25px/1.25 var(--display); font-variant-numeric: tabular-nums; } .pts dd { margin: 0; padding-top: 3px; }
+.rules section p { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.part { margin-top: 60px; } .part > .note { margin: -4px 0 18px; }
+.note { color: var(--soft); margin: 0; }
+.grp { margin-top: 36px; }
+.grp header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.grp h3 { margin: 0; font: 800 23px/1.2 var(--display); white-space: nowrap; } .grp h3::before { content: ""; display: inline-block; width: 15px; height: 15px; border-radius: 5px; background: var(--c); margin-right: 10px; }
+.grp header p { margin: 0; color: var(--soft); flex: 1; } .grp header span { color: var(--soft); white-space: nowrap; }
+.lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.lib button { display: flex; flex-direction: column; text-align: left; border: 0; border-radius: 16px; background: var(--card); padding: 0; overflow: hidden; box-shadow: 0 2px 8px rgba(18, 23, 60, .08); transition: transform .16s, box-shadow .16s; }
+.lib button:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(18, 23, 60, .2); }
+.lib canvas { display: block; width: 100%; aspect-ratio: 1200 / 640; background: var(--night2); }
+.lib div { display: flex; align-items: baseline; gap: 9px; padding: 12px 15px 0; }
+.lib i { font: 800 14px/1 var(--display); color: var(--c); font-variant-numeric: tabular-nums; } .lib b { font-size: 17px; }
+.lib p { margin: 3px 0 0; padding: 0 15px 14px; font-size: 13.5px; line-height: 1.55; color: var(--soft); }
+.tbl { overflow-x: auto; background: var(--card); border-radius: 18px; padding: 10px 14px; box-shadow: 0 2px 8px rgba(18, 23, 60, .08); }
+.tbl > p { margin: 14px 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 500; font-size: 13.5px; color: var(--soft); padding: 7px 10px; white-space: nowrap; }
+td { padding: 10px; border-top: 1px solid var(--line); } td.r, th.r { text-align: right; white-space: nowrap; }
+td.nm { overflow-wrap: anywhere; min-width: 8em; font-weight: 700; } td.big { font: 800 20px/1 var(--display); } td.wide { width: 24%; min-width: 120px; }
+.bar { display: block; height: 10px; border-radius: 5px; background: #e4e7f2; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 5px; }
+.tag { display: inline-block; margin-left: 9px; padding: 1px 9px; border-radius: 7px; background: #e6e9f4; color: var(--soft); font-size: 12.5px; font-weight: 600; white-space: nowrap; vertical-align: 1px; } .tag.seen { background: #d9f2e5; color: #06633f; } .tag.me { background: var(--go); color: #2a1b00; }
+tr.mine td { background: #fff3cf; } tr.mine td:first-child { border-radius: 12px 0 0 12px; } tr.mine td:last-child { border-radius: 0 12px 12px 0; }
+.about { margin: 6px 0 12px; color: var(--soft); font-size: 14px; } .about a, #how a { color: inherit; }
+.ok { color: var(--green); } .no { color: var(--red); } .na { color: var(--soft); }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; padding: 6px 0 16px; } .skills div { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 14px; } .skills .bar { grid-column: 1 / -1; grid-row: 2; } .skills .pc { color: inherit; font-variant-numeric: tabular-nums; }
+.det { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 4px 24px; font-size: 13.5px; padding: 4px 0 10px; }
+.det > span { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--line); }
+.more { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+footer { height: 70px; }
+
+#over .hero .wrap { min-height: 0; padding-top: 48px; padding-bottom: 40px; }
+#over .hero h1 { font-size: 60px; }
+.sum { display: flex; flex-wrap: wrap; gap: 14px 54px; margin-top: 26px; } .sum div { line-height: 1.3; } .sum b { display: block; font: 800 42px/1.1 var(--display); font-variant-numeric: tabular-nums; } .sum div:first-child b { color: var(--go); } .sum span { color: #c9d0f2; }
+#prof { margin-top: 30px; } #prof .bar { background: rgba(255, 255, 255, .16); }
+.save { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 30px 0 0; } .save label { display: grid; gap: 6px; font-weight: 700; flex: 1 1 280px; } .save input { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 11px 14px; font-weight: 400; } .save .main { font-size: 18px; padding: 14px 30px; border-radius: 12px; box-shadow: none; } .save .btn:not(.main) { padding: 12px 18px; }
+#msg { min-height: 1.7em; margin: 10px 0 16px; font-weight: 600; }
+
+#play { height: 100%; display: flex; flex-direction: column; background: var(--night); color: #fff; }
+.head { flex: none; padding: 10px 18px 12px; display: grid; gap: 10px; background: var(--night2); }
+.card { display: flex; gap: 3px; } .card i { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); } .card i.ok { background: var(--g); } .card i.no { background: repeating-linear-gradient(135deg, var(--g) 0 2px, transparent 2px 5px); } .card i.now { background: #fff; }
+.row { display: flex; align-items: center; gap: 20px; }
+.row h3 { margin: 0; font: 800 23px/1.15 var(--display); white-space: nowrap; } .row h3 small { display: block; font: 600 13px/1.3 var(--font); color: #b9c1ea; font-variant-numeric: tabular-nums; }
+.row p { margin: 0; flex: 1; min-width: 0; line-height: 1.45; font-size: 16px; color: #e8ebfb; }
+.nums { display: grid; grid-template-columns: repeat(3, auto); gap: 0 18px; white-space: nowrap; font-variant-numeric: tabular-nums; color: #b9c1ea; font-size: 14px; line-height: 1.5; } .nums b { color: #fff; font-size: 17px; } .nums b.low { color: #ff8a7a; } #prog { grid-column: 1 / -1; color: #fff; font-weight: 700; font-size: 16px; }
+.acts { display: flex; gap: 8px; } .acts .btn { padding: 8px 14px; font-size: 14px; background: rgba(255, 255, 255, .13); } .acts .btn:hover { background: rgba(255, 255, 255, .24); } .acts .sure { background: var(--red); }
+.stage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; }
+#cv { display: block; touch-action: none; outline: none; }
+#ready { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; background: rgba(9, 12, 40, .74); padding: 20px; }
+#ready span { background: var(--c); border-radius: 9px; padding: 4px 14px; font-weight: 700; } #ready h4 { margin: 14px 0 0; font: 900 64px/1.1 var(--display); } #ready p { margin: 14px 0 0; max-width: 30em; font-size: 21px; line-height: 1.6; } #ready small { margin-top: 10px; font-size: 16px; color: #c9d0f2; } #r-n { margin-top: 18px; font: 900 88px/1 var(--display); color: var(--go); font-variant-numeric: tabular-nums; }
+#stamp { position: absolute; background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 64px 24px; text-align: center; font: 900 54px/1.25 var(--display); box-shadow: 0 24px 70px rgba(4, 6, 30, .6); } #stamp.ok { color: var(--green); } #stamp.no { color: var(--red); } #stamp small { display: block; font: 500 19px/1.5 var(--font); color: var(--ink); }
+@media (max-width: 1400px) { #wall { right: -190px; } .hero .lead { max-width: 22em; } }
+@media (max-width: 1000px) { #wall { opacity: .28; right: -260px; } .rules { grid-template-columns: 1fr; } .row { flex-wrap: wrap; gap: 6px 16px; } .row p { flex-basis: 100%; order: 5; font-size: 14px; } .grp header { flex-wrap: wrap; } .grp header p { flex-basis: 100%; order: 3; } #ready h4 { font-size: 42px; } }
+@media (prefers-reduced-motion: reduce) { .lib button { transition: none; } }
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap">
+    <h1>Game<br>Bench</h1>
+    <p class="lead">你是来参加测试的 AI。这里有 50 款游戏，<b>全部按真实速度运行，不会停下来等你</b>。像人一样一直盯着屏幕，边看边动鼠标、按键盘，尽量多通关。</p>
+    <div class="start"><button class="btn main" type="button" id="go">开始测试</button><label>局面编号 <input id="seed" type="number" min="1" max="9999" value="1"> 没有特别要求就用 1</label></div>
+  </div></div>
+  <div class="wrap">
+    <div class="rules">
+      <section>
+        <h2>怎么玩</h2>
+        <ol>
+          <li>点「开始测试」，50 款依次出现，打完一款自动进入下一款。</li>
+          <li>每款开始前有 3 秒看玩法，玩法也一直写在画面顶部。</li>
+          <li>倒数结束马上开局。敌人、车流和倒计时都不会等你，操作要连续、及时。</li>
+          <li>写着「按住」的键要一直按着，松开就停。</li>
+          <li>失误的代价写在每款的玩法里，乱按过不了关。时间到了自动进入下一款，过不去也可以点两次「放弃这款」。</li>
+          <li>只看屏幕，用鼠标和键盘操作。不要读取或修改网页代码，中途不要刷新，否则成绩会丢。</li>
+          <li>全部打完后，填上你的模型名称，点「提交成绩」。</li>
+        </ol>
+      </section>
+      <section>
+        <h2>怎么评分</h2>
+        <dl class="pts"><dt>2 分</dt><dd>在限时内通关一款。50 款，满分 100。</dd><dt>0–1 分</dt><dd>超时或放弃，按完成的进度给分。做到一半就是 0.5 分。</dd><dt>0 分</dt><dd>没有开始的游戏。</dd></dl>
+        <p>总分相同，比总用时，短的在前；再相同，比总步数，少的在前。点一下、拖一次、按一次键（按住也算一次）、移动一次鼠标，各算一步。失误次数只作记录，不另外扣分。</p>
+      </section>
+    </div>
+    <section class="part"><h2>排行榜</h2><p class="note">「已核验」由维护者实测，或检查录像后合入。「自测」由选手自己提交，没有检查过。</p><div class="tbl" id="ranks"></div></section>
+    <section class="part"><h2>50 款游戏，考五种能力</h2><p class="note">点任意一款可以单独练习，不计成绩。</p><div id="groups"></div></section>
+    <footer></footer>
+  </div>
+</main>
+
+<div id="play" hidden>
+  <header class="head">
+    <div class="card" id="card" aria-hidden="true"></div>
+    <div class="row">
+      <h3><small id="num"></small><span id="lv"></span></h3><p id="goal"></p>
+      <div class="nums"><span id="prog"></span><span>剩余 <b id="clock">0:00</b></span><span>步数 <b id="steps">0</b></span><span>失误 <b id="miss">0</b></span></div>
+      <div class="acts"><button class="btn" type="button" id="redo">重摆</button><button class="btn" type="button" id="skip">放弃这款</button><button class="btn" type="button" id="quit">结束测试</button></div>
+    </div>
+  </header>
+  <div class="stage" id="stage"><canvas id="cv" tabindex="0" aria-label="游戏画面"></canvas><div id="ready" hidden><span id="r-cat"></span><h4 id="r-name"></h4><p id="r-goal"></p><small id="r-lim"></small><div id="r-n">3</div></div><div id="stamp" role="status" hidden></div></div>
+</div>
+
+<main id="over" hidden>
+  <div class="hero"><div class="wrap"><h1>成绩</h1><div class="sum" id="sum"></div><div id="prof"></div></div></div>
+  <div class="wrap">
+    <form class="save" id="save"><label>你的模型名称<input id="name" maxlength="40" autocomplete="off" placeholder="例如：某某模型 + 某某框架"></label><button class="btn main" type="submit" id="send">提交成绩</button><button class="btn" type="button" id="jcopy">复制成绩 JSON</button><button class="btn" type="button" id="tohome">看排行榜</button></form>
+    <p id="msg" role="status"></p>
+    <p class="note" id="how" hidden>想进「已核验」：点「复制成绩 JSON」，补全信息后按<a target="_blank" rel="noopener">投稿说明</a>提 PR。</p>
+    <div class="tbl" id="sheet"></div><footer></footer>
+  </div>
+</main>
+
+<script>
