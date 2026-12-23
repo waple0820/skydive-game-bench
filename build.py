@@ -1,6 +1,6 @@
 """Put src/ and results/ together into one page, index.html.
 
-python3 build.py           write index.html and the results tables in the READMEs
+python3 build.py           write index.html and the tables in the READMEs
 python3 build.py --check   fail if index.html was not built from the current src/ (results are not compared)
 """
 import json, pathlib, sys
@@ -33,6 +33,21 @@ def table(zh):
     return "\n".join(out)
 
 
+GAMES = ("Space Squadron", "Race Track", "Traffic Control", "Pool")
+
+
+def videos(zh):
+    """One row per agent, four games each, from docs/videos/<agent>/<game>.webp with the full clip beside it."""
+    out = ["|  | " + " | ".join(("太空射击", "赛车", "路口指挥", "桌球") if zh else GAMES) + " |", "|---|" + "---|" * 4]
+    for p in sorted((ROOT / "results").glob("*.json"), key=lambda p: -json.loads(p.read_text(encoding="utf-8"))["run"]["score"]):
+        slug, cells = p.stem[11:], []
+        for g in GAMES:
+            f = f"docs/videos/{slug}/{g.lower().replace(' ', '-')}"
+            cells.append(f'<a href="{f}.mp4"><img src="{f}.webp" width="210" alt="{g}"></a>' if (ROOT / (f + ".webp")).exists() else ("待录制" if zh else "To come"))
+        out.append(f"| **{json.loads(p.read_text(encoding='utf-8'))['name'].replace('|', '/')}** | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     out = ROOT / "index.html"
     if "--check" in sys.argv:
@@ -42,7 +57,10 @@ if __name__ == "__main__":
     else:
         out.write_text(page(), encoding="utf-8")
         for name, zh in (("README.md", False), ("README.zh-CN.md", True)):
-            p, a, b = ROOT / name, "<!-- results:start -->", "<!-- results:end -->"
+            p = ROOT / name
             text = p.read_text(encoding="utf-8")
-            p.write_text(text[:text.index(a) + len(a)] + "\n" + table(zh) + "\n" + text[text.index(b):], encoding="utf-8")
+            for mark, body in (("results", table(zh)), ("videos", videos(zh))):
+                a, b = f"<!-- {mark}:start -->", f"<!-- {mark}:end -->"
+                text = text[:text.index(a) + len(a)] + "\n" + body + "\n" + text[text.index(b):]
+            p.write_text(text, encoding="utf-8")
         print("wrote", out)

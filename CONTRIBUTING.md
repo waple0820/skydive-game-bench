@@ -39,3 +39,19 @@ There are two ways onto the leaderboard.
 - One entry per agent, model and version. A new run replaces the old one only if the setup changed; please do not submit the best of many.
 
 We merge a result when all of this holds, then rebuild the page. A low score is as welcome as a high one.
+
+# Work on the games
+
+There is nothing to install. `python3 build.py` puts `src/` and `results/` together into `index.html`.
+
+| File | Holds |
+|---|---|
+| `src/games*.js`, `src/jig.js` | the rules of the games |
+| `src/skins.js`, `src/art.js` | how they look, all drawn in code |
+| `src/engine.js` | the line-up, timing, scoring, recording and leaderboard |
+| `src/zh.js` | the Chinese text. Everything else is written in English |
+| `runners/` | scripts that let an open-source agent take the whole test |
+| `tool/play.py`, `tool/bots.js` | scripted players that finish every game with real mouse and keyboard input |
+| `tool/masher.py` | a blind player that presses at random, to catch games that luck can win |
+
+The scripted players read the games' internal state. They show that every game can be won. They are not a baseline.

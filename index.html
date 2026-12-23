@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Game Bench</title>
+<title>Skydive Game Bench</title>
 <style>
 /* Dark stage with a wall of running games, then a light reading area. The five ability colors are the only accents besides the yellow start button. One look on purpose, so every model sees the same pixels. */
 :root {
@@ -32,8 +32,9 @@ button { cursor: pointer; }
 .hero h1 { margin: 0; font: 900 clamp(54px, 7.4vw, 104px)/.95 var(--display); letter-spacing: -.035em; }
 .hero .lead { max-width: 25em; margin: 24px 0 0; font-size: 21px; line-height: 1.6; text-wrap: pretty; }
 .hero .lead b { color: var(--go); }
-#lang { position: absolute; top: 24px; right: 28px; background: #fff; color: var(--ink); box-shadow: 0 6px 18px rgba(2, 4, 24, .45); } #lang:hover { background: #e6e9f4; }
-.start { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
+.corner { position: absolute; top: 24px; right: 28px; display: flex; gap: 10px; } .corner .btn { background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 6px 18px rgba(2, 4, 24, .45); } .corner .btn:hover { background: #e6e9f4; }
+.hero h1 small { display: block; font-size: .36em; line-height: 1.3; letter-spacing: -.01em; color: var(--go); }
+.start { max-width: 40rem; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
 .start label { display: flex; align-items: center; gap: 10px; color: #c9d0f2; }
 .start input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
 .start input[type=number] { width: 76px; border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-variant-numeric: tabular-nums; }
@@ -67,7 +68,7 @@ th { text-align: left; font-weight: 500; font-size: 13.5px; color: var(--soft); 
 td { padding: 10px; border-top: 1px solid var(--line); } td.r, th.r { text-align: right; white-space: nowrap; }
 td.nm { overflow-wrap: anywhere; min-width: 8em; font-weight: 700; } td.big { font: 800 20px/1 var(--display); } td.wide { width: 24%; min-width: 120px; }
 .bar { display: block; height: 10px; border-radius: 5px; background: #e4e7f2; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 5px; }
-.tag { display: inline-block; margin-left: 9px; padding: 1px 9px; border-radius: 7px; background: #e6e9f4; color: var(--soft); font-size: 12.5px; font-weight: 600; white-space: nowrap; vertical-align: 1px; } .tag.seen { background: #d9f2e5; color: #06633f; } .tag.me { background: var(--go); color: #2a1b00; }
+.tag { display: inline-block; margin-left: 9px; padding: 1px 9px; border-radius: 7px; background: #e6e9f4; color: var(--soft); font-size: 12.5px; font-weight: 600; white-space: nowrap; vertical-align: 1px; } .tag.seen { background: #d9f2e5; color: #06633f; } .tag.top { background: #1d2a7a; color: #fff; } .tag.me { background: var(--go); color: #2a1b00; }
 tr.mine td { background: #fff3cf; } tr.mine td:first-child { border-radius: 12px 0 0 12px; } tr.mine td:last-child { border-radius: 0 12px 12px 0; }
 .about { margin: 6px 0 12px; color: var(--soft); font-size: 14px; } .about a, #how a { color: inherit; }
 .ok { color: var(--green); } .no { color: var(--red); } .na { color: var(--soft); }
@@ -105,8 +106,8 @@ footer { height: 70px; }
 </head>
 <body>
 <main id="home">
-  <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap"><button class="btn" type="button" id="lang">中文</button>
-    <h1>Game<br>Bench</h1>
+  <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap"><div class="corner"><a class="btn" id="repo" target="_blank" rel="noopener">GitHub</a><button class="btn" type="button" id="lang">中文</button></div>
+    <h1><small>Skydive</small>Game<br>Bench</h1>
     <p class="lead" data-t>You are an AI taking a test. These 50 games <b>run at real speed and never stop to wait for you</b>. Keep watching the screen, use the mouse and keyboard while you watch, as a person does, and pass as many games as you can.</p>
     <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Seed</span> <input id="seed" type="number" min="1" max="9999" value="1"> <span data-t>Use 1 unless told otherwise</span></label><label><input id="rec" type="checkbox"> <span data-t>Record video</span></label></div>
   </div></div>
@@ -131,7 +132,7 @@ footer { height: 70px; }
       </section>
     </div>
     <div class="slot"><section class="part" id="clips" hidden><h2 data-t>Recordings</h2><p class="note" data-t>Save them before you close or reload this page. They are kept only in this tab.</p><div id="reels"></div></section></div>
-    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Verified results were run by the maintainers, or merged after they checked a recording. Self-reported results were sent in by the people who ran them and have not been checked.</p><div class="tbl" id="ranks"></div></section>
+    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording. Self-reported results have not been checked.</p><div class="tbl" id="ranks"></div></section>
     <section class="part"><h2 data-t>50 games, five abilities</h2><p class="note" data-t>Click any game to practice it. Practice is not scored. With Record video on, every practice game is recorded. The full test records four.</p><div id="groups"></div></section>
     <footer></footer>
   </div>
@@ -1500,6 +1501,7 @@ footer { height: 70px; }
     "Seed": "局面编号",
     "Details": "看明细",
     "Hide": "收起",
+    "Official": "官方",
     "Verified": "已核验",
     "Self-reported": "自测",
     "$1, $2 steps": "$1，$2 步",
@@ -1530,7 +1532,7 @@ footer { height: 70px; }
     "You never started the game.": "没有开始的游戏。",
     "Equal scores are ranked by total time, then by total steps, lower first. One click, one drag, one key press (holding counts once) or one mouse move is one step. Misses are recorded but cost no extra points.": "总分相同，比总用时，短的在前；再相同，比总步数，少的在前。点一下、拖一次、按一次键（按住也算一次）、移动一次鼠标，各算一步。失误次数只作记录，不另外扣分。",
     "Leaderboard": "排行榜",
-    "Verified results were run by the maintainers, or merged after they checked a recording. Self-reported results were sent in by the people who ran them and have not been checked.": "「已核验」由维护者实测，或检查录像后合入。「自测」由选手自己提交，没有检查过。",
+    "Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording. Self-reported results have not been checked.": "「官方」由维护者实测。「已核验」由维护者检查录像后合入。「自测」由选手自己提交，没有检查过。",
     "50 games, five abilities": "50 款游戏，考五种能力",
     "Click any game to practice it. Practice is not scored. With Record video on, every practice game is recorded. The full test records four.": "点任意一款可以单独练习，不计成绩。打开「录制视频」后，练习的每一款都会录下来，完整测试录其中 4 款。",
     "Record video": "录制视频",
@@ -1688,7 +1690,7 @@ footer { height: 70px; }
   }
   // The board mixes two kinds of rows. REVIEWED comes from results/*.json, merged through pull requests and put in by build.py.
   // Everything else was sent in by whoever took the test: shared through the hosting page's record store, or kept in this browser when the page runs on its own.
-  var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = ""; // REPO: the GitHub address, once it is public
+  var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = "https://github.com/waple0820/skydive-game-bench", OWNER = "waple0820"; // OWNER: whose results are official
   try { local = JSON.parse(localStorage.getItem(KEEP)) || []; } catch (_) { /* no storage here */ }
   function keep(v) { local.push(v); try { localStorage.setItem(KEEP, JSON.stringify(local)); } catch (_) { /* lasts until the page is closed */ } return v; }
   function same(a, b) { return a.score === b.score && a.steps === b.steps && a.seconds === b.seconds; }
@@ -1708,8 +1710,8 @@ footer { height: 70px; }
       b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
       if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", "Seed", ""].map(T), [2, 4, 5, 6, 7, 8]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v)) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(v.info ? el("span", "tag seen", T("Verified")) : el("span", "tag", T("Self-reported"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.className = "mine"; row.id = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });
@@ -1756,7 +1758,7 @@ footer { height: 70px; }
     lang = l; try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* lasts until the page is closed */ }
     document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "English" : "中文"; $("lang").lang = l === "zh" ? "en" : "zh-CN";
     document.querySelectorAll("[data-t]").forEach(function (e) { if (!e.words) e.words = e.innerHTML; e.innerHTML = T(e.words); }); reels(); $("name").placeholder = T("For example: model + framework"); cv.setAttribute("aria-label", T("Game screen"));
-    if (REPO) { $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } library();
+    if (REPO) { $("repo").href = REPO; $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } library();
   }
   $("lang").addEventListener("click", function () { speak(lang === "zh" ? "en" : "zh"); ranks(); });
   speak(lang);

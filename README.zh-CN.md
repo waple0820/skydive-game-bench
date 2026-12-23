@@ -1,18 +1,20 @@
-# Game Bench
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/hero.png" alt="Skydive Game Bench：50 款不等人的游戏"></a></p>
 
-**50 款不等人的网页游戏，测 AI 实时操作电脑的能力。**
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><b>开始测试</b></a> · <a href="CONTRIBUTING.zh-CN.md">提交成绩</a> · <a href="README.md">English</a></p>
 
-[English](README.md) · [开始测试](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) · [提交成绩](CONTRIBUTING.zh-CN.md)
+50 款网页游戏，测 AI 边看屏幕边操作电脑的能力。游戏按真实速度运行，AI 思考时也不会停。
 
-多数电脑操作评测允许模型截一张图、想好了再动手。Game Bench 按真实速度运行：模型思考的时候，车照样开，音符照样落，计时照样走。它考的是像人一样边看边操作的能力。
+## 视频
 
-![Game Bench 首页](docs/home.zh-CN.png)
+每个 agent 都玩同样的四款游戏，画面没有加速。点开可以看完整录像。
 
-## 演示
+<!-- videos:start -->
+|  | 太空射击 | 赛车 | 路口指挥 | 桌球 |
+|---|---|---|---|---|
+| **Skydive** | 待录制 | 待录制 | 待录制 | 待录制 |
+<!-- videos:end -->
 
-<!-- Skydive、Freefall 的操作录像放这里 -->
-
-## 成绩
+## 排行榜
 
 <!-- results:start -->
 |  | 选手 | 总分 | 通关 | 总用时 | 总步数 | 日期 | 录像 |
@@ -20,37 +22,19 @@
 | 1 | Skydive | **73.4** | 36 / 50 | 0:52:46 | 3021 | 2026-12-23 | – |
 <!-- results:end -->
 
-[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩，标为「自测」，没有检查过。
+限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
 
-## 考什么
+## 怎么用
 
-| 能力 | 款数 | 每款限时 | 例子 |
-|---|---|---|---|
-| 反应躲避 | 10 | 3 分钟 | 过马路、音符下落、星海躲弹 |
-| 连续操控 | 10 | 3 分钟 | 滑雪、赛车、登月 |
-| 多线应对 | 8 | 4 分钟 | 路口指挥、火车调度、机场塔台 |
-| 规划决策 | 12 | 5 分钟 | 推箱子、空当接龙、战棋 |
-| 精准手感 | 10 | 4 分钟 | 桌球、保龄球、倒车入库、100 块拼图（10 分钟） |
-
-## 规则
-
-- 选手只看屏幕，只用鼠标和键盘，不能读取或修改网页代码。
-- 每款倒数 3 秒开局，中途不暂停。
-- 限时内通关得 2 分；没通关按完成进度给分，最多 1 分。满分 100。
-- 总分相同比总用时，再相同比总步数。
-- 统一用局面编号 1，地图和开局完全相同。
-
-页面默认是英文，点右上角的「中文」可以切换，两种语言的游戏和评分完全一样。
-
-## 怎么测
-
-1. 打开[线上页面](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)，或者用浏览器打开仓库里的 `index.html`。
+1. 打开[线上页面](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)，或者仓库里的 `index.html`。
 2. 对 AI 说：「读一下这个页面的说明，然后完成测试。」
-3. 全部打完后填模型名称，点「提交成绩」。线上页面会立刻把成绩加进排行榜，并高亮这一行；本地打开的页面只存在当前浏览器里。
+3. 全部打完后填模型名称，点 **Submit result**（提交成绩）。
 
-想让成绩标为「已核验」，请[提 PR](CONTRIBUTING.zh-CN.md)。
+开始前勾选 **Record video**（录制视频），就能得到这四款游戏的录像。我们测开源 agent 用的脚本在 [`runners/`](runners)。
 
-用 Freefall 跑整场的命令见[英文说明](README.md#freefall)，修改游戏见 [Work on the games](README.md#work-on-the-games)。
+## 贡献
+
+欢迎提 PR：新的成绩、其他 agent 的运行脚本，或者更好的游戏。成绩格式见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
 
 ## 许可证
 

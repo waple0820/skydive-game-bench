@@ -140,7 +140,7 @@
   }
   // The board mixes two kinds of rows. REVIEWED comes from results/*.json, merged through pull requests and put in by build.py.
   // Everything else was sent in by whoever took the test: shared through the hosting page's record store, or kept in this browser when the page runs on its own.
-  var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = ""; // REPO: the GitHub address, once it is public
+  var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = "https://github.com/waple0820/skydive-game-bench", OWNER = "waple0820"; // OWNER: whose results are official
   try { local = JSON.parse(localStorage.getItem(KEEP)) || []; } catch (_) { /* no storage here */ }
   function keep(v) { local.push(v); try { localStorage.setItem(KEEP, JSON.stringify(local)); } catch (_) { /* lasts until the page is closed */ } return v; }
   function same(a, b) { return a.score === b.score && a.steps === b.steps && a.seconds === b.seconds; }
@@ -160,8 +160,8 @@
       b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
       if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", "Seed", ""].map(T), [2, 4, 5, 6, 7, 8]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v)) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(v.info ? el("span", "tag seen", T("Verified")) : el("span", "tag", T("Self-reported"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.className = "mine"; row.id = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });
@@ -208,7 +208,7 @@
     lang = l; try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* lasts until the page is closed */ }
     document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "English" : "中文"; $("lang").lang = l === "zh" ? "en" : "zh-CN";
     document.querySelectorAll("[data-t]").forEach(function (e) { if (!e.words) e.words = e.innerHTML; e.innerHTML = T(e.words); }); reels(); $("name").placeholder = T("For example: model + framework"); cv.setAttribute("aria-label", T("Game screen"));
-    if (REPO) { $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } library();
+    if (REPO) { $("repo").href = REPO; $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } library();
   }
   $("lang").addEventListener("click", function () { speak(lang === "zh" ? "en" : "zh"); ranks(); });
   speak(lang);

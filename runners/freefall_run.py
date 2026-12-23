@@ -1,4 +1,4 @@
-"""Play the whole of Game Bench with an unmodified Freefall and save the record it submits.
+"""Play the whole of Skydive Game Bench with an unmodified Freefall and save the record it submits.
 
     uv pip install playwright "freefall @ git+https://github.com/walidboulanouar/freefall.git@v0.3.0"
     OPENAI_API_KEY=... python runners/freefall_run.py --out out/freefall
@@ -28,7 +28,7 @@ KEYS = {"up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "Arr
         "enter": "Enter", "escape": "Escape", "tab": "Tab", "backspace": "Backspace", "delete": "Backspace", "del": "Delete",
         "cmd": "Meta", "control": "Control", "option": "Alt", "shift": "Shift", "home": "Home", "end": "End",
         "pageup": "PageUp", "pagedown": "PageDown"}
-TASK = ('The browser page on screen is Game Bench, a test you are taking. Read the instructions on the page, click Start test, '
+TASK = ('The browser page on screen is Skydive Game Bench, a test you are taking. Read the instructions on the page, click Start test, '
         'then play all 50 games in real time yourself, one after another. The rules of each game are at the top of the page. '
         'Keep acting: the games do not wait for you. When the last game is over, type "{name}" as the model name and click Submit result. '
         'The task is complete only when the page says the result was submitted.')
