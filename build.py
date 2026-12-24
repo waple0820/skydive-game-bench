@@ -22,9 +22,13 @@ def without_results(s):
 
 # ---------- the README's pictures ----------
 # GitHub allows no styling, so the cards and the chart are SVG files in docs/cards and docs/leaderboard.svg.
-LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive",
+LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Glide": "https://github.com/lexmount/glide", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive",
          "Open Skydive": "https://github.com/Anil-matcha/open-skydive", "NanoSkydive": "https://github.com/TianyuCodings/NanoSkydive",
          "Opensky": "https://github.com/saadkamal/opensky"}
+# The model each agent uses, and whose choice it was: built in, the project's own default, or ours where the project names none.
+MODELS = {"Skydive": ("", "built-in model"), "Glide": ("gpt-realtime-2.1", "built in"), "NanoSkydive": ("gpt-6.1-terra", "project default"), "Opensky": ("gpt-6.1-terra", "project default"),
+          "Freefall": ("gpt-6-luna", "project default"), "Open Skydive": ("gpt-6-luna", "project default"), "DeskDive": ("deepseek-v4.1-flash-1214", "our default"), "MiniSkydive": ("deepseek-v4.1-flash-1214", "our default")}
+ZH = {"built-in model": "产品自带模型", "built in": "产品自带", "project default": "项目默认", "our default": "我们的默认模型"}
 SOON = ()  # shown before they have a result
 FONT = "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Segoe UI',system-ui,sans-serif"
 esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -108,6 +112,15 @@ def board():
     return f'<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="{alt}"></a></p>'
 
 
+def models(zh):
+    """One line for each agent, in the order of the leaderboard."""
+    out = []
+    for name in dict.fromkeys(agent(d) for d in results()):
+        model, whose = MODELS[name]
+        out.append(f"- [{name}]({LINKS[name]}){'：' if zh else ': '}" + (f"`{model}`{'，' if zh else ', '}" if model else "") + (ZH[whose] if zh else whose))
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     out = ROOT / "index.html"
     if "--check" in sys.argv:
@@ -120,7 +133,7 @@ if __name__ == "__main__":
         for name in ("README.md", "README.zh-CN.md"):
             p = ROOT / name
             text = p.read_text(encoding="utf-8")
-            for mark, body in parts:
+            for mark, body in (*parts, ("models", models("zh" in name))):
                 a, b = f"<!-- {mark}:start -->", f"<!-- {mark}:end -->"
                 text = text[:text.index(a) + len(a)] + "\n" + body + "\n" + text[text.index(b):]
             p.write_text(text, encoding="utf-8")

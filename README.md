@@ -9,7 +9,7 @@
 One win and one loss for each agent, at real speed. An agent that never won has two losses. Click a clip to watch the whole game.
 
 <!-- videos:start -->
-<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <img src="docs/cards/glide.svg" width="49%" align="top" alt="Glide"><br><a href="docs/videos/skydive/win-pool.mp4"><img src="docs/videos/skydive/win-pool.webp" width="24.5%" align="top" alt="Skydive, win: Pool"></a><a href="docs/videos/skydive/lose-tank-battle.mp4"><img src="docs/videos/skydive/lose-tank-battle.webp" width="24.5%" align="top" alt="Skydive, lose: Tank Battle"></a> <a href="docs/videos/glide/win-traffic-control.mp4"><img src="docs/videos/glide/win-traffic-control.webp" width="24.5%" align="top" alt="Glide, win: Traffic Control"></a><a href="docs/videos/glide/lose-race-track.mp4"><img src="docs/videos/glide/lose-race-track.webp" width="24.5%" align="top" alt="Glide, lose: Race Track"></a></p>
+<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <a href="https://github.com/lexmount/glide"><img src="docs/cards/glide.svg" width="49%" align="top" alt="Glide"></a><br><a href="docs/videos/skydive/win-pool.mp4"><img src="docs/videos/skydive/win-pool.webp" width="24.5%" align="top" alt="Skydive, win: Pool"></a><a href="docs/videos/skydive/lose-tank-battle.mp4"><img src="docs/videos/skydive/lose-tank-battle.webp" width="24.5%" align="top" alt="Skydive, lose: Tank Battle"></a> <a href="docs/videos/glide/win-traffic-control.mp4"><img src="docs/videos/glide/win-traffic-control.webp" width="24.5%" align="top" alt="Glide, win: Traffic Control"></a><a href="docs/videos/glide/lose-race-track.mp4"><img src="docs/videos/glide/lose-race-track.webp" width="24.5%" align="top" alt="Glide, lose: Race Track"></a></p>
 
 <p align="center"><a href="https://github.com/TianyuCodings/NanoSkydive"><img src="docs/cards/nanoskydive.svg" width="49%" align="top" alt="NanoSkydive"></a> <a href="https://github.com/saadkamal/opensky"><img src="docs/cards/opensky.svg" width="49%" align="top" alt="Opensky"></a><br><a href="docs/videos/nanoskydive/win-car-escape.mp4"><img src="docs/videos/nanoskydive/win-car-escape.webp" width="24.5%" align="top" alt="NanoSkydive, win: Car Escape"></a><a href="docs/videos/nanoskydive/lose-brick-breaker.mp4"><img src="docs/videos/nanoskydive/lose-brick-breaker.webp" width="24.5%" align="top" alt="NanoSkydive, lose: Brick Breaker"></a> <a href="docs/videos/opensky/win-space-squadron.mp4"><img src="docs/videos/opensky/win-space-squadron.webp" width="24.5%" align="top" alt="Opensky, win: Space Squadron"></a><a href="docs/videos/opensky/lose-table-tennis.mp4"><img src="docs/videos/opensky/lose-table-tennis.webp" width="24.5%" align="top" alt="Opensky, lose: Table Tennis"></a></p>
 
@@ -24,12 +24,16 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 <p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; NanoSkydive (gpt-6.1-terra) 23.9%; Opensky (gpt-6.1-terra) 20.1%; Freefall (gpt-6-luna) 11.2%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (deepseek-v4.1-flash-1214) 0.4%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
-Which model each agent uses:
-
-- **Built in**: [Skydive](https://openai.com/index/meet-skydive/); Glide with `gpt-realtime-2.1`
-- **The project's default OpenAI model**: [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive) and [Opensky](https://github.com/saadkamal/opensky) with `gpt-6.1-terra`; [Freefall](https://github.com/walidboulanouar/freefall) with `gpt-6-luna`
-- **Our default, as the project names none**: [DeskDive](https://github.com/lymvista/DeskDive) and [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) with `deepseek-v4.1-flash-1214`
-- **Being rerun**: [Open Skydive](https://github.com/Anil-matcha/open-skydive), with its default `gpt-6-luna` in place of `qwen3.8-flash`
+<!-- models:start -->
+- [Skydive](https://openai.com/index/meet-skydive/): built-in model
+- [Glide](https://github.com/lexmount/glide): `gpt-realtime-2.1`, built in
+- [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive): `gpt-6.1-terra`, project default
+- [Opensky](https://github.com/saadkamal/opensky): `gpt-6.1-terra`, project default
+- [Freefall](https://github.com/walidboulanouar/freefall): `gpt-6-luna`, project default
+- [DeskDive](https://github.com/lymvista/DeskDive): `deepseek-v4.1-flash-1214`, our default
+- [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive): `deepseek-v4.1-flash-1214`, our default
+- [Open Skydive](https://github.com/Anil-matcha/open-skydive): `gpt-6-luna`, project default
+<!-- models:end -->
 
 2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
 

@@ -9,7 +9,7 @@
 每个 agent 放一段赢的和一段输的，一款都没赢过的放两段输的。画面没有加速。点开可以看整局录像。
 
 <!-- videos:start -->
-<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <img src="docs/cards/glide.svg" width="49%" align="top" alt="Glide"><br><a href="docs/videos/skydive/win-pool.mp4"><img src="docs/videos/skydive/win-pool.webp" width="24.5%" align="top" alt="Skydive, win: Pool"></a><a href="docs/videos/skydive/lose-tank-battle.mp4"><img src="docs/videos/skydive/lose-tank-battle.webp" width="24.5%" align="top" alt="Skydive, lose: Tank Battle"></a> <a href="docs/videos/glide/win-traffic-control.mp4"><img src="docs/videos/glide/win-traffic-control.webp" width="24.5%" align="top" alt="Glide, win: Traffic Control"></a><a href="docs/videos/glide/lose-race-track.mp4"><img src="docs/videos/glide/lose-race-track.webp" width="24.5%" align="top" alt="Glide, lose: Race Track"></a></p>
+<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <a href="https://github.com/lexmount/glide"><img src="docs/cards/glide.svg" width="49%" align="top" alt="Glide"></a><br><a href="docs/videos/skydive/win-pool.mp4"><img src="docs/videos/skydive/win-pool.webp" width="24.5%" align="top" alt="Skydive, win: Pool"></a><a href="docs/videos/skydive/lose-tank-battle.mp4"><img src="docs/videos/skydive/lose-tank-battle.webp" width="24.5%" align="top" alt="Skydive, lose: Tank Battle"></a> <a href="docs/videos/glide/win-traffic-control.mp4"><img src="docs/videos/glide/win-traffic-control.webp" width="24.5%" align="top" alt="Glide, win: Traffic Control"></a><a href="docs/videos/glide/lose-race-track.mp4"><img src="docs/videos/glide/lose-race-track.webp" width="24.5%" align="top" alt="Glide, lose: Race Track"></a></p>
 
 <p align="center"><a href="https://github.com/TianyuCodings/NanoSkydive"><img src="docs/cards/nanoskydive.svg" width="49%" align="top" alt="NanoSkydive"></a> <a href="https://github.com/saadkamal/opensky"><img src="docs/cards/opensky.svg" width="49%" align="top" alt="Opensky"></a><br><a href="docs/videos/nanoskydive/win-car-escape.mp4"><img src="docs/videos/nanoskydive/win-car-escape.webp" width="24.5%" align="top" alt="NanoSkydive, win: Car Escape"></a><a href="docs/videos/nanoskydive/lose-brick-breaker.mp4"><img src="docs/videos/nanoskydive/lose-brick-breaker.webp" width="24.5%" align="top" alt="NanoSkydive, lose: Brick Breaker"></a> <a href="docs/videos/opensky/win-space-squadron.mp4"><img src="docs/videos/opensky/win-space-squadron.webp" width="24.5%" align="top" alt="Opensky, win: Space Squadron"></a><a href="docs/videos/opensky/lose-table-tennis.mp4"><img src="docs/videos/opensky/lose-table-tennis.webp" width="24.5%" align="top" alt="Opensky, lose: Table Tennis"></a></p>
 
@@ -24,12 +24,16 @@
 <p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; NanoSkydive (gpt-6.1-terra) 23.9%; Opensky (gpt-6.1-terra) 20.1%; Freefall (gpt-6-luna) 11.2%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (deepseek-v4.1-flash-1214) 0.4%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
-各家用的模型：
-
-- **产品自带**：[Skydive](https://openai.com/index/meet-skydive/)；Glide 用 `gpt-realtime-2.1`
-- **项目默认的 OpenAI 模型**：[NanoSkydive](https://github.com/TianyuCodings/NanoSkydive)、[Opensky](https://github.com/saadkamal/opensky) 用 `gpt-6.1-terra`；[Freefall](https://github.com/walidboulanouar/freefall) 用 `gpt-6-luna`
-- **项目没有指定，用我们的默认模型**：[DeskDive](https://github.com/lymvista/DeskDive)、[MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) 用 `deepseek-v4.1-flash-1214`
-- **正在重测**：[Open Skydive](https://github.com/Anil-matcha/open-skydive)，从 `qwen3.8-flash` 换成它默认的 `gpt-6-luna`
+<!-- models:start -->
+- [Skydive](https://openai.com/index/meet-skydive/)：产品自带模型
+- [Glide](https://github.com/lexmount/glide)：`gpt-realtime-2.1`，产品自带
+- [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive)：`gpt-6.1-terra`，项目默认
+- [Opensky](https://github.com/saadkamal/opensky)：`gpt-6.1-terra`，项目默认
+- [Freefall](https://github.com/walidboulanouar/freefall)：`gpt-6-luna`，项目默认
+- [DeskDive](https://github.com/lymvista/DeskDive)：`deepseek-v4.1-flash-1214`，我们的默认模型
+- [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)：`deepseek-v4.1-flash-1214`，我们的默认模型
+- [Open Skydive](https://github.com/Anil-matcha/open-skydive)：`gpt-6-luna`，项目默认
+<!-- models:end -->
 
 限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
 
