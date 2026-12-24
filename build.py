@@ -74,7 +74,7 @@ def card(name, sides):
 
 def blank(text):
     """Stands where a clip is still missing."""
-    return svg(450, 274, '<rect x="5" y="5" width="440" height="264" rx="18" fill="#1f2860"/><circle cx="225" cy="118" r="36" fill="none" stroke="#5564b8" stroke-width="5"/><path d="M214 99v38l31-19z" fill="#5564b8"/>' + words(225, 206, 24, "#aeb7e6", text, 600, "middle"), text)
+    return svg(450, 274, '<rect x="5" y="5" width="440" height="264" rx="18" fill="#1f2860"/>' + words(225, 145, 24, "#aeb7e6", text, 600, "middle"), text)
 
 
 def videos():
