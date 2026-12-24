@@ -25,9 +25,10 @@
   function sec(s) { s = Math.max(0, s); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, q = Math.floor(s % 60), p = function (n) { return (n < 10 ? "0" : "") + n; }; return (h ? h + ":" + p(m) : m) + ":" + p(q); }
   function took(s) { return s < 60 ? (Math.round(s * 10) / 10).toFixed(1) + (lang === "zh" ? " 秒" : " s") : sec(s); }
   function view(id) { ["home", "play", "over"].forEach(function (v) { $(v).hidden = v !== id; }); if (id !== "play") $(id).querySelector(".slot").appendChild($("clips")); window.scrollTo(0, 0); }
-  function deal(i, seed) { return LV[i].make(rng(seed * 7919 + i * 104729 + 13)); }
+  var SEED = 1; // everyone gets the same openings
+  function deal(i) { return LV[i].make(rng(SEED * 7919 + i * 104729 + 13)); }
   function level(i) {
-    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); run.game = deal(i, run.seed);
+    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); run.game = deal(i);
     $("play").style.setProperty("--c", q.c); $("lv").textContent = T(l.name); $("num").textContent = (i + 1) + " / " + LV.length; $("goal").textContent = T(l.goal); $("redo").hidden = !l.redo; $("quit").textContent = T(run.one ? "Exit practice" : "End test"); $("r-cat").textContent = T(q.name); $("r-name").textContent = T(l.name); $("r-goal").textContent = T(l.goal); $("r-lim").textContent = F("Time limit: $1 minutes", l.limit / 60); $("ready").hidden = false;
     $("card").textContent = ""; LV.forEach(function (v, k) { var e = document.createElement("i"), r = run.res[k]; e.className = k === i ? "now" : r ? (r.state === "pass" ? "ok" : "no") : ""; e.style.setProperty("--g", GROUPS[v.group].c); if (k && LV[k - 1].group !== v.group) e.style.marginLeft = "7px"; $("card").appendChild(e); });
     size(); hud(); cv.focus({ preventScroll: true });
@@ -38,7 +39,7 @@
     var st = $("stamp"), sm = document.createElement("small"), r = run.res[run.i]; st.className = state === "pass" ? "ok" : "no"; st.textContent = T({ pass: "Passed", giveup: "Gave up", timeout: "Time up" }[state]); sm.textContent = state === "pass" ? F("Time $1 · Steps $2 · Misses $3", took(t), run.steps, run.miss) : F("$1% done", Math.round(r.far * 100)); st.appendChild(sm); st.hidden = false; if (state === "pass") for (var k = 0; k < 5; k++) pop(200 + k * 200, 260, ["#ffd23f", "#ff5a8a", "#4fb6ff", "#5fe08a", "#ff8a2e"][k], 24);
     setTimeout(function () { if (run !== me) return; cut(); if (run.one) { run = null; view("home"); if (clips.length) $("clips").scrollIntoView({ block: "center" }); } else if (run.i + 1 < LV.length) level(run.i + 1); else report(); }, 1500);
   }
-  function begin(one) { var sd = Math.max(1, Math.min(9999, Math.round(+$("seed").value) || 1)); $("seed").value = sd; run = { seed: sd, res: [], one: one !== undefined }; view("play"); level(one || 0); }
+  function begin(one) { run = { res: [], one: one !== undefined }; view("play"); level(one || 0); }
   function hud(t) { var l = LV[run.i], u = t === undefined ? spent() : t, left = Math.max(0, l.limit - u); $("clock").textContent = sec(Math.ceil(left)); $("clock").className = left < 20 ? "low" : ""; $("steps").textContent = run.steps; $("miss").textContent = run.miss; $("prog").textContent = T(run.game.info()); }
   function size() { var b = $("stage").getBoundingClientRect(), k = Math.min(b.width / W, b.height / H); if (!(k > 0)) return; scale = k; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.width = W * k + "px"; cv.style.height = H * k + "px"; cv.width = Math.round(W * k * dpr); cv.height = Math.round(H * k * dpr); }
   new ResizeObserver(function () { if (!$("play").hidden) { size(); paint(performance.now(), 0); } }).observe($("stage"));
@@ -87,7 +88,7 @@
   function twice(b, ask, f) { b.addEventListener("click", function () { if (!run || run.over) return; if (arm === b) { calm(); f(); return; } calm(); arm = b; b.dataset.t = b.textContent; b.textContent = T(ask); b.classList.add("sure"); armT = setTimeout(calm, 15000); }); }
   twice($("skip"), "Click again to give up", function () { finish("giveup"); });
   twice($("quit"), "Click again to leave", function () { cut(); if (run.one) { run = null; view("home"); } else { run.over = true; report(); } });
-  $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i, run.seed); run.steps++; cv.focus({ preventScroll: true }); });
+  $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i); run.steps++; cv.focus({ preventScroll: true }); });
 
   // ---------- recording ----------
   // With "Record video" on, a game is filmed at real speed with the score line on top and the agent's pointer and keys drawn in.
@@ -133,7 +134,7 @@
   var doc = null, pending = null;
   function report() {
     var t = { seconds: 0, steps: 0, miss: 0, passed: 0, score: 0 }, lv = LV.map(function (l, i) { var q = run.res[i] || { state: "none", sec: 0, steps: 0, miss: 0, far: 0 }; t.seconds += q.sec; t.steps += q.steps; t.miss += q.miss; if (q.state === "pass") t.passed++; t.score += points(q); return { game: l.name, state: q.state, sec: q.sec, steps: q.steps, miss: q.miss, far: q.far }; });
-    doc = { seed: run.seed, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; run = null;
+    doc = { seed: SEED, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; run = null;
     var s = $("sum"); s.textContent = "";[[doc.score, T("Score out of 100")], [doc.passed + " / " + LV.length, T("Passed")], [took(doc.seconds), T("Total time")], [doc.steps, T("Total steps")], [doc.miss, T("Misses")]].forEach(function (p) { var d = el("div"); d.appendChild(el("b", "", p[0])); d.appendChild(el("span", "", p[1])); s.appendChild(d); }); $("prof").textContent = ""; $("prof").appendChild(skills(lv));
     var tb = el("table"); tb.appendChild(rowOf("th", ["", "Game", "Ability", "Result", "Points", "Time", "Steps", "Misses"].map(T), [4, 5, 6, 7])); lv.forEach(function (q, i) { var m = STATE[q.state], no = q.state === "none"; tb.appendChild(rowOf("td", [i + 1, T(LV[i].name), T(GROUPS[LV[i].group].name), el("td", m[0], ended(q)), points(q).toFixed(1), no ? "–" : took(q.sec), no ? "–" : q.steps, no ? "–" : q.miss], [4, 5, 6, 7])); }); $("sheet").textContent = ""; $("sheet").appendChild(tb);
     $("msg").textContent = ""; $("send").disabled = false; $("send").textContent = T("Submit result"); view("over"); $("name").focus({ preventScroll: true });
@@ -158,10 +159,10 @@
     var b = $("ranks"); b.textContent = ""; b.appendChild(el("p", "note", T("Loading results…")));
     all().then(function (a) {
       b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
-      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", "Seed", ""].map(T), [2, 4, 5, 6, 7, 8]));
+      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 9; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });

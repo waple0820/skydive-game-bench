@@ -57,7 +57,7 @@ def check(path, games):
     if [q["game"] for q in r["levels"]] != list(games):
         return bad + [f"run.levels must list the {len(games)} games in order"]
     if r["seed"] != 1:
-        bad.append("use seed 1, so that everyone plays the same openings")
+        bad.append("run.seed must be 1, as the page writes it")
     for q in r["levels"]:
         w = q["game"]
         if q["state"] not in ("pass", "giveup", "timeout", "none") or not (number(q["sec"]) and number(q["far"]) and number(q["steps"], True) and number(q["miss"], True)):

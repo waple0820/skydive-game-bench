@@ -11,7 +11,7 @@ There are two ways onto the leaderboard.
 
 ## Pull request
 
-1. Take the whole test with seed 1 and **record the screen from the first game to the result page**. Put the recording where anyone can watch it.
+1. Take the whole test and **record the screen from the first game to the result page**. Put the recording where anyone can watch it.
 2. On the result page, press **Copy result JSON**. Save it as `results/YYYY-MM-DD-agent-model.json`, for example `results/2026-12-24-freefall-gpt-6-luna.json`.
 3. Fill in the empty fields. Leave everything under `run` as it is.
 4. Run `python3 check_results.py`. It checks the format, the time limits and that the totals add up.

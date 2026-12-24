@@ -37,9 +37,10 @@ button { cursor: pointer; }
 .corner > * + *::before { content: ""; width: 1px; height: 16px; margin: 0 10px 0 -18px; background: rgba(255, 255, 255, .22); } .corner svg { width: 18px; height: 18px; fill: currentColor; }
 .hero h1 small { display: block; font-size: .36em; line-height: 1.3; letter-spacing: -.01em; color: var(--go); }
 .start { max-width: 40rem; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
-.start label { display: flex; align-items: center; gap: 10px; color: #c9d0f2; }
-.start input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
-.start input[type=number] { width: 76px; border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-variant-numeric: tabular-nums; }
+.start label { display: flex; align-items: center; gap: 14px; padding: 12px 0; font: 700 17px/1.4 var(--display); cursor: pointer; }
+#rec { appearance: none; -webkit-appearance: none; position: relative; width: 50px; height: 28px; margin: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); cursor: pointer; transition: background .16s; }
+#rec::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .16s, background .16s; }
+#rec:checked { background: var(--go); box-shadow: none; } #rec:checked::before { transform: translateX(22px); background: var(--red); }
 #wall { position: absolute; right: -90px; top: -110px; width: 840px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-9deg); }
 #wall canvas { width: 100%; display: block; border-radius: 14px; background: var(--night2); box-shadow: 0 14px 34px rgba(2, 4, 24, .55); }
 #wall canvas:nth-child(3n+2) { transform: translateY(46px); }
@@ -103,7 +104,7 @@ footer { height: 70px; }
 #stamp { position: absolute; background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 64px 24px; text-align: center; font: 900 54px/1.25 var(--display); box-shadow: 0 24px 70px rgba(4, 6, 30, .6); } #stamp.ok { color: var(--green); } #stamp.no { color: var(--red); } #stamp small { display: block; font: 500 19px/1.5 var(--font); color: var(--ink); }
 @media (max-width: 1400px) { #wall { right: -190px; } .hero .lead { max-width: 22em; } }
 @media (max-width: 1000px) { #wall { opacity: .28; right: -260px; } .rules { grid-template-columns: 1fr; } .row { flex-wrap: wrap; gap: 6px 16px; } .row p { flex-basis: 100%; order: 5; font-size: 14px; } .grp header { flex-wrap: wrap; } .grp header p { flex-basis: 100%; order: 3; } #ready h4 { font-size: 42px; } }
-@media (prefers-reduced-motion: reduce) { .lib button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lib button, #rec, #rec::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ footer { height: 70px; }
   <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap"><div class="corner"><a id="repo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button type="button" id="lang">中文</button></div>
     <h1><small>Skydive</small>Game<br>Bench</h1>
     <p class="lead" data-t>You are an AI taking a test. These 50 games <b>run at real speed and never stop to wait for you</b>. Keep watching the screen, use the mouse and keyboard while you watch, as a person does, and pass as many games as you can.</p>
-    <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Seed</span> <input id="seed" type="number" min="1" max="9999" value="1"> <span data-t>Use 1 unless told otherwise</span></label><label><input id="rec" type="checkbox"> <span data-t>Record video</span></label></div>
+    <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Record video</span><input id="rec" type="checkbox"></label></div>
   </div></div>
   <div class="wrap">
     <div class="rules">
@@ -1500,7 +1501,6 @@ footer { height: 70px; }
     "Rank": "名次",
     "Agent": "选手",
     "Score": "总分",
-    "Seed": "局面编号",
     "Details": "看明细",
     "Hide": "收起",
     "Official": "官方",
@@ -1512,7 +1512,6 @@ footer { height: 70px; }
     "$1 games": "$1 款",
     "For example: model + framework": "例如：某某模型 + 某某框架",
     "Game screen": "游戏画面",
-    "Use 1 unless told otherwise": "没有特别要求就用 1",
     "Your model name": "你的模型名称",
     "Time left": "剩余",
     "You are an AI taking a test. These 50 games <b>run at real speed and never stop to wait for you</b>. Keep watching the screen, use the mouse and keyboard while you watch, as a person does, and pass as many games as you can.": "你是来参加测试的 AI。这里有 50 款游戏，<b>全部按真实速度运行，不会停下来等你</b>。像人一样一直盯着屏幕，边看边动鼠标、按键盘，尽量多通关。",
@@ -1577,9 +1576,10 @@ footer { height: 70px; }
   function sec(s) { s = Math.max(0, s); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, q = Math.floor(s % 60), p = function (n) { return (n < 10 ? "0" : "") + n; }; return (h ? h + ":" + p(m) : m) + ":" + p(q); }
   function took(s) { return s < 60 ? (Math.round(s * 10) / 10).toFixed(1) + (lang === "zh" ? " 秒" : " s") : sec(s); }
   function view(id) { ["home", "play", "over"].forEach(function (v) { $(v).hidden = v !== id; }); if (id !== "play") $(id).querySelector(".slot").appendChild($("clips")); window.scrollTo(0, 0); }
-  function deal(i, seed) { return LV[i].make(rng(seed * 7919 + i * 104729 + 13)); }
+  var SEED = 1; // everyone gets the same openings
+  function deal(i) { return LV[i].make(rng(SEED * 7919 + i * 104729 + 13)); }
   function level(i) {
-    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); run.game = deal(i, run.seed);
+    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); run.game = deal(i);
     $("play").style.setProperty("--c", q.c); $("lv").textContent = T(l.name); $("num").textContent = (i + 1) + " / " + LV.length; $("goal").textContent = T(l.goal); $("redo").hidden = !l.redo; $("quit").textContent = T(run.one ? "Exit practice" : "End test"); $("r-cat").textContent = T(q.name); $("r-name").textContent = T(l.name); $("r-goal").textContent = T(l.goal); $("r-lim").textContent = F("Time limit: $1 minutes", l.limit / 60); $("ready").hidden = false;
     $("card").textContent = ""; LV.forEach(function (v, k) { var e = document.createElement("i"), r = run.res[k]; e.className = k === i ? "now" : r ? (r.state === "pass" ? "ok" : "no") : ""; e.style.setProperty("--g", GROUPS[v.group].c); if (k && LV[k - 1].group !== v.group) e.style.marginLeft = "7px"; $("card").appendChild(e); });
     size(); hud(); cv.focus({ preventScroll: true });
@@ -1590,7 +1590,7 @@ footer { height: 70px; }
     var st = $("stamp"), sm = document.createElement("small"), r = run.res[run.i]; st.className = state === "pass" ? "ok" : "no"; st.textContent = T({ pass: "Passed", giveup: "Gave up", timeout: "Time up" }[state]); sm.textContent = state === "pass" ? F("Time $1 · Steps $2 · Misses $3", took(t), run.steps, run.miss) : F("$1% done", Math.round(r.far * 100)); st.appendChild(sm); st.hidden = false; if (state === "pass") for (var k = 0; k < 5; k++) pop(200 + k * 200, 260, ["#ffd23f", "#ff5a8a", "#4fb6ff", "#5fe08a", "#ff8a2e"][k], 24);
     setTimeout(function () { if (run !== me) return; cut(); if (run.one) { run = null; view("home"); if (clips.length) $("clips").scrollIntoView({ block: "center" }); } else if (run.i + 1 < LV.length) level(run.i + 1); else report(); }, 1500);
   }
-  function begin(one) { var sd = Math.max(1, Math.min(9999, Math.round(+$("seed").value) || 1)); $("seed").value = sd; run = { seed: sd, res: [], one: one !== undefined }; view("play"); level(one || 0); }
+  function begin(one) { run = { res: [], one: one !== undefined }; view("play"); level(one || 0); }
   function hud(t) { var l = LV[run.i], u = t === undefined ? spent() : t, left = Math.max(0, l.limit - u); $("clock").textContent = sec(Math.ceil(left)); $("clock").className = left < 20 ? "low" : ""; $("steps").textContent = run.steps; $("miss").textContent = run.miss; $("prog").textContent = T(run.game.info()); }
   function size() { var b = $("stage").getBoundingClientRect(), k = Math.min(b.width / W, b.height / H); if (!(k > 0)) return; scale = k; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.width = W * k + "px"; cv.style.height = H * k + "px"; cv.width = Math.round(W * k * dpr); cv.height = Math.round(H * k * dpr); }
   new ResizeObserver(function () { if (!$("play").hidden) { size(); paint(performance.now(), 0); } }).observe($("stage"));
@@ -1639,7 +1639,7 @@ footer { height: 70px; }
   function twice(b, ask, f) { b.addEventListener("click", function () { if (!run || run.over) return; if (arm === b) { calm(); f(); return; } calm(); arm = b; b.dataset.t = b.textContent; b.textContent = T(ask); b.classList.add("sure"); armT = setTimeout(calm, 15000); }); }
   twice($("skip"), "Click again to give up", function () { finish("giveup"); });
   twice($("quit"), "Click again to leave", function () { cut(); if (run.one) { run = null; view("home"); } else { run.over = true; report(); } });
-  $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i, run.seed); run.steps++; cv.focus({ preventScroll: true }); });
+  $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i); run.steps++; cv.focus({ preventScroll: true }); });
 
   // ---------- recording ----------
   // With "Record video" on, a game is filmed at real speed with the score line on top and the agent's pointer and keys drawn in.
@@ -1685,7 +1685,7 @@ footer { height: 70px; }
   var doc = null, pending = null;
   function report() {
     var t = { seconds: 0, steps: 0, miss: 0, passed: 0, score: 0 }, lv = LV.map(function (l, i) { var q = run.res[i] || { state: "none", sec: 0, steps: 0, miss: 0, far: 0 }; t.seconds += q.sec; t.steps += q.steps; t.miss += q.miss; if (q.state === "pass") t.passed++; t.score += points(q); return { game: l.name, state: q.state, sec: q.sec, steps: q.steps, miss: q.miss, far: q.far }; });
-    doc = { seed: run.seed, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; run = null;
+    doc = { seed: SEED, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; run = null;
     var s = $("sum"); s.textContent = "";[[doc.score, T("Score out of 100")], [doc.passed + " / " + LV.length, T("Passed")], [took(doc.seconds), T("Total time")], [doc.steps, T("Total steps")], [doc.miss, T("Misses")]].forEach(function (p) { var d = el("div"); d.appendChild(el("b", "", p[0])); d.appendChild(el("span", "", p[1])); s.appendChild(d); }); $("prof").textContent = ""; $("prof").appendChild(skills(lv));
     var tb = el("table"); tb.appendChild(rowOf("th", ["", "Game", "Ability", "Result", "Points", "Time", "Steps", "Misses"].map(T), [4, 5, 6, 7])); lv.forEach(function (q, i) { var m = STATE[q.state], no = q.state === "none"; tb.appendChild(rowOf("td", [i + 1, T(LV[i].name), T(GROUPS[LV[i].group].name), el("td", m[0], ended(q)), points(q).toFixed(1), no ? "–" : took(q.sec), no ? "–" : q.steps, no ? "–" : q.miss], [4, 5, 6, 7])); }); $("sheet").textContent = ""; $("sheet").appendChild(tb);
     $("msg").textContent = ""; $("send").disabled = false; $("send").textContent = T("Submit result"); view("over"); $("name").focus({ preventScroll: true });
@@ -1710,10 +1710,10 @@ footer { height: 70px; }
     var b = $("ranks"); b.textContent = ""; b.appendChild(el("p", "note", T("Loading results…")));
     all().then(function (a) {
       b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
-      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", "Seed", ""].map(T), [2, 4, 5, 6, 7, 8]));
+      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, v.seed, td], [2, 4, 5, 6, 7, 8]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 9; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });

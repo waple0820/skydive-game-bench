@@ -37,9 +37,10 @@ button { cursor: pointer; }
 .corner > * + *::before { content: ""; width: 1px; height: 16px; margin: 0 10px 0 -18px; background: rgba(255, 255, 255, .22); } .corner svg { width: 18px; height: 18px; fill: currentColor; }
 .hero h1 small { display: block; font-size: .36em; line-height: 1.3; letter-spacing: -.01em; color: var(--go); }
 .start { max-width: 40rem; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
-.start label { display: flex; align-items: center; gap: 10px; color: #c9d0f2; }
-.start input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--go); }
-.start input[type=number] { width: 76px; border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 10px; padding: 9px; text-align: center; font-variant-numeric: tabular-nums; }
+.start label { display: flex; align-items: center; gap: 14px; padding: 12px 0; font: 700 17px/1.4 var(--display); cursor: pointer; }
+#rec { appearance: none; -webkit-appearance: none; position: relative; width: 50px; height: 28px; margin: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); cursor: pointer; transition: background .16s; }
+#rec::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .16s, background .16s; }
+#rec:checked { background: var(--go); box-shadow: none; } #rec:checked::before { transform: translateX(22px); background: var(--red); }
 #wall { position: absolute; right: -90px; top: -110px; width: 840px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-9deg); }
 #wall canvas { width: 100%; display: block; border-radius: 14px; background: var(--night2); box-shadow: 0 14px 34px rgba(2, 4, 24, .55); }
 #wall canvas:nth-child(3n+2) { transform: translateY(46px); }
@@ -103,7 +104,7 @@ footer { height: 70px; }
 #stamp { position: absolute; background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 64px 24px; text-align: center; font: 900 54px/1.25 var(--display); box-shadow: 0 24px 70px rgba(4, 6, 30, .6); } #stamp.ok { color: var(--green); } #stamp.no { color: var(--red); } #stamp small { display: block; font: 500 19px/1.5 var(--font); color: var(--ink); }
 @media (max-width: 1400px) { #wall { right: -190px; } .hero .lead { max-width: 22em; } }
 @media (max-width: 1000px) { #wall { opacity: .28; right: -260px; } .rules { grid-template-columns: 1fr; } .row { flex-wrap: wrap; gap: 6px 16px; } .row p { flex-basis: 100%; order: 5; font-size: 14px; } .grp header { flex-wrap: wrap; } .grp header p { flex-basis: 100%; order: 3; } #ready h4 { font-size: 42px; } }
-@media (prefers-reduced-motion: reduce) { .lib button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lib button, #rec, #rec::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -111,7 +112,7 @@ footer { height: 70px; }
   <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap"><div class="corner"><a id="repo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button type="button" id="lang">中文</button></div>
     <h1><small>Skydive</small>Game<br>Bench</h1>
     <p class="lead" data-t>You are an AI taking a test. These 50 games <b>run at real speed and never stop to wait for you</b>. Keep watching the screen, use the mouse and keyboard while you watch, as a person does, and pass as many games as you can.</p>
-    <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Seed</span> <input id="seed" type="number" min="1" max="9999" value="1"> <span data-t>Use 1 unless told otherwise</span></label><label><input id="rec" type="checkbox"> <span data-t>Record video</span></label></div>
+    <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Record video</span><input id="rec" type="checkbox"></label></div>
   </div></div>
   <div class="wrap">
     <div class="rules">

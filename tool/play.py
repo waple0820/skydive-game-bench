@@ -2,7 +2,7 @@
 import sys,time,json
 from playwright.sync_api import sync_playwright
 R,seed=sys.argv[1],sys.argv[2]; only=sys.argv[3] if len(sys.argv)>3 else 'all'; lag=float(sys.argv[4]) if len(sys.argv)>4 else 0; cap=float(sys.argv[5]) if len(sys.argv)>5 else 150; O=R+'/shot/s'+seed+'_'
-html=open(R+'/index.html',encoding='utf-8').read(); tail='  ranks();\n})();'; assert html.count(tail)==1
+html=open(R+'/index.html',encoding='utf-8').read(); tail='  ranks();\n})();'; assert html.count(tail)==1 and html.count('var SEED = 1;')==1; html=html.replace('var SEED = 1;',f'var SEED = {int(seed)};')
 html=html.replace(tail,'  ranks();\nwindow.__t={run:()=>run,LV,TEST,rng};\n})();').replace('</body>','<script>'+open(R+'/tool/bots.js',encoding='utf-8').read()+'</script></body>')
 MOCK='window.__db=[];window.artifactData={collection:()=>({list:async()=>({records:__db.map(value=>({value})),nextCursor:null}),create:async v=>{__db.push(v)}})}'
 mids={'02':5,'30':.1,'34':.15,'35':.2,'36':.2,'37':.1,'38':.1,'39':.1,'40':.05,'28':.3,'48':.1,'33':.2,'50':2,'19':8}
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1280,'height':800}); errs=[]; pg.add_init_script(MOCK)
     pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     pg.route('http://bench.test/',lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8')); pg.goto('http://bench.test/'); pg.evaluate(f'window.__lag={lag}*1.3||.03'); pg.wait_for_timeout(6000); pg.screenshot(path=O+'home.png',full_page=True)
-    pg.fill('#seed',seed); names=pg.evaluate('__t.LV.map(l=>l.name)'); print(names if only=='all' else '')
+    names=pg.evaluate('__t.LV.map(l=>l.name)'); print(names if only=='all' else '')
     todo=range(len(names)) if only=='all' else [int(x)-1 for x in only.split(',')]
     if only=='all': pg.click('#go')
     for i in todo:
