@@ -10,7 +10,7 @@ import argparse, http.server, json, pathlib, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 BEFORE = "<script>window.artifactData={collection:()=>({list:async()=>({records:[],nextCursor:null}),create:async v=>{const r=await fetch('/record',{method:'POST',body:JSON.stringify(v)});if(!r.ok)throw Error('not saved')}})}</script>"
 AFTER = """<script>(()=>{const $=i=>document.getElementById(i),sent=new Set();$('rec').checked=true;let n=0;const tick=()=>{n++;requestAnimationFrame(tick)};tick();
-new MutationObserver(()=>document.querySelectorAll('#reels a').forEach(async a=>{if(sent.has(a.href))return;sent.add(a.href);await fetch('/clip/'+a.download,{method:'POST',body:await(await fetch(a.href)).blob()})})).observe($('reels'),{childList:true});
+new MutationObserver(()=>document.querySelectorAll('#reels a').forEach(async a=>{if(sent.has(a.href))return;sent.add(a.href);const u=a.href,r=await fetch('/clip/'+a.download,{method:'POST',body:await(await fetch(u)).blob()});if(r.ok)URL.revokeObjectURL(u)})).observe($('reels'),{childList:true});
 setInterval(()=>{fetch('/log',{method:'POST',body:JSON.stringify({s:['lv','prog','clock','steps','miss'].map(i=>$(i).textContent).concat($('play').hidden),fps:n/5})}).catch(()=>{});n=0},5000)})()</script></body>"""
 
 p = argparse.ArgumentParser(); p.add_argument("--port", type=int, required=True); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=1, help="fill in another seed, for trial runs"); p.add_argument("--html", default=str(ROOT / "index.html"))

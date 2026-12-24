@@ -22,7 +22,8 @@ def without_results(s):
 
 # ---------- the README's pictures ----------
 # GitHub allows no styling, so the cards and the chart are SVG files in docs/cards and docs/leaderboard.svg.
-LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive"}
+LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive",
+         "Open Skydive": "https://github.com/Anil-matcha/open-skydive", "NanoSkydive": "https://github.com/TianyuCodings/NanoSkydive"}
 SOON = ("DeskDive",)  # shown before they have a result
 FONT = "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Segoe UI',system-ui,sans-serif"
 esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -52,7 +53,7 @@ def chart():
     out = f'<rect width="1000" height="{h}" rx="22" fill="#111742"/>'
     for i, d in enumerate(rows):
         y, r = top + i * step, d["run"]
-        w = max(10, round(520 * r["score"] / 100))
+        w = r["score"] and max(10, round(520 * r["score"] / 100))
         out += words(36, y + 29, 25, "#fff", agent(d), 800) + words(36, y + 53, 16, "#aeb7e6", d["name"].partition("(")[2].rstrip(")") or "ChatGPT desktop app", 500)
         out += f'<rect x="270" y="{y + 8}" width="520" height="44" rx="10" fill="#1f2860"/><rect x="270" y="{y + 8}" width="{w}" height="44" rx="10" fill="{"#ffc21f" if i == 0 else "#5b7cff"}"/>'
         inside = w > 250

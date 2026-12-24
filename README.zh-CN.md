@@ -13,13 +13,15 @@
 
 <p align="center"><a href="https://github.com/walidboulanouar/freefall"><img src="docs/cards/freefall.svg" width="49%" align="top" alt="Freefall"></a> <a href="https://github.com/MiG-NJU/MiniSkydive"><img src="docs/cards/miniskydive.svg" width="49%" align="top" alt="MiniSkydive"></a><br><a href="docs/videos/freefall/win-space-squadron.mp4"><img src="docs/videos/freefall/win-space-squadron.webp" width="24.5%" align="top" alt="Freefall, win: Space Squadron"></a><a href="docs/videos/freefall/lose-traffic-control.mp4"><img src="docs/videos/freefall/lose-traffic-control.webp" width="24.5%" align="top" alt="Freefall, lose: Traffic Control"></a> <img src="docs/cards/no-win.svg" width="24.5%" align="top" alt="No win yet"><a href="docs/videos/miniskydive/lose-space-squadron.mp4"><img src="docs/videos/miniskydive/lose-space-squadron.webp" width="24.5%" align="top" alt="MiniSkydive, lose: Space Squadron"></a></p>
 
+<p align="center"><a href="https://github.com/TianyuCodings/NanoSkydive"><img src="docs/cards/nanoskydive.svg" width="49%" align="top" alt="NanoSkydive"></a> <a href="https://github.com/Anil-matcha/open-skydive"><img src="docs/cards/open-skydive.svg" width="49%" align="top" alt="Open Skydive"></a><br><img src="docs/cards/no-win.svg" width="24.5%" align="top" alt="No win yet"><a href="docs/videos/nanoskydive/lose-mole-patrol.mp4"><img src="docs/videos/nanoskydive/lose-mole-patrol.webp" width="24.5%" align="top" alt="NanoSkydive, lose: Mole Patrol"></a> <img src="docs/cards/no-win.svg" width="24.5%" align="top" alt="No win yet"><a href="docs/videos/open-skydive/lose-road-crossing.mp4"><img src="docs/videos/open-skydive/lose-road-crossing.webp" width="24.5%" align="top" alt="Open Skydive, lose: Road Crossing"></a></p>
+
 <p align="center"><a href="https://github.com/lymvista/DeskDive"><img src="docs/cards/deskdive.svg" width="49%" align="top" alt="DeskDive"></a><br><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"></p>
 <!-- videos:end -->
 
 ## 排行榜
 
 <!-- results:start -->
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (f2d695b) 42.3%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (f2d695b) 42.3%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%; NanoSkydive (qwen3.8-flash) 0.0%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
 限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
