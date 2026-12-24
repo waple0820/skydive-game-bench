@@ -26,11 +26,12 @@ class X11:
 
     def post(self, e):
         b = {"left": 1, "middle": 2, "right": 3}.get(getattr(e, "button", "left"), 1)
-        if e.kind in ("mouse_move", "mouse_drag"): c = f"mousemove {round(e.x)} {round(e.y)}"
-        elif e.kind in ("mouse_down", "mouse_up"): c = f"mousemove {round(e.x)} {round(e.y)}\n{e.kind.replace('_', '')} {b}"
+        go = "" if e.x is None or e.y is None else f"mousemove {round(e.x)} {round(e.y)}\n"  # no position: where the pointer is
+        if e.kind in ("mouse_move", "mouse_drag"): c = go
+        elif e.kind in ("mouse_down", "mouse_up"): c = f"{go}{e.kind.replace('_', '')} {b}"
         elif e.kind in ("key_down", "key_up"): c = f"{e.kind.replace('_', '')} {KEYS.get(e.key, e.key)}"
         elif e.kind == "unicode": c = "key " + " ".join(f"U{ord(q):04X}" for q in e.text)
-        elif e.kind == "scroll": c = "\n".join(["click " + ("5" if e.dy < 0 else "4")] * max(1, round(abs(e.dy) / 3)))
+        elif e.kind == "scroll": c = go + "\n".join(["click " + ("5" if e.dy < 0 else "4")] * max(1, round(abs(e.dy) / 3)))
         else: return
         say("event", e.describe()); self.x.stdin.write(c + "\n"); self.x.stdin.flush()
 

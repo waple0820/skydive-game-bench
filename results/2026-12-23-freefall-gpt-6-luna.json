@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "name": "Freefall",
+  "name": "Freefall (gpt-6-luna)",
   "agent": "Freefall",
   "model": "gpt-6-luna",
   "version": "0.3.0",

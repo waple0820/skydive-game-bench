@@ -39,12 +39,19 @@ GAMES = ("Space Squadron", "Race Track", "Traffic Control", "Pool")
 def videos(zh):
     """One row per agent, four games each, from docs/videos/<agent>/<game>.webp with the full clip beside it."""
     out = ["|  | " + " | ".join(("太空射击", "赛车", "路口指挥", "桌球") if zh else GAMES) + " |", "|---|" + "---|" * 4]
-    for p in sorted((ROOT / "results").glob("*.json"), key=lambda p: -json.loads(p.read_text(encoding="utf-8"))["run"]["score"]):
-        slug, cells = p.stem[11:], []
+    rows = [(p.stem[11:], json.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "results").glob("*.json")]
+    clip = lambda slug, g: f"docs/videos/{slug}/{g.lower().replace(' ', '-')}"
+    filmed = {slug: any((ROOT / (clip(slug, g) + ".webp")).exists() for g in GAMES) for slug, _ in rows}
+    for slug, d in sorted(rows, key=lambda r: -r[1]["run"]["score"]):
+        if not filmed[slug] and any(filmed[s] for s, e in rows if e["agent"] == d["agent"]):
+            continue  # the same agent has clips from another run
+        played, cells = {q["game"]: q["state"] != "none" for q in d["run"]["levels"]}, []
         for g in GAMES:
-            f = f"docs/videos/{slug}/{g.lower().replace(' ', '-')}"
-            cells.append(f'<a href="{f}.mp4"><img src="{f}.webp" width="210" alt="{g}"></a>' if (ROOT / (f + ".webp")).exists() else ("待录制" if zh else "To come"))
-        out.append(f"| **{json.loads(p.read_text(encoding='utf-8'))['name'].replace('|', '/')}** | " + " | ".join(cells) + " |")
+            f = clip(slug, g)
+            if (ROOT / (f + ".webp")).exists(): cells.append(f'<a href="{f}.mp4"><img src="{f}.webp" width="210" alt="{g}"></a>')
+            elif not played[g]: cells.append("没有打到" if zh else "Not reached")
+            else: cells.append("待录制" if zh else "To come")
+        out.append(f"| **{d['name'].replace('|', '/')}** | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
 

@@ -13,9 +13,9 @@ AFTER = """<script>(()=>{const $=i=>document.getElementById(i),sent=new Set();$(
 new MutationObserver(()=>document.querySelectorAll('#reels a').forEach(async a=>{if(sent.has(a.href))return;sent.add(a.href);await fetch('/clip/'+a.download,{method:'POST',body:await(await fetch(a.href)).blob()})})).observe($('reels'),{childList:true});
 setInterval(()=>{fetch('/log',{method:'POST',body:JSON.stringify({s:['lv','prog','clock','steps','miss'].map(i=>$(i).textContent).concat($('play').hidden),fps:n/5})}).catch(()=>{});n=0},5000)})()</script></body>"""
 
-p = argparse.ArgumentParser(); p.add_argument("--port", type=int, required=True); p.add_argument("--out", required=True); p.add_argument("--html", default=str(ROOT / "index.html"))
+p = argparse.ArgumentParser(); p.add_argument("--port", type=int, required=True); p.add_argument("--out", required=True); p.add_argument("--seed", type=int, default=1, help="fill in another seed, for trial runs"); p.add_argument("--html", default=str(ROOT / "index.html"))
 a = p.parse_args(); out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True); t0 = time.monotonic()
-html = pathlib.Path(a.html).read_text(encoding="utf-8").replace("<body>", "<body>" + BEFORE, 1).replace("</body>", AFTER, 1).encode()
+html = pathlib.Path(a.html).read_text(encoding="utf-8").replace("<body>", "<body>" + BEFORE, 1).replace("</body>", AFTER.replace("$('rec').checked=true;", f"$('rec').checked=true;$('seed').value={a.seed};"), 1).encode()
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
