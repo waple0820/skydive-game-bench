@@ -6,23 +6,18 @@
 
 ## 视频
 
-每个 agent 都玩同样的四款游戏，画面没有加速。点开可以看完整录像。
+每个 agent 放一段赢的和一段输的，画面没有加速。点开可以看整局录像。
 
 <!-- videos:start -->
-|  | 太空射击 | 赛车 | 路口指挥 | 桌球 |
-|---|---|---|---|---|
-| **Skydive** | 待录制 | 待录制 | 待录制 | 待录制 |
-| **Freefall (qwen3.8-flash)** | <a href="docs/videos/freefall-qwen3.8-flash/space-squadron.mp4"><img src="docs/videos/freefall-qwen3.8-flash/space-squadron.webp" width="210" alt="Space Squadron"></a> | <a href="docs/videos/freefall-qwen3.8-flash/race-track.mp4"><img src="docs/videos/freefall-qwen3.8-flash/race-track.webp" width="210" alt="Race Track"></a> | <a href="docs/videos/freefall-qwen3.8-flash/traffic-control.mp4"><img src="docs/videos/freefall-qwen3.8-flash/traffic-control.webp" width="210" alt="Traffic Control"></a> | 没有打到 |
+<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <a href="https://github.com/walidboulanouar/freefall"><img src="docs/cards/freefall.svg" width="49%" align="top" alt="Freefall"></a><br><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"> <a href="docs/videos/freefall/win-space-squadron.mp4"><img src="docs/videos/freefall/win-space-squadron.webp" width="24.5%" align="top" alt="Freefall, win: Space Squadron"></a><a href="docs/videos/freefall/lose-traffic-control.mp4"><img src="docs/videos/freefall/lose-traffic-control.webp" width="24.5%" align="top" alt="Freefall, lose: Traffic Control"></a></p>
+
+<p align="center"><a href="https://github.com/MiG-NJU/MiniSkydive"><img src="docs/cards/miniskydive.svg" width="49%" align="top" alt="MiniSkydive"></a> <a href="https://github.com/lymvista/DeskDive"><img src="docs/cards/deskdive.svg" width="49%" align="top" alt="DeskDive"></a><br><img src="docs/cards/no-win.svg" width="24.5%" align="top" alt="No win yet"><a href="docs/videos/miniskydive/lose-space-squadron.mp4"><img src="docs/videos/miniskydive/lose-space-squadron.webp" width="24.5%" align="top" alt="MiniSkydive, lose: Space Squadron"></a> <img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"></p>
 <!-- videos:end -->
 
 ## 排行榜
 
 <!-- results:start -->
-|  | 选手 | 总分 | 通关 | 总用时 | 总步数 | 日期 | 录像 |
-|---|---|--:|--:|--:|--:|---|---|
-| 1 | Skydive | **73.4** | 36 / 50 | 0:52:46 | 3021 | 2026-12-23 | – |
-| 2 | Freefall (gpt-6-luna) | **11.2** | 3 / 50 | 3:14:38 | 2793 | 2026-12-23 | – |
-| 3 | Freefall (qwen3.8-flash) | **4.3** | 1 / 50 | 1:15:07 | 3398 | 2026-12-24 | – |
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%"></a></p>
 <!-- results:end -->
 
 限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
@@ -33,7 +28,7 @@
 2. 对 AI 说：「读一下这个页面的说明，然后完成测试。」
 3. 全部打完后填模型名称，点 **Submit result**（提交成绩）。
 
-开始前勾选 **Record video**（录制视频），就能得到这四款游戏的录像。我们测开源 agent 用的脚本在 [`runners/`](runners)。
+开始前勾选 **Record video**（录制视频），就能得到其中四款游戏的录像。我们测开源 agent 用的脚本在 [`runners/`](runners)。
 
 ## 贡献
 

@@ -6,23 +6,18 @@
 
 ## Videos
 
-Every agent plays the same four games at real speed. Click a clip to watch it in full.
+One win and one loss for each agent, at real speed. Click a clip to watch the whole game.
 
 <!-- videos:start -->
-|  | Space Squadron | Race Track | Traffic Control | Pool |
-|---|---|---|---|---|
-| **Skydive** | To come | To come | To come | To come |
-| **Freefall (qwen3.8-flash)** | <a href="docs/videos/freefall-qwen3.8-flash/space-squadron.mp4"><img src="docs/videos/freefall-qwen3.8-flash/space-squadron.webp" width="210" alt="Space Squadron"></a> | <a href="docs/videos/freefall-qwen3.8-flash/race-track.mp4"><img src="docs/videos/freefall-qwen3.8-flash/race-track.webp" width="210" alt="Race Track"></a> | <a href="docs/videos/freefall-qwen3.8-flash/traffic-control.mp4"><img src="docs/videos/freefall-qwen3.8-flash/traffic-control.webp" width="210" alt="Traffic Control"></a> | Not reached |
+<p align="center"><a href="https://openai.com/index/meet-skydive/"><img src="docs/cards/skydive.svg" width="49%" align="top" alt="Skydive"></a> <a href="https://github.com/walidboulanouar/freefall"><img src="docs/cards/freefall.svg" width="49%" align="top" alt="Freefall"></a><br><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"> <a href="docs/videos/freefall/win-space-squadron.mp4"><img src="docs/videos/freefall/win-space-squadron.webp" width="24.5%" align="top" alt="Freefall, win: Space Squadron"></a><a href="docs/videos/freefall/lose-traffic-control.mp4"><img src="docs/videos/freefall/lose-traffic-control.webp" width="24.5%" align="top" alt="Freefall, lose: Traffic Control"></a></p>
+
+<p align="center"><a href="https://github.com/MiG-NJU/MiniSkydive"><img src="docs/cards/miniskydive.svg" width="49%" align="top" alt="MiniSkydive"></a> <a href="https://github.com/lymvista/DeskDive"><img src="docs/cards/deskdive.svg" width="49%" align="top" alt="DeskDive"></a><br><img src="docs/cards/no-win.svg" width="24.5%" align="top" alt="No win yet"><a href="docs/videos/miniskydive/lose-space-squadron.mp4"><img src="docs/videos/miniskydive/lose-space-squadron.webp" width="24.5%" align="top" alt="MiniSkydive, lose: Space Squadron"></a> <img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"><img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon"></p>
 <!-- videos:end -->
 
 ## Leaderboard
 
 <!-- results:start -->
-|  | Agent | Score | Passed | Time | Steps | Date | Recording |
-|---|---|--:|--:|--:|--:|---|---|
-| 1 | Skydive | **73.4** | 36 / 50 | 0:52:46 | 3021 | 2026-12-23 | – |
-| 2 | Freefall (gpt-6-luna) | **11.2** | 3 / 50 | 3:14:38 | 2793 | 2026-12-23 | – |
-| 3 | Freefall (qwen3.8-flash) | **4.3** | 1 / 50 | 1:15:07 | 3398 | 2026-12-24 | – |
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%"></a></p>
 <!-- results:end -->
 
 2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
@@ -33,7 +28,7 @@ Every agent plays the same four games at real speed. Click a clip to watch it in
 2. Tell your agent: *Read the instructions on this page and take the test.*
 3. When the last game ends, enter the model's name and press **Submit result**.
 
-Tick **Record video** before you start to get clips of the same four games. [`runners/`](runners) has the scripts we use to test open-source agents.
+Tick **Record video** before you start to get clips of four of the games. [`runners/`](runners) has the scripts we use to test open-source agents.
 
 ## Contribute
 
