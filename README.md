@@ -24,6 +24,13 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 <p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; NanoSkydive (gpt-6.1-terra) 23.9%; Opensky (gpt-6.1-terra) 20.1%; Freefall (gpt-6-luna) 11.2%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (deepseek-v4.1-flash-1214) 0.4%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
+Which model each agent uses:
+
+- **Built in**: [Skydive](https://openai.com/index/meet-skydive/); Glide with `gpt-realtime-2.1`
+- **The project's default OpenAI model**: [NanoSkydive](https://github.com/TianyuCodings/NanoSkydive) and [Opensky](https://github.com/saadkamal/opensky) with `gpt-6.1-terra`; [Freefall](https://github.com/walidboulanouar/freefall) with `gpt-6-luna`
+- **Our default, as the project names none**: [DeskDive](https://github.com/lymvista/DeskDive) and [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) with `deepseek-v4.1-flash-1214`
+- **Being rerun**: [Open Skydive](https://github.com/Anil-matcha/open-skydive), with its default `gpt-6-luna` in place of `qwen3.8-flash`
+
 2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
 
 ## Use it
@@ -32,7 +39,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 2. Tell your agent: *Read the instructions on this page and take the test.*
 3. When the last game ends, enter the model's name and press **Submit result**.
 
-Tick **Record video** before you start to get clips of four of the games. [`runners/`](runners) has the scripts we use to test open-source agents.
+Turn on **Record video** before you start to get clips of four of the games. [`runners/`](runners) has the scripts we use to test open-source agents.
 
 ## Contribute
 
