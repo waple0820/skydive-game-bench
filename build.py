@@ -53,7 +53,7 @@ def chart():
     for i, d in enumerate(rows):
         y, r = top + i * step, d["run"]
         w = max(10, round(520 * r["score"] / 100))
-        out += words(36, y + 29, 25, "#fff", agent(d), 800) + words(36, y + 53, 16, "#aeb7e6", d["model"] or "ChatGPT desktop app", 500)
+        out += words(36, y + 29, 25, "#fff", agent(d), 800) + words(36, y + 53, 16, "#aeb7e6", d["name"].partition("(")[2].rstrip(")") or "ChatGPT desktop app", 500)
         out += f'<rect x="270" y="{y + 8}" width="520" height="44" rx="10" fill="#1f2860"/><rect x="270" y="{y + 8}" width="{w}" height="44" rx="10" fill="{"#ffc21f" if i == 0 else "#5b7cff"}"/>'
         inside = w > 250
         out += words(270 + w + (-16 if inside else 14), y + 36, 17, "#2a1b00" if inside and i == 0 else "#fff" if inside else "#aeb7e6", f"{r['passed']} of {len(r['levels'])} games passed", 600, "end" if inside else "start")
