@@ -78,26 +78,27 @@ def blank(text):
 
 
 def videos():
-    """Two agents to a row. Each has one win and one loss from docs/videos/<agent>/, made by tool/clip.py."""
+    """Two agents to a row. Each has one win and one loss from docs/videos/<agent>/, or two losses if it never won. tool/clip.py makes them."""
     best = {}
     for d in results(): best.setdefault(agent(d), d["run"]["passed"])
     cards, tops, clips = ROOT / "docs/cards", [], []
     cards.mkdir(parents=True, exist_ok=True)
     for name in [*best, *(n for n in SOON if n not in best)]:
         slug, sides, cells = name.lower().replace(" ", "-"), [], ""
-        for kind in ("win", "lose"):
-            f = next(iter(sorted((ROOT / "docs/videos" / slug).glob(kind + "-*.webp"))), None)
+        for part in ("lose", "lose2") if best.get(name) == 0 else ("win", "lose"):
+            kind = part.rstrip("2")
+            f = next(iter(sorted((ROOT / "docs/videos" / slug).glob(part + "-*.webp"))), None)
             if f:
-                game = f.stem[len(kind) + 1:].replace("-", " ").title()
+                game = f.stem[len(part) + 1:].replace("-", " ").title()
                 cells += f'<a href="docs/videos/{slug}/{f.stem}.mp4"><img src="docs/videos/{slug}/{f.name}" width="24.5%" align="top" alt="{name}, {kind}: {game}"></a>'
             else:
-                game, none = "", kind == "win" and best.get(name) == 0
-                cells += f'<img src="docs/cards/{"no-win" if none else "soon"}.svg" width="24.5%" align="top" alt="{"No win yet" if none else "Coming soon"}">'
+                game = ""
+                cells += f'<img src="docs/cards/soon.svg" width="24.5%" align="top" alt="Coming soon">'
             sides.append((kind, game))
         (cards / f"{slug}.svg").write_text(card(name, sides), encoding="utf-8")
         pic = f'<img src="docs/cards/{slug}.svg" width="49%" align="top" alt="{name}">'
         tops.append(f'<a href="{LINKS[name]}">{pic}</a>' if name in LINKS else pic); clips.append(cells)
-    (cards / "soon.svg").write_text(blank("Coming soon"), encoding="utf-8"); (cards / "no-win.svg").write_text(blank("No win yet"), encoding="utf-8")
+    (cards / "soon.svg").write_text(blank("Coming soon"), encoding="utf-8")
     return "\n\n".join('<p align="center">' + " ".join(tops[i:i + 2]) + "<br>" + " ".join(clips[i:i + 2]) + "</p>" for i in range(0, len(tops), 2))
 
 

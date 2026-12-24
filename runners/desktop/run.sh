@@ -8,7 +8,8 @@ set -u; : "${OPENAI_API_KEY:?}" "${OPENAI_BASE_URL:?}" "${AGENTS:?the folder the
 agent=$1 n=$2 minutes=${3:-240}
 here=$(cd "$(dirname "$0")" && pwd); out=${OUT:-out/$agent}; mkdir -p "$out"; out=$(cd "$out" && pwd)
 export DISPLAY=:$n XDG_SESSION_TYPE=x11 HOME=${AGENT_HOME:-$out/home}; unset WAYLAND_DISPLAY; mkdir -p "$HOME"
-export TASK='The browser page on screen is Skydive Game Bench, a test you are taking. Read the instructions on the page, click Start test, then play all 50 games in real time yourself, one after another. The rules of each game are at the top of the page. Keep acting: the games do not wait for you. When the last game is over, type "'${NAME:-$agent}'" as the model name and click Submit result. The task is complete only when the page says the result was submitted.'
+[ -n "${TASK:-}" ] || TASK='The browser page on screen is Skydive Game Bench, a test you are taking. Read the instructions on the page, click Start test, then play all 50 games in real time yourself, one after another. The rules of each game are at the top of the page. Keep acting: the games do not wait for you. When the last game is over, type "'${NAME:-$agent}'" as the model name and click Submit result. The task is complete only when the page says the result was submitted.'
+export TASK
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
 python3 "$here/relay.py" --port $((9000 + n)) --log "$out/model.jsonl" &
 export OPENAI_BASE_URL=http://127.0.0.1:$((9000 + n))/v1 OPENAI_API_KEY=placeholder

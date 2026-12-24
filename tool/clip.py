@@ -1,8 +1,8 @@
 """Turn a recorded clip into one of the README's videos (needs ffmpeg and pillow).
 
-python3 tool/clip.py <agent> win|lose <clip>
+python3 tool/clip.py <agent> win|lose|lose2 <clip>
 
-Each agent has one win and one loss. The clip keeps the name the page gave it, such as game-bench-pool.mp4. It becomes
+Each agent has one win and one loss. An agent that never won has two losses, lose and lose2. The clip keeps the name the page gave it, such as game-bench-pool.mp4. It becomes
 docs/videos/<agent>/win-pool.mp4, the whole game, and win-pool.webp, a silent loop of its last seconds with a play
 button. It replaces the agent's earlier win or loss. Nothing is sped up. Run python3 build.py afterwards.
 """
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT, LOOP, W, H = pathlib.Path(__file__).resolve().parent.parent, 9, 440, 264
 agent, kind, f = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
-assert kind in ("win", "lose"), "say win or lose"
+assert kind in ("win", "lose", "lose2"), "say win, lose or lose2"
 out = ROOT / "docs/videos" / agent.lower().replace(" ", "-"); out.mkdir(parents=True, exist_ok=True)
 name = kind + "-" + re.sub(r"^game-bench-|( \(\d+\))?\.\w+$", "", f.name); mp4 = out / (name + ".mp4")
 for old in out.glob(kind + "-*"): old.unlink()
