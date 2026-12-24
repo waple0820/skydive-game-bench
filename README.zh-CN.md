@@ -21,7 +21,7 @@
 ## 排行榜
 
 <!-- results:start -->
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; Freefall (gpt-6-luna) 11.2%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (qwen3.8-flash) 0.4%; NanoSkydive (qwen3.8-flash) 0.0%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; Freefall (gpt-6-luna) 11.2%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (deepseek-v4.1-flash-1214) 0.4%; NanoSkydive (qwen3.8-flash) 0.0%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
 限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
