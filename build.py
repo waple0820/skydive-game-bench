@@ -25,7 +25,7 @@ def without_results(s):
 LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive",
          "Open Skydive": "https://github.com/Anil-matcha/open-skydive", "NanoSkydive": "https://github.com/TianyuCodings/NanoSkydive",
          "Opensky": "https://github.com/saadkamal/opensky"}
-SOON = ("Opensky",)  # shown before they have a result
+SOON = ()  # shown before they have a result
 FONT = "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Segoe UI',system-ui,sans-serif"
 esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
