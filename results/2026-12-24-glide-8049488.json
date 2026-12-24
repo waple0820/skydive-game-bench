@@ -8,7 +8,7 @@
   "setup": "The Glide app on a MacBook Pro with an Apple M1 Max and macOS 27.0.1, playing in a normal Chrome window with real mouse and keyboard input. gpt-6.1-terra plans and qwen3.7-flash acts fast. It got the same task text as the other agents, and its limit per task was raised to 300 minutes.",
   "evidence": "",
   "submitter": "waple0820",
-  "notes": "This run used a different Mac from the f2d695b run. Six games ended as given up, although Glide was told never to give up: in Platform Dash and Tower Defense its log has clicks next to the Give up button just before the end, and in Dusk Runner, Race Track, Meteor Belt and Tank Battle the cause is not known. The model connection dropped once, at 73 minutes, and the task was started again after 5 seconds. While Glide was being developed, the log of one run, probably with seed 1, was used to find general problems, and parts of the log of the official f2d695b run were read while this version was in development.",
+  "notes": "Ran on a different Mac from f2d695b. Six games ended as given up although Glide was told not to: Platform Dash and Tower Defense after stray clicks near Give up, the other four for unknown reasons. The model connection dropped once and the task restarted after 5 s. In development, the log of a run probably with seed 1 and parts of the official f2d695b log were read.",
   "run": {
     "seed": 1,
     "score": 37.2,

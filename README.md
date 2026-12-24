@@ -21,7 +21,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 ## Leaderboard
 
 <!-- results:start -->
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (f2d695b) 42.3%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%; NanoSkydive (qwen3.8-flash) 0.0%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (f2d695b) 42.3%; Glide (8049488) 37.2%; Freefall (gpt-6-luna) 11.2%; Freefall (qwen3.8-flash) 4.3%; MiniSkydive (qwen3.8-flash) 0.4%; NanoSkydive (qwen3.8-flash) 0.0%; Open Skydive (qwen3.8-flash) 0.0%"></a></p>
 <!-- results:end -->
 
 2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
