@@ -98,6 +98,6 @@
 
   // ---------- effects ----------
   var sparks = [];
-  function pop(x, y, c, n) { if (!run) return; for (var i = 0; i < (n || 14); i++) { var a = Math.random() * 6.28, v = 60 + Math.random() * 240; sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, r: 2 + Math.random() * 4, c: c, t: .35 + Math.random() * .3 }); } if (sparks.length > 260) sparks.splice(0, sparks.length - 260); }
+  function pop(x, y, c, n) { if (!run) return; if (c !== "#ff5a4a") Sound.play("pop", n); for (var i = 0; i < (n || 14); i++) { var a = Math.random() * 6.28, v = 60 + Math.random() * 240; sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, r: 2 + Math.random() * 4, c: c, t: .35 + Math.random() * .3 }); } if (sparks.length > 260) sparks.splice(0, sparks.length - 260); }
   function effects(dt) { sparks = sparks.filter(function (p) { p.t -= dt; p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.t <= 0) return false; g.globalAlpha = Math.min(1, p.t * 3); flat(p.x, p.y, p.r, p.c); return true; }); g.globalAlpha = 1; }
   var rim = null; function finishLook() { if (!rim) rim = onto(W, H, function () { var q = g.createRadialGradient(W / 2, H * .45, H * .5, W / 2, H / 2, W * .66); q.addColorStop(0, "rgba(6,8,28,0)"); q.addColorStop(1, "rgba(6,8,28,.34)"); g.fillStyle = q; g.fillRect(0, 0, W, H); }, .5); g.drawImage(rim, 0, 0, W, H); }

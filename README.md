@@ -1,8 +1,8 @@
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/hero.png" alt="Skydive Game Bench: 50 games that never wait for the agent"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/hero.png" alt="Skydive Game Bench: games that never wait for the agent"></a></p>
 
 <p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><b>Take the test</b></a> · <a href="CONTRIBUTING.md">Submit a result</a> · <a href="README.zh-CN.md">中文</a></p>
 
-50 browser games for computer-use agents that watch the screen and act at the same time. The games run at real speed and do not stop while the agent thinks.
+65 browser games, 15 of them in 3D, for computer-use agents that watch the screen and act at the same time. The games run at real speed and do not stop while the agent thinks.
 
 ## Videos
 
@@ -35,7 +35,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive): `deepseek-v4.1-flash-1214`, our default
 <!-- models:end -->
 
-2 points for each game passed in time, up to 1 for an unfinished one, 100 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
+2 points for each game passed in time, up to 1 for an unfinished one. The leaderboard ranks by the first 50 games, 100 points at most. The 15 3D games are new and are listed separately, 30 points at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
 
 ## Use it
 

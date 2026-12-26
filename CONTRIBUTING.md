@@ -38,7 +38,7 @@ There are two ways onto the leaderboard.
 - The prompt gave no hints about single games. State the prompt in `setup` if it was more than "read the page and take the test".
 - One entry per agent, model and version. A new run replaces the old one only if the setup changed; please do not submit the best of many.
 
-Two more rules for the second edition, in [`v2/`](v2):
+Two more rules since the 3D games were added:
 
 - Actions an agent has queued in one game and that land in the next one count as its own. Nothing is cleared between games.
 - The first run counts. If the agent ends the test early and starts again, the games it had not played score 0.
@@ -53,10 +53,14 @@ There is nothing to install. `python3 build.py` puts `src/` and `results/` toget
 |---|---|
 | `src/games*.js`, `src/jig.js` | the rules of the games |
 | `src/skins.js`, `src/art.js` | how they look, all drawn in code |
+| `src/3d/` | the 3D games, one file each, drawn with three.js from `vendor/`. `stage.js` puts them on the screen, `shots/` has their front-page pictures |
+| `src/sound.js` | music and sound effects, made in code |
 | `src/engine.js` | the line-up, timing, scoring, recording and leaderboard |
 | `src/zh.js` | the Chinese text. Everything else is written in English |
 | `runners/` | scripts that let an open-source agent take the whole test |
 | `tool/play.py`, `tool/bots.js` | scripted players that finish every game with real mouse and keyboard input |
+| `tool/3d/play.py`, `tool/3d/bots.js` | the same for the 3D games. `mash` presses at random. `tool/3d/shots.py` takes the front-page pictures |
+| `tool/listen.py` | renders the music and effects to WAV files and measures how loud they are |
 | `tool/masher.py` | a blind player that presses at random, to catch games that luck can win |
 
 The scripted players read the games' internal state. They show that every game can be won. They are not a baseline.

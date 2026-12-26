@@ -3,17 +3,34 @@
 python3 build.py           write index.html, and the videos and leaderboard of the READMEs
 python3 build.py --check   fail if index.html was not built from the current src/ (results are not compared)
 """
-import json, pathlib, sys
+import base64, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
-JS = ("core.js", "art.js", "games.js", "games2.js", "games3.js", "jig.js", "skins.js", "zh.js")
+JS = ("core.js", "sound.js", "art.js", "games.js", "games2.js", "games3.js", "jig.js", "skins.js", "zh.js")
+DEEP = ("race", "drone", "claw", "glider", "lander", "fruit", "shield", "beads", "rail", "marble", "kick", "maze", "hockey", "well", "forklift")
+
+
+def three():
+    """three.js as a plain script: its closing export list becomes the object THREE."""
+    s = (ROOT / "vendor/three-0.170.0.module.min.js").read_text(encoding="utf-8")
+    body, names = re.fullmatch(r"(.*)export\{([^}]*)\};?\s*", s, re.S).groups()
+    pairs = (n.split(" as ") if " as " in n else (n, n) for n in names.split(","))
+    return "const THREE=(()=>{" + body + "return{" + ",".join(f"{b.strip()}:{a.strip()}" for a, b in pairs) + "}})();"
+
+
+def deep():
+    """The 3D games, in a scope of their own, and their pictures for the front page."""
+    read = lambda n: (ROOT / "src/3d" / n).read_text(encoding="utf-8")
+    js = "\n".join([three(), read("zh.js"), read("kit.js"), "const GAMES = [];", *(read(g + ".js") for g in DEEP if (ROOT / "src/3d" / (g + ".js")).exists()), read("stage.js")])
+    pics = {p.stem: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((ROOT / "src/3d/shots").glob("*.webp"))}
+    return "  var SHOTS = " + json.dumps(pics) + ";\n  var Stage = (() => {\n" + js.replace("</script", "<\\/script") + "\n})();"
 
 
 def page():
     read = lambda n: (ROOT / "src" / n).read_text(encoding="utf-8")
     files = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "results").glob("*.json"))]
     reviewed = "  var REVIEWED = " + json.dumps(files, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";"
-    return read("head.html") + "\n".join([*map(read, JS), reviewed, read("engine.js")]) + "</script>\n</body>\n</html>\n"
+    return read("head.html") + "\n".join([*map(read, JS), deep(), reviewed, read("engine.js")]) + "</script>\n</body>\n</html>\n"
 
 
 def without_results(s):

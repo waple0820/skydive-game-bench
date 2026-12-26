@@ -1,9 +1,8 @@
 // ---------- City Shield ----------
 // Missiles fall in one upright plane, z = 0, onto a city at night. A click picks the point on that plane where the next shell bursts.
 GAMES.push({
-  name: "City Shield", color: "#8a4dff", limit: 240,
+  name: "City Shield", color: "#8a4dff",
   goal: "Click the sky and the gun sends a shell that bursts there. The shell needs time to arrive, so aim ahead of the missile. Survive 5 waves. Only one missile per wave may get through, and shells are limited. A failed wave starts again.",
-  tests: "Aiming ahead, choosing what to stop first, saving shells.",
   make(r) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, W / H, .5, 900), solid = paint(), glow = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), puffs = new Puffs(scene, 160), ICO = new THREE.IcosahedronGeometry(1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 20), SX = 58; scene.fog = new THREE.Fog("#2a2b5e", 110, 420);
     const dome = sky({ top: "#0b1038", low: "#6b4a86", sun: [-.5, .42, -.8], glow: "#c9d4ff", cloud: .35 }); scene.add(dome); scene.add(new THREE.HemisphereLight("#7f8ce0", "#40306a", 1.7)); const moon = new THREE.DirectionalLight("#cfd9ff", 1.9); moon.position.set(-50, 70, 40); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -80, right: 80, top: 70, bottom: -40, near: 1, far: 220 }); moon.shadow.bias = -.0006; moon.shadow.normalBias = .1; scene.add(moon);
@@ -35,7 +34,6 @@ GAMES.push({
       s, scene, camera, info: () => s.wave > 4 ? "Waves 5 / 5" : `Wave ${s.wave + 1} / 5 · shot down ${s.kills} of ${SIZE[s.wave]} · got through ${s.leaks}`, dial: () => [s.ammo, "shells left"], far: () => (s.wave + s.best) / 5,
       down(x, y) { flat.set(x / W * 2 - 1, 1 - y / H * 2); ray.setFromCamera(flat, camera); const p = ray.ray.intersectPlane(sky0, new V3()); if (!p || p.y < 6 || !fire(p)) E.bad(x, y); },
       tick(dt) { if (world(dt)) E.win(); },
-      demo(dt) { const q = s.m.filter(m => m.p.y < 40 && !m.aim).sort((a, b) => a.p.y - b.p.y)[0]; if (q && s.reload <= 0) { let t = .6; for (let i = 0; i < 6; i++) t = Math.hypot(q.p.x + q.v.x * t, q.p.y + q.v.y * t - 6, 4) / s.V + .12; q.aim = true; s.ammo = 9; fire(dir.copy(q.p).addScaledVector(q.v, t).clone()); } const n = s.wave; world(dt); if (s.wave > 2) { s.wave = 0; wave(); } void n; },
       draw(dt) { puff -= dt; if (puff < 0) { puff = .045; s.m.forEach(q => trail.add(dir.copy(q.p).addScaledVector(q.v, -.6).clone(), new V3(0, .3, 0), .34, 1.5, "#ff9a4d", -.8)); s.shells.forEach(q => trail.add(q.p.clone(), new V3(), .24, .5, "#9fefff", -.8)); } trail.draw(dt); puffs.draw(dt); s.shells.forEach(q => { q.x.rotation.z += dt * 2; }); camera.position.set(0, 15, 66); camera.lookAt(0, 23.4, 0); dome.position.copy(camera.position); }
     };
   }

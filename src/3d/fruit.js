@@ -1,8 +1,7 @@
 // ---------- Fruit Slicer ----------
 GAMES.push({
-  name: "Fruit Slicer", color: "#ff5a3c", limit: 180,
+  name: "Fruit Storm", color: "#ff5a3c",
   goal: "Hold the mouse button and swipe through the fruit while it is in the air. Keep each swipe short. A round throws 6 fruits, slice at least 4 with no more than 9 swipes. Touching a black bomb ends the round at once. A lost round is thrown again. Pass 5 rounds.",
-  tests: "Swiping at the right moment, following several arcs, holding back from bombs.",
   make(r) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(36, W / H, .1, 100), puffs = new Puffs(scene, 220); scene.add(new THREE.HemisphereLight("#ffffff", "#a5794c", 1.6)); const sun = new THREE.DirectionalLight("#fff0d6", 3); sun.position.set(-5, 9, 11); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 9, bottom: -9, near: 1, far: 40 }); sun.shadow.normalBias = .03; scene.add(sun);
     const planks = texture(1024, 512, (x, y) => { const row = y >> 6, off = row * 173, k = (x + off) >> 8, v = fbm((x + off) / 70 + k * 9, y / 4 + row * 31, 4), t = hash(k, row) * .25, g = clamp(v * .9 + t - .1, 0, 1), gap = y % 64 < 2 || (x + off) % 256 < 2; return gap ? [58, 34, 20] : [lerp(176, 116, g), lerp(116, 70, g), lerp(68, 38, g)]; }), wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshStandardMaterial({ map: planks, roughness: .75 })); wall.position.z = -3.2; wall.receiveShadow = true; scene.add(wall);
@@ -27,7 +26,6 @@ GAMES.push({
       s, scene, camera, info: () => s.round > 4 ? "Rounds 5 / 5" : `Round ${s.round + 1} / 5 · sliced ${s.hit}, need 4`, dial: () => [s.left, "swipes left"], far: () => (s.round + s.best) / 5,
       down(x, y) { if (s.left <= 0) return; s.left--; last = at(x, y); cut = 0; path.length = 0; path.push({ p: last, t: s.t }); }, move(x, y) { slash(x, y); }, up() { last = null; },
       tick(dt) { if (world(dt)) E.win(); },
-      demo(dt) { const q = s.f.find(f => f.kind !== "bomb" && f.v.y < 2.4 && f.p.y > -1); if (q) { const a = s.t * 3; path.length = 0; for (let i = 0; i < 8; i++) path.push({ p: new V3(q.p.x + Math.cos(a) * (i - 3.5) * .5, q.p.y + Math.sin(a) * (i - 3.5) * .5, 0), t: s.t - (7 - i) * .012 }); s.f.splice(s.f.indexOf(q), 1); split(q, a); s.hit++; } world(dt); if (s.round > 2) s.round = 0; },
       draw(dt) {
         while (path.length && s.t - path[0].t > .16) path.shift(); const n = Math.min(14, path.length); for (let i = 0; i < 14; i++) { const q = path[Math.max(0, path.length - n + Math.min(i, n - 1))], o = path[Math.max(0, path.length - n + Math.min(i, n - 1) - 1)], p = q ? q.p : tmp.set(0, -50, 0), e = q && o && q !== o ? Math.atan2(q.p.y - o.p.y, q.p.x - o.p.x) + Math.PI / 2 : 0, w = n > 1 ? .13 * Math.min(1, i / Math.max(1, n - 1) + .05) : 0; for (const v of [0, 1]) { const k = (i * 2 + v) * 3; pos[k] = p.x + Math.cos(e) * w * (v ? 1 : -1); pos[k + 1] = p.y + Math.sin(e) * w * (v ? 1 : -1); pos[k + 2] = 1.6; } } ribbon.geometry.attributes.position.needsUpdate = true; ribbon.visible = n > 1;
         s.f.forEach(q => { if (q.o.spark) q.o.spark.scale.setScalar(.7 + Math.random() * .9); }); puffs.draw(dt); camera.position.set(0, .4, 19); camera.lookAt(0, 0, 0);

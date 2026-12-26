@@ -1,25 +1,27 @@
   // ---------- the line-up ----------
-  // Five abilities, played in this order. limit: seconds allowed per game.
+  // Five abilities and the 3D games, played in this order. limit: seconds allowed per game; LONG has the exceptions.
+  var LONG = { "100-Piece Jigsaw": 600, "Block Well": 300, "Bead Towers": 300 };
   var GROUPS = [
     { name: "Reflexes", c: "#ff5a3c", limit: 180, about: "Act the moment you see it. Half a beat late is a miss.", games: "Mole Patrol|Fruit Slicer|Falling Notes|Road Crossing|Dusk Runner|Canyon Glider|Star Dodge|Space Squadron|Big Fish, Small Fish|Knife Wheel" },
     { name: "Steady Control", c: "#2f7bff", limit: 180, about: "Hold, let go and keep correcting. Your hands never rest.", games: "Snake|Brick Breaker|Table Tennis|Slalom|Race Track|Platform Dash|Sky Hopper|Marble Maze|Moon Landing|Meteor Belt" },
     { name: "Many Things at Once", c: "#8a4dff", limit: 240, about: "Several things happen together. Decide what comes first.", games: "Traffic Control|Train Switch|Control Tower|Tower Defense|Tank Battle|Bomb Hunter|Maze Heist|Block Drop" },
     { name: "Planning", c: "#0fa56f", limit: 300, about: "The board does not rush you, but the clock keeps running.", games: "Gem Match|Box Pusher|Five in a Row|Four in a Row|Free Cell Seven|Pair Link|Car Escape|Number Merge|Tactics|Dark Maze|Dungeon Crawl|Trade Route" },
-    { name: "Aim and Touch", c: "#f0960a", limit: 240, about: "Direction, strength and landing point all have to be right.", games: "Tower Stack|Mini Golf|Pool|Bowling|Catapult|Bubble Shooter|Missile Defense|Parking|Typing Defense|100-Piece Jigsaw" }
+    { name: "Aim and Touch", c: "#f0960a", limit: 240, about: "Direction, strength and landing point all have to be right.", games: "Tower Stack|Mini Golf|Pool|Bowling|Catapult|Bubble Shooter|Missile Defense|Parking|Typing Defense|100-Piece Jigsaw" },
+    { name: "3D Worlds", c: "#0a9fb5", limit: 240, about: "Real depth, moving cameras and goals that hide behind things.", games: "Coast Race|Paper Plane|Rail Runner|Sky Marble|Lunar Hop|Drone Delivery|Forklift|Claw Machine|Free Kick|Fruit Storm|City Shield|Air Hockey|Crystal Maze|Block Well|Bead Towers" }
   ];
-  GROUPS.forEach(function (q, k) { q.games = q.games.split("|"); q.games.forEach(function (n) { var l = LV.find(function (v) { return v.name === n; }); l.group = k; l.limit = n === "100-Piece Jigsaw" ? 600 : q.limit; }); });
+  GROUPS.forEach(function (q, k) { q.games = q.games.split("|"); q.games.forEach(function (n) { var l = LV.find(function (v) { return v.name === n; }); l.group = k; l.limit = LONG[n] || q.limit; }); });
   var ORDER = [].concat.apply([], GROUPS.map(function (q) { return q.games; })); LV.sort(function (a, b) { return ORDER.indexOf(a.name) - ORDER.indexOf(b.name); });
   // How far along a game is, 0..1. Most say so themselves ("3 / 12" or "45%"); the rest are worked out here.
   var FAR = {
     "Brick Breaker": function (s) { return 1 - s.b.length / 32; }, "Space Squadron": function (s) { return ((s.wave - 1) * 21 + 21 - s.e.length) / 42; }, "Bubble Shooter": function (s) { return 1 - Object.keys(s.b).length / 102; }, "Pair Link": function (s) { return 1 - s.a.filter(function (v) { return v >= 0; }).length / 84; }, "Dungeon Crawl": function (s) { return s.f / 3; }, "Race Track": function (s) { return (s.lap + s.i / s.N) / 2; }, "Trade Route": function (s) { return (s.gold - 200) / 5800; }, "Table Tennis": function (s) { return s.me / 5; }, "Number Merge": function (s) { return (Math.max.apply(null, s.a) - 2) / 7; }, "Dark Maze": function (s) { return s.n / 4; }, "Tactics": function (s) { return 1 - s.u.filter(function (u) { return !u.me; }).length / 5; }
   };
-  function far(name, G) { var v, m; if (FAR[name]) v = FAR[name](G.s); else { var t = G.info(); m = /(\d+)%/.exec(t); if (m) v = m[1] / 100; else { m = /(\d+)\s*\/\s*(\d+)/.exec(t); v = m ? m[1] / m[2] : 0; } } return Math.round(clamp(v, 0, .99) * 100) / 100; }
+  function far(name, G) { var v, m; if (G.far) v = G.far(); else if (FAR[name]) v = FAR[name](G.s); else { var t = G.info(); m = /(\d+)%/.exec(t); if (m) v = m[1] / 100; else { m = /(\d+)\s*\/\s*(\d+)/.exec(t); v = m ? m[1] / m[2] : 0; } } return Math.round(clamp(v, 0, .99) * 100) / 100; }
 
   // ---------- engine ----------
-  var run = null, last = 0, acc = 0, glide = 0, marks = [], flash = 0, STEP = 1 / 120, READY = 3;
+  var run = null, last = 0, acc = 0, glide = 0, marks = [], flash = 0, best = 0, chimed = 0, STEP = 1 / 120, READY = 3;
   var E = {
-    bad: function (x, y) { if (run) marks.push({ x: x, y: y, t: performance.now() }); },
-    miss: function (x, y) { if (!run) return; E.bad(x, y); pop(x, y, "#ff5a4a", 20); flash = .35; run.miss++; },
+    bad: function (x, y) { if (!run) return; if (run.game.three) Stage.mark(x, y); else marks.push({ x: x, y: y, t: performance.now() }); },
+    miss: function (x, y) { if (!run) return; if (x === undefined) { x = W / 2; y = H / 2; } E.bad(x, y); if (run.game.three) Stage.flash(); else pop(x, y, "#ff5a4a", 20); Sound.play("miss"); flash = .35; run.miss++; },
     win: function () { finish("pass"); }
   };
   function sec(s) { s = Math.max(0, s); var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, q = Math.floor(s % 60), p = function (n) { return (n < 10 ? "0" : "") + n; }; return (h ? h + ":" + p(m) : m) + ":" + p(q); }
@@ -27,34 +29,40 @@
   function view(id) { ["home", "play", "over"].forEach(function (v) { $(v).hidden = v !== id; }); if (id !== "play") $(id).querySelector(".slot").appendChild($("clips")); window.scrollTo(0, 0); }
   var SEED = 1; // everyone gets the same openings
   function deal(i) { return LV[i].make(rng(SEED * 7919 + i * 104729 + 13)); }
+  function drop(G) { if (G && G.three) Stage.free(G.three.scene); }
+  function home() { drop(run && run.game); run = null; Sound.music(null); Sound.keep(null); view("home"); }
   function level(i) {
-    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); run.game = deal(i);
+    var l = LV[i], q = GROUPS[l.group]; run.i = i; run.steps = run.miss = 0; run.over = false; run.wait = READY; acc = 0; marks = []; sparks = []; flash = 0; held = {}; tapped = {}; $("stamp").hidden = true; calm(); drop(run.game); run.game = deal(i); best = 0; Stage.show(run.game.three); Sound.music(i); run.beep = 4;
     $("play").style.setProperty("--c", q.c); $("lv").textContent = T(l.name); $("num").textContent = (i + 1) + " / " + LV.length; $("goal").textContent = T(l.goal); $("redo").hidden = !l.redo; $("quit").textContent = T(run.one ? "Exit practice" : "End test"); $("r-cat").textContent = T(q.name); $("r-name").textContent = T(l.name); $("r-goal").textContent = T(l.goal); $("r-lim").textContent = F("Time limit: $1 minutes", l.limit / 60); $("ready").hidden = false;
     $("card").textContent = ""; LV.forEach(function (v, k) { var e = document.createElement("i"), r = run.res[k]; e.className = k === i ? "now" : r ? (r.state === "pass" ? "ok" : "no") : ""; e.style.setProperty("--g", GROUPS[v.group].c); if (k && LV[k - 1].group !== v.group) e.style.marginLeft = "7px"; $("card").appendChild(e); });
     size(); hud(); cv.focus({ preventScroll: true });
   }
   function spent() { return run.wait > 0 ? 0 : (performance.now() - run.t0) / 1000; }
   function finish(state) { // pass, giveup or timeout
-    if (!run || run.over) return; run.over = true; var l = LV[run.i], t = Math.min(l.limit, Math.round(spent() * 10) / 10), me = run; run.res[run.i] = { state: state, sec: t, steps: run.steps, miss: run.miss, far: state === "pass" ? 1 : far(l.name, run.game) }; held = {}; hud(t); $("ready").hidden = true; if (reel) reel.end = T(STATE[state][1]);
+    if (!run || run.over) return; run.over = true; var l = LV[run.i], t = Math.min(l.limit, Math.round(spent() * 10) / 10), me = run; run.res[run.i] = { state: state, sec: t, steps: run.steps, miss: run.miss, far: state === "pass" ? 1 : far(l.name, run.game) }; held = {}; hud(t); Sound.fade(); Sound.play(state === "pass" ? "pass" : "over"); $("ready").hidden = true; if (reel) reel.end = T(STATE[state][1]);
     var st = $("stamp"), sm = document.createElement("small"), r = run.res[run.i]; st.className = state === "pass" ? "ok" : "no"; st.textContent = T({ pass: "Passed", giveup: "Gave up", timeout: "Time up" }[state]); sm.textContent = state === "pass" ? F("Time $1 · Steps $2 · Misses $3", took(t), run.steps, run.miss) : F("$1% done", Math.round(r.far * 100)); st.appendChild(sm); st.hidden = false; if (state === "pass") for (var k = 0; k < 5; k++) pop(200 + k * 200, 260, ["#ffd23f", "#ff5a8a", "#4fb6ff", "#5fe08a", "#ff8a2e"][k], 24);
-    setTimeout(function () { if (run !== me) return; cut(); if (run.one) { run = null; view("home"); if (clips.length) $("clips").scrollIntoView({ block: "center" }); } else if (run.i + 1 < LV.length) level(run.i + 1); else report(); }, 1500);
+    setTimeout(function () { if (run !== me) return; cut(); if (run.one) { home(); if (clips.length) $("clips").scrollIntoView({ block: "center" }); } else if (run.i + 1 < LV.length) level(run.i + 1); else report(); }, 1500);
   }
-  function begin(one) { run = { res: [], one: one !== undefined }; view("play"); level(one || 0); }
+  var FROM = Math.min(LV.length, Math.max(1, +new URLSearchParams(location.search).get("from") || 1)) - 1; // ?from=51 starts the test at game 51
+  function begin(one) { Sound.wake(); run = { res: [], one: one !== undefined }; view("play"); level(one === undefined ? FROM : one); }
   function hud(t) { var l = LV[run.i], u = t === undefined ? spent() : t, left = Math.max(0, l.limit - u); $("clock").textContent = sec(Math.ceil(left)); $("clock").className = left < 20 ? "low" : ""; $("steps").textContent = run.steps; $("miss").textContent = run.miss; $("prog").textContent = T(run.game.info()); }
-  function size() { var b = $("stage").getBoundingClientRect(), k = Math.min(b.width / W, b.height / H); if (!(k > 0)) return; scale = k; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.width = W * k + "px"; cv.style.height = H * k + "px"; cv.width = Math.round(W * k * dpr); cv.height = Math.round(H * k * dpr); }
+  // A step forward in any game gets a chime.
+  function cheer(t) { var v = far(LV[run.i].name, run.game); if (v >= best + .02 && t - chimed > 250) { chimed = t; Sound.play("good"); } best = Math.max(best, v); Sound.keep(run.game.hum ? run.game.hum() : HUM[LV[run.i].name] ? HUM[LV[run.i].name](run.game.s) : null); }
+  var HUM = { "Moon Landing": function (s) { return s.burn > 0 ? ["jet", .5, .8] : null; }, "Race Track": function (s) { return ["engine", s.go ? .55 : .05, s.go ? .7 : .3]; } };
+  function size() { var b = $("stage").getBoundingClientRect(), k = Math.min(b.width / W, b.height / H); if (!(k > 0)) return; scale = k; dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.width = W * k + "px"; cv.style.height = H * k + "px"; cv.width = Math.round(W * k * dpr); cv.height = Math.round(H * k * dpr); Stage.size(W * k, H * k); }
   new ResizeObserver(function () { if (!$("play").hidden) { size(); paint(performance.now(), 0); } }).observe($("stage"));
   function paint(t, dt) {
-    if (!run) return; g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.globalAlpha = 1; g.save(); run.game.draw(); g.restore(); finishLook(); effects(dt);
+    if (!run) return; if (run.game.three) { Stage.paint(run.game.three, dt); return; } g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.globalAlpha = 1; g.save(); run.game.draw(); g.restore(); finishLook(); effects(dt);
     if (flash > 0) { flash -= dt; var a = clamp(flash * 1.6, 0, .5), q = g.createRadialGradient(W / 2, H / 2, H * .4, W / 2, H / 2, W * .62); q.addColorStop(0, "rgba(255,40,30,0)"); q.addColorStop(1, "rgba(255,40,30," + a + ")"); g.fillStyle = q; g.fillRect(0, 0, W, H); }
     marks = marks.filter(function (m) { return t - m.t < 450; }); marks.forEach(function (m) { g.globalAlpha = 1 - (t - m.t) / 450; line([[m.x - 20, m.y - 20], [m.x + 20, m.y + 20]], "#fff", 12); line([[m.x + 20, m.y - 20], [m.x - 20, m.y + 20]], "#fff", 12); line([[m.x - 20, m.y - 20], [m.x + 20, m.y + 20]], "#ff3b30", 7); line([[m.x + 20, m.y - 20], [m.x - 20, m.y + 20]], "#ff3b30", 7); g.globalAlpha = 1; });
   }
   function frame(t) {
     requestAnimationFrame(frame); var dt = Math.min(.25, (t - last) / 1000); last = t; if (!run || $("play").hidden) return;
-    if (run.wait > 0) { run.wait -= dt; $("r-n").textContent = Math.max(1, Math.ceil(run.wait)); if (run.wait <= 0) { run.wait = 0; run.t0 = performance.now(); $("ready").hidden = true; roll(); } }
+    if (run.wait > 0) { run.wait -= dt; var n = Math.max(1, Math.ceil(run.wait)); $("r-n").textContent = n; if (n < run.beep) { run.beep = n; Sound.play("count"); } if (run.wait <= 0) { run.wait = 0; run.t0 = performance.now(); $("ready").hidden = true; Sound.play("go"); roll(); } }
     else if (!run.over) {
       // fixed 120 ticks a second at real speed whatever the display rate; the game never waits
       if (run.game.tick) { acc += dt; while (acc >= STEP && run && !run.over) { acc -= STEP; run.game.tick(STEP); } }
-      if (run && !run.over) { if (spent() >= LV[run.i].limit) finish("timeout"); else hud(); }
+      if (run && !run.over) { if (spent() >= LV[run.i].limit) finish("timeout"); else { hud(); cheer(t); } }
     }
     paint(t, dt); film(t);
   }
@@ -63,7 +71,7 @@
   function pt(e) { var b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * W, (e.clientY - b.top) / b.height * H]; }
   function live() { return run && !run.over && !(run.wait > 0); }
   cv.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  cv.addEventListener("pointerdown", function (e) { if (!live() || !e.isPrimary || e.button === 1) return; e.preventDefault(); cv.focus({ preventScroll: true }); try { cv.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ } run.steps++; var p = pt(e); hits.push({ x: p[0], y: p[1], t: performance.now() }); if (run.game.down) run.game.down(p[0], p[1], e.button); });
+  cv.addEventListener("pointerdown", function (e) { if (!live() || !e.isPrimary || e.button === 1) return; e.preventDefault(); cv.focus({ preventScroll: true }); try { cv.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ } run.steps++; Sound.play("tap"); var p = pt(e); hits.push({ x: p[0], y: p[1], t: performance.now() }); if (run.game.down) run.game.down(p[0], p[1], e.button); });
   cv.addEventListener("pointermove", function (e) {
     if (!live() || !e.isPrimary || !run.game.move || !(e.buttons || LV[run.i].hover)) return;
     // in games steered by hovering, each separate glide of the mouse is a step
@@ -77,7 +85,7 @@
   window.addEventListener("keydown", function (e) {
     if (!run || run.over || $("play").hidden || e.ctrlKey || e.metaKey || e.altKey || e.key === "Tab" || e.key === "Shift" || e.key === "CapsLock") return;
     if (e.target.tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
-    if (!run.game.key) return; e.preventDefault(); var k = plain(e.key); held[k] = true; if (!live()) return; if (!e.repeat) { run.steps++; tapped[k] = performance.now() + 100; } run.game.key(e.key);
+    if (!run.game.key) return; e.preventDefault(); var k = plain(e.key); held[k] = true; if (!live()) return; if (!e.repeat) { run.steps++; Sound.play("tap"); tapped[k] = performance.now() + 100; } run.game.key(e.key, e.repeat);
   });
   window.addEventListener("keyup", function (e) { delete held[plain(e.key)]; });
   window.addEventListener("blur", function () { held = {}; });
@@ -87,18 +95,18 @@
   function calm() { if (arm) { arm.classList.remove("sure"); arm.textContent = arm.dataset.t; arm = null; } clearTimeout(armT); }
   function twice(b, ask, f) { b.addEventListener("click", function () { if (!run || run.over) return; if (arm === b) { calm(); f(); return; } calm(); arm = b; b.dataset.t = b.textContent; b.textContent = T(ask); b.classList.add("sure"); armT = setTimeout(calm, 15000); }); }
   twice($("skip"), "Click again to give up", function () { finish("giveup"); });
-  twice($("quit"), "Click again to leave", function () { cut(); if (run.one) { run = null; view("home"); } else { run.over = true; report(); } });
+  twice($("quit"), "Click again to leave", function () { cut(); if (run.one) home(); else { run.over = true; report(); } });
   $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i); run.steps++; cv.focus({ preventScroll: true }); });
 
   // ---------- recording ----------
   // With "Record video" on, a game is filmed at real speed with the score line on top and the agent's pointer and keys drawn in.
-  // The full test films these four, the same for every agent; practice films whatever is played. The clips stay in this tab until they are saved.
-  var DEMOS = ["Space Squadron", "Race Track", "Traffic Control", "Pool"], TOP = 80, reel = null, clips = [], ptr = null, hits = [];
+  // The full test films these five, the same for every agent; practice films whatever is played. The clips stay in this tab until they are saved.
+  var DEMOS = ["Space Squadron", "Race Track", "Traffic Control", "Pool", "Coast Race"], TOP = 80, reel = null, clips = [], ptr = null, hits = [];
   function roll() {
     cut(); hits = []; if (!$("rec").checked || !window.MediaRecorder || !run.one && DEMOS.indexOf(LV[run.i].name) < 0) return;
     try {
-      var c = el("canvas"), type = ["video/mp4;codecs=avc1.42E01F", "video/webm;codecs=vp9", "video/webm"].find(function (t) { return MediaRecorder.isTypeSupported(t); }), parts = [], name = LV[run.i].name; c.width = W; c.height = H + TOP;
-      var me = { x: c.getContext("2d"), t: 0, end: "", tape: new MediaRecorder(c.captureStream(30), { mimeType: type, videoBitsPerSecond: 5e6 }) };
+      var c = el("canvas"), type = ["video/mp4;codecs=avc1.42E01F,mp4a.40.2", "video/webm;codecs=vp9,opus", "video/mp4;codecs=avc1.42E01F", "video/webm;codecs=vp9", "video/webm"].find(function (t) { return MediaRecorder.isTypeSupported(t); }), parts = [], name = LV[run.i].name; c.width = W; c.height = H + TOP;
+      var film30 = c.captureStream(30), voice = Sound.stream(); if (voice) film30.addTrack(voice.clone()); var me = { x: c.getContext("2d"), t: 0, end: "", tape: new MediaRecorder(film30, { mimeType: type, videoBitsPerSecond: 5e6 }) };
       me.tape.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
       me.tape.onstop = function () { clips.push({ name: name, end: me.end, file: "game-bench-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + (/mp4/.test(type) ? ".mp4" : ".webm"), url: URL.createObjectURL(new Blob(parts, { type: type.split(";")[0] })) }); reels(); };
       reel = me; film(performance.now()); me.tape.start(1000);
@@ -109,7 +117,7 @@
     if (!reel || t - reel.t < 30) return; reel.t = t; var keep = g, l = LV[run.i], keys = Object.keys(held).concat(Object.keys(tapped).filter(function (k) { return !held[k] && tapped[k] + 150 > t; })), x = 24; g = reel.x; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
     try {
       g.fillStyle = "#171e4d"; g.fillRect(0, 0, W, TOP); g.fillStyle = GROUPS[l.group].c; g.fillRect(0, TOP - 5, W, 5); txt(l.name, 24, 38, 30, "#fff", "left", 800); txt(run.game.info(), W / 2 + 60, 38, 22, "#fff", "center", 700); txt(reel.end || sec(Math.ceil(Math.max(0, l.limit - spent()))), W - 24, 38, 28, reel.end ? "#ffc21f" : "#fff", "right", 800);
-      g.drawImage(cv, 0, TOP, W, H); g.translate(0, TOP);
+      g.drawImage(run.game.three ? Stage.canvas : cv, 0, TOP, W, H); g.translate(0, TOP); var dial = run.game.three && run.game.three.dial && run.game.three.dial(); if (dial) { box(W - 190, H - 92, 168, 76, 14, "rgba(13,18,51,.72)"); txt("" + dial[0], W - 38, H - 64, 40, "#fff", "right", 900); txt(dial[1], W - 38, H - 32, 14, "#c9d0f2", "right"); }
       hits = hits.filter(function (h) { return t - h.t < 400; }); hits.forEach(function (h) { g.globalAlpha = 1 - (t - h.t) / 400; disc(h.x, h.y, 10 + (t - h.t) / 12, null, "#fff", 9); disc(h.x, h.y, 10 + (t - h.t) / 12, null, "#ff3b30", 4); }); g.globalAlpha = 1;
       if (ptr) { g.beginPath(); [[0, 0], [0, 30], [7, 23.5], [12, 34.5], [17.5, 32], [12.5, 21.5], [22, 21]].forEach(function (p, i) { g[i ? "lineTo" : "moveTo"](ptr[0] + p[0], ptr[1] + p[1]); }); g.closePath(); g.fillStyle = "#111"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.lineJoin = "round"; g.stroke(); }
       keys.forEach(function (k) { var n = { " ": "Space", ArrowUp: "↑", ArrowDown: "↓", ArrowLeft: "←", ArrowRight: "→" }[k] || k.toUpperCase(), w = n.length > 1 ? 104 : 54; g.beginPath(); g.roundRect(x, H - 74, w, 50, 10); g.fillStyle = "rgba(255,255,255,.94)"; g.fill(); g.strokeStyle = "#171e4d"; g.lineWidth = 3; g.stroke(); txt(n, x + w / 2, H - 48, 26, "#171e4d", "center", 800); x += w + 10; });
@@ -127,15 +135,15 @@
   function points(q) { return q.state === "pass" ? 2 : q.far || 0; }
   function bar(k, c) { var b = el("span", "bar"), i = el("i"); i.style.width = Math.round(k * 100) + "%"; i.style.background = c; b.appendChild(i); return b; }
   function skills(levels) { // share of the points earned in each ability
-    var w = el("div", "skills"); GROUPS.forEach(function (G) { var a = levels.filter(function (q) { return G.games.indexOf(eng(q.game)) >= 0; }), k = a.reduce(function (n, q) { return n + points(q); }, 0) / Math.max(1, a.length * 2), d = el("div"); d.appendChild(el("b", "", T(G.name))); d.appendChild(bar(k, G.c)); d.appendChild(el("span", "pc", Math.round(k * 100) + "%")); w.appendChild(d); }); return w;
+    var w = el("div", "skills"); GROUPS.forEach(function (G) { var a = levels.filter(function (q) { return G.games.indexOf(eng(q.game)) >= 0; }), k = a.reduce(function (n, q) { return n + points(q); }, 0) / Math.max(1, a.length * 2), d = el("div"); if (!a.length) return; d.appendChild(el("b", "", T(G.name))); d.appendChild(bar(k, G.c)); d.appendChild(el("span", "pc", Math.round(k * 100) + "%")); w.appendChild(d); }); return w;
   }
   var STATE = { pass: ["ok", "Passed"], giveup: ["no", "Gave up"], timeout: ["no", "Time up"], none: ["na", "Not played"] };
   function ended(q) { var a = T(STATE[q.state][1]); return q.state === "pass" || q.state === "none" ? a : a + F(", $1% done", Math.round(q.far * 100)); }
   var doc = null, pending = null;
   function report() {
     var t = { seconds: 0, steps: 0, miss: 0, passed: 0, score: 0 }, lv = LV.map(function (l, i) { var q = run.res[i] || { state: "none", sec: 0, steps: 0, miss: 0, far: 0 }; t.seconds += q.sec; t.steps += q.steps; t.miss += q.miss; if (q.state === "pass") t.passed++; t.score += points(q); return { game: l.name, state: q.state, sec: q.sec, steps: q.steps, miss: q.miss, far: q.far }; });
-    doc = { seed: SEED, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; run = null;
-    var s = $("sum"); s.textContent = "";[[doc.score, T("Score out of 100")], [doc.passed + " / " + LV.length, T("Passed")], [took(doc.seconds), T("Total time")], [doc.steps, T("Total steps")], [doc.miss, T("Misses")]].forEach(function (p) { var d = el("div"); d.appendChild(el("b", "", p[0])); d.appendChild(el("span", "", p[1])); s.appendChild(d); }); $("prof").textContent = ""; $("prof").appendChild(skills(lv));
+    doc = { seed: SEED, score: Math.round(t.score * 10) / 10, passed: t.passed, seconds: Math.round(t.seconds * 10) / 10, steps: t.steps, miss: t.miss, levels: lv }; pending = null; drop(run.game); run = null; Sound.music(null); Sound.keep(null);
+    var s = $("sum"); s.textContent = "";[[doc.score, F("Score out of $1", LV.length * 2)], [doc.passed + " / " + LV.length, T("Passed")], [took(doc.seconds), T("Total time")], [doc.steps, T("Total steps")], [doc.miss, T("Misses")]].forEach(function (p) { var d = el("div"); d.appendChild(el("b", "", p[0])); d.appendChild(el("span", "", p[1])); s.appendChild(d); }); $("prof").textContent = ""; $("prof").appendChild(skills(lv));
     var tb = el("table"); tb.appendChild(rowOf("th", ["", "Game", "Ability", "Result", "Points", "Time", "Steps", "Misses"].map(T), [4, 5, 6, 7])); lv.forEach(function (q, i) { var m = STATE[q.state], no = q.state === "none"; tb.appendChild(rowOf("td", [i + 1, T(LV[i].name), T(GROUPS[LV[i].group].name), el("td", m[0], ended(q)), points(q).toFixed(1), no ? "–" : took(q.sec), no ? "–" : q.steps, no ? "–" : q.miss], [4, 5, 6, 7])); }); $("sheet").textContent = ""; $("sheet").appendChild(tb);
     $("msg").textContent = ""; $("send").disabled = false; $("send").textContent = T("Submit result"); view("over"); $("name").focus({ preventScroll: true });
   }
@@ -144,10 +152,12 @@
   var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = "https://github.com/waple0820/skydive-game-bench", OWNER = "waple0820"; // OWNER: whose results are official
   try { local = JSON.parse(localStorage.getItem(KEEP)) || []; } catch (_) { /* no storage here */ }
   function keep(v) { local.push(v); try { localStorage.setItem(KEEP, JSON.stringify(local)); } catch (_) { /* lasts until the page is closed */ } return v; }
+  // The 3D games came later: results from before them have 50 games. Every row is ranked by the first 50; the 3D points stand beside them.
+  function part(v, three) { var a = v.levels.filter(function (q) { return (GROUPS[5].games.indexOf(eng(q.game)) >= 0) === three; }); return a.some(function (q) { return q.state !== "none"; }) ? Math.round(a.reduce(function (n, q) { return n + points(q); }, 0) * 10) / 10 : null; }
   function same(a, b) { return a.score === b.score && a.steps === b.steps && a.seconds === b.seconds; }
   function board(a) { // every row once, best first
     var top = REVIEWED.map(function (f) { return Object.assign({ name: f.name, info: f }, f.run); });
-    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return q.score - p.score || p.seconds - q.seconds || p.steps - q.steps; });
+    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return (part(q, false) || 0) - (part(p, false) || 0) || (part(q, true) || 0) - (part(p, true) || 0) || p.seconds - q.seconds || p.steps - q.steps; });
   }
   function own(v) { return !!v.own || !!mine && v.name === mine.name && same(v, mine); }
   function why(e) { return (e && (e.code || e.message)) || T("unknown error"); }
@@ -159,10 +169,10 @@
     var b = $("ranks"); b.textContent = ""; b.appendChild(el("p", "note", T("Loading results…")));
     all().then(function (a) {
       b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
-      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Score", "", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7]));
+      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "First 50", "", "3D games", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7, 8]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); bt.appendChild(bar(v.score / (v.levels.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 9; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); var old = part(v, false), deep = part(v, true); bt.appendChild(bar((old || 0) / 100, "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", old === null ? "–" : old.toFixed(1)), bt, el("td", deep === null ? "r na" : "r big", deep === null ? T("Not tested") : deep.toFixed(1) + " / " + GROUPS[5].games.length * 2), v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7, 8]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });
@@ -193,13 +203,14 @@
   function shot(w) { var c = el("canvas"); c.width = w; c.height = Math.round(w * H / W); return c; }
   var thumbs = [], wall = [], turn = 0;
   function library() { $("groups").textContent = ""; GROUPS.forEach(function (G, k) {
-    var s = el("section", "grp"), h = el("header"), w = el("div", "lib"); s.style.setProperty("--c", G.c); h.appendChild(el("h3", "", T(G.name))); h.appendChild(el("p", "", T(G.about) + F(k === 4 ? " $1 minutes each, 10 for the jigsaw." : " $1 minutes each.", G.limit / 60))); h.appendChild(el("span", "", F("$1 games", G.games.length))); s.appendChild(h); s.appendChild(w); $("groups").appendChild(s);
-    LV.forEach(function (l, i) { if (l.group !== k) return; var b = el("button"), d = el("div"); b.type = "button"; thumbs[i] = shot(600); b.appendChild(thumbs[i]); d.appendChild(el("i", "", i + 1)); d.appendChild(el("b", "", T(l.name))); b.appendChild(d); b.appendChild(el("p", "", T(l.goal))); b.addEventListener("click", function () { begin(i); }); w.appendChild(b); });
+    var s = el("section", "grp"), h = el("header"), w = el("div", "lib"); s.style.setProperty("--c", G.c); h.appendChild(el("h3", "", T(G.name))); h.appendChild(el("p", "", T(G.about) + F(k === 4 ? " $1 minutes each, 10 for the jigsaw." : k === 5 ? " $1 minutes each, 5 for the two board games." : " $1 minutes each.", G.limit / 60))); h.appendChild(el("span", "", F("$1 games", G.games.length))); s.appendChild(h); s.appendChild(w); $("groups").appendChild(s);
+    LV.forEach(function (l, i) { if (l.group !== k) return; var b = el("button"), d = el("div"); b.type = "button"; if (l.three) { thumbs[i] = null; b.appendChild(still(l.name)); } else { thumbs[i] = shot(600); b.appendChild(thumbs[i]); } d.appendChild(el("i", "", i + 1)); d.appendChild(el("b", "", T(l.name))); b.appendChild(d); b.appendChild(el("p", "", T(l.goal))); b.addEventListener("click", function () { begin(i); }); w.appendChild(b); });
   }); pose(0, ++turn); }
-  // The wall is live: the games on it run at real speed, the point of the whole test.
-  "Big Fish, Small Fish|Fruit Slicer|Traffic Control|Space Squadron|Train Switch|Falling Notes|Moon Landing|Tower Defense|Star Dodge|Sky Hopper|Race Track|Canyon Glider".split("|").forEach(function (n) { var c = shot(520); $("wall").appendChild(c); wall.push({ i: ORDER.indexOf(n), c: c, G: null }); });
+  function still(n) { var e = el("img"); e.alt = ""; e.width = 600; e.height = 320; if (SHOTS[n]) e.src = SHOTS[n]; return e; } // 3D games show a picture taken by tool/3d/shots.py, so the front page needs no WebGL
+  // The wall is live: the 2D games on it run at real speed, the point of the whole test.
+  "Coast Race|Big Fish, Small Fish|Drone Delivery|Paper Plane|Space Squadron|Traffic Control|Tower Defense|Rail Runner|Star Dodge|Fruit Slicer|Claw Machine|Train Switch".split("|").forEach(function (n) { if (SHOTS[n]) { $("wall").appendChild(still(n)); return; } var c = shot(520); $("wall").appendChild(c); wall.push({ i: ORDER.indexOf(n), c: c, G: null }); });
   var calmly = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, MOVES = "Big Fish, Small Fish|Fruit Slicer|Traffic Control|Space Squadron|Train Switch|Falling Notes|Tower Defense|Star Dodge".split("|");
-  function pose(k, my) { var n = wall.length; if (my !== turn || k >= n + LV.length) return; if (!run) { if (k < n) { wall[k].G = posed(wall[k].i); shoot(wall[k].c, wall[k].G); } else shoot(thumbs[k - n], posed(k - n)); k++; } setTimeout(function () { pose(k, my); }, run ? 1000 : 4); }
+  function pose(k, my) { var n = wall.length; if (my !== turn || k >= n + LV.length) return; if (!run) { if (k < n) { wall[k].G = posed(wall[k].i); shoot(wall[k].c, wall[k].G); } else if (thumbs[k - n]) shoot(thumbs[k - n], posed(k - n)); k++; } setTimeout(function () { pose(k, my); }, run ? 1000 : 4); }
   function stroll() { if (run || $("home").hidden || document.hidden || window.scrollY > 700) return; wall.forEach(function (w) { if (!w.G || MOVES.indexOf(LV[w.i].name) < 0) return; w.age = (w.age || 0) + .05; if (w.age > 14) { w.age = 0; w.G = posed(w.i); } adv(w.G, .05); shoot(w.c, w.G); }); }
   window.addEventListener("beforeunload", function (e) { if (run && !run.one) e.preventDefault(); });
   if (!calmly) setInterval(stroll, 50);
@@ -209,8 +220,10 @@
     lang = l; try { localStorage.setItem(LANG_KEY, l); } catch (_) { /* lasts until the page is closed */ }
     document.documentElement.lang = l === "zh" ? "zh-CN" : "en"; $("lang").textContent = l === "zh" ? "English" : "中文"; $("lang").lang = l === "zh" ? "en" : "zh-CN";
     document.querySelectorAll("[data-t]").forEach(function (e) { if (!e.words) e.words = e.innerHTML; e.innerHTML = T(e.words); }); reels(); $("name").placeholder = T("For example: model + framework"); cv.setAttribute("aria-label", T("Game screen"));
-    if (REPO) { $("repo").href = REPO; $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } library();
+    if (REPO) { $("repo").href = REPO; $("how").hidden = false; $("how").querySelector("a").href = REPO + "/blob/main/CONTRIBUTING" + (l === "zh" ? ".zh-CN" : "") + ".md"; } ear(); library();
   }
+  function ear() { document.querySelectorAll(".ear").forEach(function (b) { b.textContent = T(Sound.on ? "Sound on" : "Sound off"); b.setAttribute("aria-pressed", Sound.on); }); }
+  document.querySelectorAll(".ear").forEach(function (b) { b.addEventListener("click", function () { if (Sound.flip()) { if (run) Sound.music(run.i); Sound.play("good"); } ear(); if (run) cv.focus({ preventScroll: true }); }); });
   $("lang").addEventListener("click", function () { speak(lang === "zh" ? "en" : "zh"); ranks(); });
   speak(lang);
   ranks();

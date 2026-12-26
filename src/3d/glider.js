@@ -1,8 +1,7 @@
 // ---------- Canyon Glider ----------
 GAMES.push({
-  name: "Canyon Glider", color: "#ff5a3c", limit: 180,
+  name: "Paper Plane", color: "#ff5a3c",
   goal: "The paper plane flies on its own. Hold ← or → to turn, ↑ to climb and ↓ to dive. Fly through 12 rings in order. The next ring is yellow. If you miss a ring or hit the rock, you start again at the last ring you passed.",
-  tests: "Lining up with a ring in depth, turning early, small steady corrections.",
   make(r) {
     const GAP = 68, L = 120 + GAP * 11, SUN = [.35, .75, .4], LOW = "#f8dcb8", a = r() * TAU, b = r() * TAU, path = new Path(u => ramp(150, 340, u) * (36 * Math.sin(u / 96 + a) + 15 * Math.sin(u / 43 + b)), () => 0, -130, L + 420), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, W / H, .3, 1800); scene.fog = new THREE.Fog(LOW, 120, 620);
     const dome = sky({ sun: SUN, top: "#3c86cf", low: LOW, cloud: .7 }), light = daylight(scene, { sun: SUN, color: "#ffe6bf", power: 3.3, skyColor: "#cfe2ff", ground: "#a8643c", fill: 1.25, reach: 58 }), puffs = new Puffs(scene, 90), sea = water({ sun: SUN, deep: "#1e6f73", shallow: "#57b7a4", low: LOW, near: 120, far: 620, size: 2600 }); scene.add(dome, sea);
@@ -30,7 +29,6 @@ GAMES.push({
         if (s.stun > 0) { if ((s.stun -= dt) <= 0) { place(); first = true; } return; } const [x, y] = axis(); s.w = damp(s.w, x * 1.05, 5, dt); s.k = damp(s.k, -y * .5, 3.2, dt); s.a += s.w * dt; dir(); const g = rings[s.n], was = q.copy(s.p).sub(g.p).dot(g.f); s.p.addScaledVector(f, s.v * dt); if (s.p.y > 30) s.p.y = 30; const now = q.copy(s.p).sub(g.p).dot(g.f);
         if (was < 0 && now >= 0) { q.addScaledVector(g.f, -now); if (q.length() < 4.9) { s.n++; puffs.burst(g.p, ["#ffd23f", "#ffffff", "#5fe08a"], 22, 7, .24, 1); if (s.n >= 12) return E.win(); } else return fail(); } if (now > 4 || s.p.y < .7 || high(s.p.x, s.p.z) > s.p.y - .5) fail();
       },
-      demo(dt) { s.u = ((s.u || 40) + 14 * dt); if (s.u > L) s.u = 40; let i = clamp((s.u - 120) / GAP, 0, 10.99); const j = Math.floor(i), k = ramp(0, 1, i - j), h = path.heading(s.u), p0 = rings[j], p1 = rings[j + 1], loc = z => { const m = path.near(z.x, -z.z); return m.d; }; const D = lerp(p0.D ??= loc(p0.p), p1.D ??= loc(p1.p), k); s.p.copy(path.spot(s.u, s.u < 120 ? D * ramp(40, 120, s.u) : D, lerp(p0.p.y, p1.p.y, k))); s.w = clamp((path.heading(s.u + 5) - h) * 6, -1, 1); s.a = h; s.n = s.u < 120 ? 0 : j + 1; },
       draw(dt) {
         const t = performance.now() / 1000; dir(); plane.visible = s.stun <= 0; plane.position.copy(s.p); plane.rotation.order = "YXZ"; plane.rotation.set(s.k * 1.1, -s.a, damp(plane.rotation.z, -s.w * .75, 7, dt)); plane.position.y += Math.sin(t * 2) * .05;
         rings.forEach((g, i) => { const c = i < s.n ? "#39c06a" : i === s.n ? "#ffd21f" : "#ffffff"; g.m.material.color.set(c); g.m.material.emissive.set(c); g.m.material.emissiveIntensity = i === s.n ? .55 + .25 * Math.sin(t * 6) : .08; g.m.visible = i >= s.n - 1; }); puffs.draw(dt);

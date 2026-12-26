@@ -1,8 +1,8 @@
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/hero.png" alt="Skydive Game Bench：50 款不等人的游戏"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/hero.png" alt="Skydive Game Bench：不等人的游戏"></a></p>
 
 <p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><b>开始测试</b></a> · <a href="CONTRIBUTING.zh-CN.md">提交成绩</a> · <a href="README.md">English</a></p>
 
-50 款网页游戏，测 AI 边看屏幕边操作电脑的能力。游戏按真实速度运行，AI 思考时也不会停。
+65 款网页游戏，其中 15 款是 3D，测 AI 边看屏幕边操作电脑的能力。游戏按真实速度运行，AI 思考时也不会停。
 
 ## 视频
 
@@ -35,7 +35,7 @@
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)：`deepseek-v4.1-flash-1214`，我们的默认模型
 <!-- models:end -->
 
-限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 100。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
+限时内通关一款得 2 分，没通关按进度最多得 1 分。排行榜按前 50 款排名，满分 100；15 款 3D 游戏是新加的，单独列分，满分 30。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
 
 ## 怎么用
 

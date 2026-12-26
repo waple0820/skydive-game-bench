@@ -1,9 +1,8 @@
 // ---------- Claw Machine ----------
 // Inside a claw machine, seen from the front. x runs right, z runs toward the viewer. The toys ride on a turntable that never stops.
 GAMES.push({
-  name: "Claw Machine", color: "#f0960a", limit: 180,
+  name: "Claw Machine", color: "#f0960a",
   goal: "The arrow keys move the claw left, right, back and forward. Space sends it down. Catch the toy shown in the corner: same shape and same color. Catch 4. The table keeps turning and the claw needs a second to reach it, so aim ahead. A wrong toy or an empty claw is a mistake.",
-  tests: "Depth from shadows, a swinging claw, aiming ahead of a moving goal, telling lookalikes apart.",
   make(r) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, W / H, .1, 80), show = new THREE.Scene(), lens = new THREE.PerspectiveCamera(30, 1, .1, 20), solid = paint({ roughness: .45 }), BALL = new THREE.SphereGeometry(1, 28, 18), ROD = new THREE.CylinderGeometry(1, 1, 1, 24), CONE = new THREE.ConeGeometry(1, 1, 24), RIM = new THREE.TorusGeometry(1, .06, 10, 64), puffs = new Puffs(scene, 90); scene.background = tint("#120b2c");
     const HUE = { red: "#f0392e", blue: "#2c6bf0", yellow: "#ffc615", green: "#25ad5c", pink: "#ff6fae", white: "#f6f3ec" }, DARK = "#1b1a24";
@@ -59,7 +58,6 @@ GAMES.push({
       s, scene, camera, spot, info: () => `Caught ${s.n} / 4`, far: () => s.n / 4, label: "Catch this one", insetTop: true, insetSize: .29,
       key(k) { if (k === " " && s.mode === "aim") s.mode = "down"; },
       tick(dt) { const [ax, ay] = axis(); if (machine(dt, ax, ay)) E.win(); },
-      demo(dt) { if (s.n >= 3 && s.mode === "aim") { s.n = 0; toys.forEach(q => { if (!q.on) { q.on = true; q.m.visible = true; table.add(q.m); q.m.position.set(Math.sin(q.a) * q.d, 0, Math.cos(q.a) * q.d); } }); next(); } const q = toys.find(t => t.on && t.kind === want[s.n].kind && t.hue === want[s.n].hue); let a = [0, 0]; if (s.mode === "aim" && q) { const e = angle(q) + s.dir * s.drop, x = Math.sin(e) * q.d, z = Math.cos(e) * q.d; a = toward(x, z); if (Math.hypot(x - s.x - s.ox, z - s.z - s.oz) < .15 && Math.hypot(s.wx, s.wz) < .35) s.mode = "down"; } machine(dt, ...a); },
       draw(dt) {
         table.rotation.y = s.turn; const x = s.x + s.ox, z = s.z + s.oz; rail.position.set(0, TOP + .3, s.z); cart.position.set(s.x, TOP + .1, s.z); head.position.set(x, s.y, z); head.rotation.set(s.oz * -.35, 0, s.ox * .35); v.set(s.x, TOP, s.z); u.set(x, s.y + .3, z); cable.position.copy(v).add(u).multiplyScalar(.5); cable.scale.set(.035, v.distanceTo(u), .035); u.sub(v).normalize(); cable.quaternion.setFromUnitVectors(new V3(0, 1, 0), u); prongs.forEach(g => { g.rotation.x = lerp(.32, -.42, s.open); });
         if (s.hold && s.mode !== "let") s.hold.m.position.set(x + s.grip.x * .4, s.y - LOW + .02, z + s.grip.z * .4); sway += dt; if (sample) sample.rotation.y = sway * .9; for (let i = 0; i < 44; i++) bulbs.setColorAt(i, tint((i + Math.floor(sway * 5)) % 3 ? "#ffe08a" : "#ff5a9c")); bulbs.instanceColor.needsUpdate = true; puffs.draw(dt); camera.position.set(-.35, 6.9, 11.3); camera.lookAt(-.45, 1.75, .1); camera.fov = 34;

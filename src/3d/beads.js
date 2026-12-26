@@ -1,9 +1,8 @@
 // ---------- Bead Towers ----------
 // Four in a row on a 4 x 4 x 4 board. Cell i = x + 4 z + 16 y. The board turns with the arrow keys, so lines can be seen from every side.
 GAMES.push({
-  name: "Bead Towers", color: "#0fa56f", limit: 300, hover: true,
+  name: "Bead Towers", color: "#0fa56f", hover: true,
   goal: "You are red. Click a peg to drop a bead on it. Get 4 in a straight line: flat, upright or slanted in any direction. ← and → turn the board. Each move has 20 seconds, then you lose your turn. Beat the computer 3 times. It gets better each time.",
-  tests: "Reading a 3D board from a flat picture, choosing a better view, planning under a clock.",
   make(r) {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, W / H, .1, 200), solid = paint({ roughness: .5 }), puffs = new Puffs(scene, 120), CYL = new THREE.CylinderGeometry(1, 1, 1, 28), GAP = 1.5, RISE = .86; scene.background = tint("#e9dcc6"); scene.fog = new THREE.Fog("#e9dcc6", 26, 60);
     scene.add(new THREE.HemisphereLight("#ffffff", "#b99c78", 1.5)); const sun = new THREE.DirectionalLight("#fff0d8", 2.9); sun.position.set(-6, 13, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .03; scene.add(sun);
@@ -33,7 +32,6 @@ GAMES.push({
         s.vy = damp(s.vy, axis()[0] * 1.7, 8, dt); s.yaw += s.vy * dt; if (s.end) { if ((s.end -= dt) <= 0) { s.end = 0; if (s.result > 0) { s.wins++; s.best = 0; if (s.wins >= 3) { s.wins = 3; return E.win(); } } clear(); } return; }
         if (s.turn === 1) { if ((s.clock -= dt) <= 0) { E.miss(W / 2, H / 2); s.turn = 2; s.wait = .5; } return; } if ((s.wait -= dt) > 0) return; const i = put(reply(), 2); s.turn = 1; s.clock = 20; if (wins(i, 2)) over(-1, i); else if (full()) over(0);
       },
-      demo(dt) { s.yaw += dt * .3; s.wait -= dt; if (s.end) { if ((s.end -= dt) <= 0) { s.end = 0; clear(); } return; } if (s.wait > 0) return; s.wait = 1; const free = [...Array(16).keys()].filter(p => top(p) >= 0), who = s.turn, p = free.find(q => wins(top(q), who)) ?? free.find(q => wins(top(q), 3 - who)) ?? free[Math.floor(r() * free.length)], i = put(p, who); s.turn = 3 - who; if (wins(i, who)) { const q = ON[i].find(l => LINES[l].every(k => s.b[k] === who)); s.beads.forEach(m => { m.glow = LINES[q].includes(m.cell); }); s.end = 2.4; } else if (full()) s.end = 1.5; },
       draw(dt) { const t = performance.now() / 1000; table.rotation.y = s.yaw; s.beads.forEach(m => { if (m.position.y > m.to || m.v < 0) { m.v -= 34 * dt; m.position.y += m.v * dt; if (m.position.y < m.to) { m.position.y = m.to; m.v = m.v < -3 ? -m.v * .22 : 0; } } const k = m.glow ? 1.06 + .08 * Math.sin(t * 9) : 1; m.scale.setScalar(k); }); const p = s.hot; ghost.visible = p >= 0 && top(p) >= 0 && s.turn === 1 && !s.end; pegs.forEach((m, i) => m.material.color.set(i === p && s.turn === 1 ? "#ffd23f" : "#f0d6a8")); if (ghost.visible) ghost.position.set(pegs[p].position.x, .43 + Math.floor(top(p) / 16) * RISE, pegs[p].position.z); puffs.draw(dt); camera.position.set(0, 9.6, 13.2); camera.lookAt(0, 1.35, 0); }
     };
   }

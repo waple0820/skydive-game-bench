@@ -1,9 +1,8 @@
 // ---------- Coast Race ----------
 // A road along a cliff, seen from behind the car. The road is a curve x = f(u): u runs forward (world z is -u), d is the distance to the right of the center line.
 GAMES.push({
-  name: "Coast Race", color: "#ff5a3c", limit: 180,
+  name: "Coast Race", color: "#ff5a3c",
   goal: "Hold ↑ for gas, ↓ to brake, ← and → to steer. Drive on the right and overtake slow traffic when the other lane is clear. Reach the finish line. After a crash you go back to the last orange gate.",
-  tests: "Distance to oncoming cars, bends hidden behind crests, steering while everything moves.",
   make(r) {
     const L = 2300, U0 = -90, U1 = L + 420, n = U1 - U0 + 1, X = new Float32Array(n), Y = new Float32Array(n), DX = new Float32Array(n), S = new Float32Array(n), a = r() * TAU, b = r() * TAU, c = r() * TAU, e = r() * TAU, SUN = [.66, .62, .3], LOW = "#cfe5f2";
     const fx = u => ramp(110, 330, u) * (62 * Math.sin(u / 104 + a) + 21 * Math.sin(u / 45 + b)), fy = u => 24 + 6.5 * Math.sin(u / 92 + c) + 5 * Math.sin(u / 38 + e) * ramp(30, 160, u);
@@ -96,7 +95,6 @@ GAMES.push({
         if (s.safe <= 0) for (const q of cars) { const k = Math.hypot(1, at(DX, s.u)); if (Math.abs(q.u - s.u) * k < q.o.half + 2.1 && Math.abs(q.d - s.d) < q.o.wide + .9) return crash("car"); }
         if (s.gate < gates.length && s.u > gates[s.gate]) { s.gate++; const p = spot(s.u, 0, 6); puffs.burst(p, ["#ffd23f", "#ff7a1a", "#ffffff"], 20, 7, .22, 1); } if (s.u >= L) { puffs.burst(spot(L + 4, 0, 6), ["#ffd23f", "#ff5a8a", "#4fb6ff", "#5fe08a"], 60, 12, .3, 1.6); E.win(); }
       },
-      demo(dt) { cars.forEach(q => { move(q, dt); if (q.way > 0 && q.v < 24) q.v = 24; }); s.u += 24 * dt / Math.hypot(1, at(DX, s.u)); if (s.u > L) s.u = 60; const p = spot(s.u, 2.5); s.x = p.x; s.z = p.z; s.v = 24; s.d = 2.5; const na = Math.atan(at(DX, s.u)); s.st = clamp((Math.atan(at(DX, s.u + 6)) - na) * 5, -1, 1); s.a = na; cars.forEach(q => { q.o.hide = q.way > 0 && Math.abs(q.u - s.u) < 9; }); },
       draw(dt) {
         t += dt; const g = Math.atan((at(Y, s.u + 1.5) - at(Y, s.u - 1.5)) / 3 / Math.hypot(1, at(DX, s.u))), y = at(Y, s.u), along = Math.cos(s.a - Math.atan(at(DX, s.u))); mine.position.set(s.x, y + (s.rough ? Math.sin(t * 60) * .03 : 0), s.z); mine.rotation.order = "YXZ"; mine.rotation.set(g * along, -s.a + (s.stun > 0 ? (1.1 - s.stun) * 5 : 0), 0); s.roll = damp(s.roll, -s.st * Math.min(1, s.v / 25) * .06, 8, dt); mine.tilt.rotation.z = s.roll; mine.visible = !(s.safe > 0 && Math.floor(t * 9) % 2); mine.wheels.forEach(w => { w.spin.rotation.x -= s.v * dt / .36; w.rotation.y = w.front ? -s.st * .42 : 0; });
         cars.forEach(q => { const m = at(DX, q.u), o = q.o, k = Math.hypot(1, m); o.position.copy(spot(q.u, q.d)); o.rotation.order = "YXZ"; o.rotation.set(q.way * Math.atan((at(Y, q.u + 2) - at(Y, q.u - 2)) / 4 / k), -Math.atan(m) + (q.way < 0 ? Math.PI : 0), 0); o.visible = !o.hide && Math.abs(q.u - s.u) < 700; if (o.visible) o.wheels.forEach(w => { w.spin.rotation.x -= q.v * dt / .36; }); }); marks.forEach((m, i) => { m.visible = Math.abs(gates[i] - s.u) < 750; });

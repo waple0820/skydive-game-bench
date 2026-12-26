@@ -16,8 +16,9 @@ LEVEL = {"game", "state", "sec", "steps", "miss", "far"}
 def limits():
     """The line-up and the time limit of each game, read from the page's own source."""
     src = (ROOT / "src/engine.js").read_text(encoding="utf-8")
+    long = json.loads(re.search(r"var LONG = (\{.*?\});", src).group(1))
     out = [(g, int(sec)) for sec, games in re.findall(r'limit: (\d+), about: "[^"]*", games: "([^"]*)"', src) for g in games.split("|")]
-    return dict(out + [("100-Piece Jigsaw", 600)])
+    return {g: long.get(g, sec) for g, sec in out}
 
 
 def number(v, whole=False):
@@ -54,7 +55,7 @@ def check(path, games):
     r = d["run"]
     if not isinstance(r, dict) or set(r) != RUN or not isinstance(r["levels"], list) or any(not isinstance(q, dict) or set(q) != LEVEL for q in r["levels"]):
         return bad + ["run is not a record copied from the result page"]
-    if [q["game"] for q in r["levels"]] != list(games):
+    if [q["game"] for q in r["levels"]] not in (list(games), list(games)[:50]):  # 50: from before the 3D games
         return bad + [f"run.levels must list the {len(games)} games in order"]
     if r["seed"] != 1:
         bad.append("run.seed must be 1, as the page writes it")
@@ -81,7 +82,7 @@ def check(path, games):
 
 if __name__ == "__main__":
     games, failed = limits(), False
-    assert len(games) == 50, "could not read the line-up from src/engine.js"
+    assert len(games) == 65, "could not read the line-up from src/engine.js"
     for p in [pathlib.Path(a) for a in sys.argv[1:]] or sorted((ROOT / "results").glob("*")):
         bad = check(p, games)
         failed |= bool(bad)

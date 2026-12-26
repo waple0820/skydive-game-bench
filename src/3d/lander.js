@@ -1,8 +1,7 @@
 // ---------- Moon Landing ----------
 GAMES.push({
-  name: "Moon Landing", color: "#2f7bff", limit: 240,
+  name: "Lunar Hop", color: "#2f7bff",
   goal: "Hold Space to fire the engine. The arrow keys push the ship away from you, toward you, left and right. Land on the lit pad, slower than 3 m/s and without drifting. Land on 3 pads. After a crash you start again from the last pad.",
-  tests: "Braking against drift, height from shadows, steering in two directions while falling.",
   make(r) {
     const SUN = [-.62, .5, .35], scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(52, W / H, .3, 1600), belly = new THREE.PerspectiveCamera(54, 1, .2, 300); scene.background = tint("#05060d"); const light = daylight(scene, { sun: SUN, color: "#fff6e6", power: 3.6, skyColor: "#7f8fb8", ground: "#56504c", fill: .95, reach: 62 }), solid = paint({ roughness: .55 }), puffs = new Puffs(scene, 130);
     const pads = [[0, 0]], turn = r() < .5 ? -1 : 1; for (let i = 0; i < 3; i++) { const dir = Math.PI + turn * (i % 2 ? -1 : 1) * (.55 + r() * .75); // never behind the camera
@@ -32,7 +31,6 @@ GAMES.push({
         if (s.p.y > f) return; const soft = -s.v.y <= 3, still = Math.hypot(s.v.x, s.v.z) <= 2.2, home0 = Math.hypot(s.p.x - marks[s.n].x, s.p.z - marks[s.n].z) < 5; s.p.y = f; if (away < 5) s.best = Math.max(s.best, .4);
         if (away < 5 && soft && still) { s.n++; s.best = 0; s.on = true; s.v.set(0, 0, 0); puffs.burst(new V3(g.x, g.y + 1, g.z), ["#7dffb0", "#ffd23f", "#ffffff"], 34, 8, .24, 1.3, 4); if (s.n >= 3) E.win(); } else if (home0 && soft && still) { s.on = true; s.v.set(0, 0, 0); } else { E.miss(W / 2, H * .55); s.stun = 1.2; puffs.burst(s.p, ["#ffb02e", "#ff5a2a", "#8d8984", "#d9a441"], 34, 9, .34, 1.4, 4); }
       },
-      demo(dt) { s.t = (s.t || 0) + dt; const k = (s.t / 13) % 3, i = Math.floor(k), f = k - i, a = marks[i], b = marks[i + 1], q = ramp(.08, .8, f); s.on = false; s.n = i; const x = lerp(a.x, b.x, q), z = lerp(a.z, b.z, q), y = lerp(a.y, b.y, q) + Math.sin(ramp(0, .97, f) * Math.PI) * 17; s.v.set((x - s.p.x) / dt, (y - s.p.y) / dt, (z - s.p.z) / dt); if (s.v.length() > 60) { s.v.set(0, 0, 0); first = true; } s.p.set(x, y, z); s.burn = Math.sin(s.t * 7) > -.2 ? 1 : 0; s.side = [0, 0]; },
       draw(dt) {
         const t = performance.now() / 1000, f = floorAt(s.p.x, s.p.z); ship.visible = s.stun <= 0; ship.position.copy(s.p); ship.rotation.x = damp(ship.rotation.x, s.side[1] * .1, 5, dt); ship.rotation.z = damp(ship.rotation.z, -s.side[0] * .1, 5, dt); flame.visible = !!s.burn; flame.scale.set(1, .8 + Math.random() * .5, 1); jets.forEach(j => { j.visible = j.d[0] && s.side[0] === -j.d[0] || j.d[1] && s.side[1] === -j.d[1]; }); dot.visible = line.visible = !s.on && s.stun <= 0; dot.position.set(s.p.x, f + .12, s.p.z); line.position.set(s.p.x, (s.p.y + f) / 2, s.p.z); line.scale.set(.025, Math.max(.1, s.p.y - f), .025);
         marks.forEach((m, i) => { const goal = i === s.n + 1; m.lamps.color.set(goal ? (Math.sin(t * 6) > -.3 ? "#7dffb0" : "#2f9d62") : i <= s.n ? "#7f8796" : "#4a5060"); m.beam.visible = goal; }); puff -= dt; if (s.burn && s.p.y - f < 9 && puff < 0) { puff = .035; const a = Math.random() * TAU; puffs.add(new V3(s.p.x + Math.sin(a) * 1.4, f + .2, s.p.z + Math.cos(a) * 1.4), new V3(Math.sin(a) * 6, .7, Math.cos(a) * 6), .3, .8, "#a9a59f", 3); } puffs.draw(dt);
