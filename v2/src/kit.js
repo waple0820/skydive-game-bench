@@ -83,3 +83,18 @@ function daylight(scene, { sun = [.5, .5, -.7], color = "#fff1d6", power = 3.1, 
   const cell = reach * 2 / map; l.follow = p => { l.target.position.set(Math.round(p.x / cell) * cell, Math.round(p.y / cell) * cell, Math.round(p.z / cell) * cell); l.position.copy(l.target.position).addScaledVector(dir, 130); }; return l;
 }
 function free(scene) { scene.traverse(o => { if (o.geometry && o.geometry !== UNIT) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); if (o.isInstancedMesh) o.dispose(); if (o.shadow && o.shadow.map) o.shadow.map.dispose(); }); }
+
+// A course over the ground: x = fx(u), y = fy(u), u runs forward (world z is -u), d is the distance to the right.
+class Path {
+  constructor(fx, fy, a, b) { this.a = a; this.n = b - a + 1; this.X = new Float32Array(this.n); this.Y = new Float32Array(this.n); this.M = new Float32Array(this.n); for (let i = 0; i < this.n; i++) { this.X[i] = fx(a + i); this.Y[i] = fy(a + i); this.M[i] = fx(a + i + .5) - fx(a + i - .5); } }
+  at(A, u) { const q = clamp(u - this.a, 0, this.n - 1.001), i = Math.floor(q); return lerp(A[i], A[i + 1], q - i); }
+  near(x, u) { let q = u; for (let k = 0; k < 6; k++) { const m = this.at(this.M, q); q = clamp(q + clamp(((u - q) + (x - this.at(this.X, q)) * m) / (1 + m * m), -15, 15), u - 60, u + 60); } const m = this.at(this.M, q); return { u: q, d: ((x - this.at(this.X, q)) - (u - q) * m) / Math.hypot(1, m) }; }
+  spot(u, d, y = 0) { const m = this.at(this.M, u), k = Math.hypot(1, m); return new V3(this.at(this.X, u) + d / k, this.at(this.Y, u) + y, -u + d * m / k); }
+  heading(u) { return Math.atan(this.at(this.M, u)); }
+}
+// A piece of ground from a height function: xs and zs are the grid lines, shade(x, z, h, n) sets the color of a point.
+function ground(xs, zs, high, shade, mat, map = 12) {
+  const P = [], N = [], C = [], UV = [], I = [], c = new THREE.Color(), n = new V3(), w = xs.length, e = .8; zs.forEach((z, j) => xs.forEach(q => { const x = typeof q === "function" ? q(z) : q, h = high(x, z); n.set(-(high(x + e, z) - h) / e, 1, -(high(x, z + e) - h) / e).normalize(); shade(c, x, z, h, n); P.push(x, h, z); N.push(n.x, n.y, n.z); C.push(c.r, c.g, c.b); UV.push(x / map, z / map); }));
+  for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < w - 1; i++) { const q = j * w + i; if (zs[1] > zs[0]) I.push(q, q + w, q + 1, q + 1, q + w, q + w + 1); else I.push(q, q + 1, q + w, q + 1, q + w + 1, q + w); }
+  const g = new THREE.BufferGeometry(); for (const [k, a, s] of [["position", P, 3], ["normal", N, 3], ["color", C, 3], ["uv", UV, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, s)); g.setIndex(I); const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+}

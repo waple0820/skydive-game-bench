@@ -3,8 +3,10 @@
 const $ = id => document.getElementById(id), W = 1200, H = 640, STEP = 1 / 120, READY = 3, SEED = 1;
 let lang = "en"; try { if (localStorage.getItem("game-bench-lang") === "zh") lang = "zh"; } catch (_) { /* no storage here */ }
 const T = s => { if (lang === "en") return s; if (ZH[s]) return ZH[s]; const n = [], k = String(s).replace(/\d+(\.\d+)?/g, m => (n.push(m), "#")); let i = 0; return ZH[k] ? ZH[k].replace(/#/g, () => n[i++]) : s; };
-const gl = $("cv"), R3 = new THREE.WebGLRenderer({ canvas: gl, antialias: true, powerPreference: "high-performance" });
-R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.05;
+// ?lite=1 is for machines without a graphics card: smaller picture, no smoothing, no shadows. &aa=1, &sh=1 and &px=… switch single parts back.
+const opt = new URLSearchParams(location.search), LITE = opt.has("lite"), PX = +opt.get("px") || (LITE ? .5 : 0);
+const gl = $("cv"), R3 = new THREE.WebGLRenderer({ canvas: gl, antialias: LITE ? opt.has("aa") : true, powerPreference: "high-performance" });
+R3.shadowMap.enabled = LITE ? opt.has("sh") : true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.05;
 let run = null, last = 0, acc = 0, glideT = 0, demo = null, demoAt = -1, ptr = [W / 2, H / 2];
 let held = {}, tapped = {};
 const on = k => !!held[k] || tapped[k] > performance.now(); // a quick tap counts for a tenth of a second, as a person's does
@@ -35,7 +37,7 @@ function report() {
   $("rows").innerHTML = ""; lv.forEach(q => { const r = $("rows").insertRow(); [T(q.game), q.state === "pass" ? T("Passed") : q.state === "none" ? T("Not played") : T({ giveup: "Gave up", timeout: "Time up" }[q.state]) + " · " + T(Math.round(q.far * 100) + "% done"), pts(q).toFixed(1), q.state === "none" ? "–" : took(q.sec), q.steps, q.miss].forEach(c => { r.insertCell().textContent = c; }); }); view("over");
 }
 function hud(t) { const l = GAMES[run.i], left = Math.max(0, l.limit - (t === undefined ? spent() : t)), d = run.game.dial && run.game.dial(); $("clock").textContent = sec(Math.ceil(left)); $("clock").className = left < 20 ? "low" : ""; $("steps").textContent = run.steps; $("miss").textContent = run.miss; $("prog").textContent = T(run.game.info()); $("dial").hidden = !d; if (d) { $("dial").firstElementChild.textContent = d[0]; $("dial").lastElementChild.textContent = T(d[1]); } }
-function size() { const box = gl.parentElement.getBoundingClientRect(); let w = box.width, h = box.height; if (!(w > 0 && h > 0)) return; if (gl.parentElement === $("stage")) { const k = Math.min(w / W, h / H); w = W * k; h = H * k; } R3.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1)); R3.setSize(w, h); $("over3").style.width = w + "px"; $("over3").style.height = h + "px"; }
+function size() { const box = gl.parentElement.getBoundingClientRect(); let w = box.width, h = box.height; if (!(w > 0 && h > 0)) return; if (gl.parentElement === $("stage")) { const k = Math.min(w / W, h / H); w = W * k; h = H * k; } R3.setPixelRatio(PX || Math.min(1.5, window.devicePixelRatio || 1)); R3.setSize(w, h); $("over3").style.width = w + "px"; $("over3").style.height = h + "px"; }
 new ResizeObserver(size).observe($("stage")); new ResizeObserver(size).observe($("screen"));
 function shoot(G, dt) { const s = R3.getSize(new THREE.Vector2()), a = s.x / s.y; if (G.camera.aspect !== a) { G.camera.aspect = a; } G.draw(dt); G.camera.updateProjectionMatrix(); R3.render(G.scene, G.camera);
   const k = run && G.inset ? Math.round(s.y * (G.insetSize || .36)) : 0; $("inset").hidden = !k; if (k) { const at = Math.round(s.y * .025); const low = G.insetTop ? s.y - k - at : at; $("inset").style.cssText = `width:${k}px;height:${k}px;left:${at}px;bottom:${low}px`; $("inset").className = G.label ? "" : "cross"; $("inset").textContent = T(G.label || ""); R3.setScissorTest(true); R3.setViewport(at, low, k, k); R3.setScissor(at, low, k, k); R3.shadowMap.autoUpdate = false; G.inset((c, scene) => R3.render(scene || G.scene, c)); R3.shadowMap.autoUpdate = true; R3.setScissorTest(false); R3.setViewport(0, 0, s.x, s.y); } }

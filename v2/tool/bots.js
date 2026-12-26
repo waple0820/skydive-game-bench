@@ -18,5 +18,12 @@ window.__bot = {
   "Claw Machine"(G) {
     const s = G.s, out = []; if (s.mode !== "aim") return out; const w = s.want[s.n], q = s.toys.find(t => t.on && t.kind === w.kind && t.hue === w.hue); if (!q) return out; const e = q.a + s.turn + s.dir * (s.drop + .03), x = Math.sin(e) * q.d, z = Math.cos(e) * q.d, ex = x - s.x - s.vx * .16, ez = z - s.z - s.vz * .16;
     if (Math.abs(ex) > .1) out.push(ex > 0 ? "ArrowRight" : "ArrowLeft"); if (Math.abs(ez) > .1) out.push(ez > 0 ? "ArrowDown" : "ArrowUp"); if (Math.hypot(x - s.x - s.ox * .3, z - s.z - s.oz * .3) < .24 && Math.hypot(s.ox, s.oz) < .2 && Math.hypot(s.wx, s.wz) < .6) return ["Space"]; return out;
+  },
+  "Canyon Glider"(G) {
+    const s = G.s, g = s.rings[s.n], out = []; if (s.stun > 0 || !g) return out; const dx = g.p.x - s.p.x, dz = g.p.z - s.p.z, d = Math.hypot(dx, dz), n = s.rings[s.n + 1], t = d < 9 && n ? n.p : g.p; let e = Math.atan2(t.x - s.p.x, -(t.z - s.p.z)) - s.a - s.w * .2; e = Math.atan2(Math.sin(e), Math.cos(e)); if (Math.abs(e) > .035) out.push(e > 0 ? "ArrowRight" : "ArrowLeft"); const k = Math.atan2(g.p.y - s.p.y, Math.max(d, 4)); if (d > 4 && Math.abs(k - s.k * .5) > .03) out.push(k > s.k * .5 ? "ArrowUp" : "ArrowDown"); return out;
+  },
+  "Moon Landing"(G) {
+    const s = G.s, out = []; if (s.stun > 0) return out; const g = s.marks[s.n + 1]; if (!g) return out; if (s.on) return ["Space"]; const dx = g.x - s.p.x, dz = g.z - s.p.z, d = Math.hypot(dx, dz), sp = Math.min(9, Math.sqrt(2 * 2.6 * d)), wx = d > .1 ? dx / d * sp : 0, wz = d > .1 ? dz / d * sp : 0; if (Math.abs(wx - s.v.x) > .35) out.push(wx > s.v.x ? "ArrowRight" : "ArrowLeft"); if (Math.abs(wz - s.v.z) > .35) out.push(wz > s.v.z ? "ArrowDown" : "ArrowUp");
+    const slow = Math.hypot(s.v.x, s.v.z) < 1.4, down = d < 2.6 && slow, h = s.p.y - (down ? g.y : Math.max(G.floorAt(s.p.x, s.p.z), G.floorAt(s.p.x + s.v.x * 1.5, s.p.z + s.v.z * 1.5), g.y) + 9), want = down ? -Math.min(6, 1.6 + h * .22) : Math.max(-5, Math.min(5, -h * .8)); if (s.v.y < want) out.push("Space"); return out;
   }
 };

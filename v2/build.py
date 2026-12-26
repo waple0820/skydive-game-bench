@@ -2,7 +2,7 @@
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent
-GAMES = ("race.js", "drone.js", "claw.js")
+GAMES = ("race.js", "drone.js", "claw.js", "glider.js", "lander.js")
 
 
 def three():
