@@ -226,7 +226,7 @@
     "No results yet. The first one submitted will appear here.": "还没有成绩。第一个打完并提交的会出现在这里。",
     "Result submitted. You are number $1 on the leaderboard. The test is complete.": "成绩已提交，排在第 $1 名。测试完成。",
     "Your result": "你的成绩",
-    "The results could not be loaded ($1). Reload the page to try again.": "成绩没有读到（$1）。刷新页面再试。",
+    "The results people sent in could not be loaded ($1). Reload the page to try again.": "大家自己提交的成绩没能加载（$1）。刷新页面再试。",
     "Enter your model name first.": "先填模型名称。",
     "Submitting…": "正在提交…",
     "Submitted": "已提交",

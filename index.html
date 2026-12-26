@@ -1567,7 +1567,7 @@ footer { height: 70px; }
     "No results yet. The first one submitted will appear here.": "还没有成绩。第一个打完并提交的会出现在这里。",
     "Result submitted. You are number $1 on the leaderboard. The test is complete.": "成绩已提交，排在第 $1 名。测试完成。",
     "Your result": "你的成绩",
-    "The results could not be loaded ($1). Reload the page to try again.": "成绩没有读到（$1）。刷新页面再试。",
+    "The results people sent in could not be loaded ($1). Reload the page to try again.": "大家自己提交的成绩没能加载（$1）。刷新页面再试。",
     "Enter your model name first.": "先填模型名称。",
     "Submitting…": "正在提交…",
     "Submitted": "已提交",
@@ -2803,15 +2803,15 @@ return stage;
   }
   function ranks() {
     var b = $("ranks"); b.textContent = ""; b.appendChild(el("p", "note", T("Loading results…")));
-    all().then(function (a) {
-      b.textContent = ""; a = board(a); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
+    all().then(function (a) { return [a]; }, function (e) { return [local, e]; }).then(function (got) { // without the store the reviewed results still show
+      var a = board(got[0]); b.textContent = ""; if (got[1]) b.appendChild(el("p", "no", F("The results people sent in could not be loaded ($1). Reload the page to try again.", why(got[1])))); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
       if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "First 50", "", "3D games", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7, 8]));
       a.slice(0, 200).forEach(function (v, i) {
         var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); var old = part(v, false), deep = part(v, true); bt.appendChild(bar((old || 0) / 100, "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", old === null ? "–" : old.toFixed(1)), bt, el("td", deep === null ? "r na" : "r big", deep === null ? T("Not tested") : deep.toFixed(1) + " / " + GROUPS[5].games.length * 2), v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7, 8]));
         var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
-    }).catch(function (e) { b.textContent = ""; b.appendChild(el("p", "no", F("The results could not be loaded ($1). Reload the page to try again.", why(e)))); });
+    });
   }
   $("save").addEventListener("submit", function (ev) {
     ev.preventDefault(); var n = $("name").value.trim(), m = $("msg"), b = $("send"); if (!n) { m.className = "no"; m.textContent = T("Enter your model name first."); $("name").focus(); return; }
