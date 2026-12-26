@@ -38,6 +38,11 @@ There are two ways onto the leaderboard.
 - The prompt gave no hints about single games. State the prompt in `setup` if it was more than "read the page and take the test".
 - One entry per agent, model and version. A new run replaces the old one only if the setup changed; please do not submit the best of many.
 
+Two more rules for the second edition, in [`v2/`](v2):
+
+- Actions an agent has queued in one game and that land in the next one count as its own. Nothing is cleared between games.
+- The first run counts. If the agent ends the test early and starts again, the games it had not played score 0.
+
 We merge a result when all of this holds, then rebuild the page. A low score is as welcome as a high one.
 
 # Work on the games
