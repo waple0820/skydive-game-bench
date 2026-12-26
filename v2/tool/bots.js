@@ -14,5 +14,9 @@ window.__bot = {
     if (d > 2.2 && Math.abs(e) > .07) out.push(e > 0 ? "ArrowRight" : "ArrowLeft"); let top = s.goal.y + 9; for (let k = 0; k <= Math.min(d, 34); k += 2) for (const w of [-3, 0, 3]) { const x = s.p.x + dx / d * k + dz / d * w, z = s.p.z + dz / d * k - dx / d * w; for (const b of s.boxes) if (x > b.x0 - 2 && x < b.x1 + 2 && z > b.z0 - 2 && z < b.z1 + 2) top = Math.max(top, b.h + 4); }
     if (s.p.y < top - .6) out.push("w"); else if (s.p.y > top + 1.5) out.push("s"); const go = s.p.y > top - 3 && Math.abs(e) < .5; if (go && f - v * .42 > .7) out.push("ArrowUp"); else if (f - v * .42 < -.9 || !go && v > 3) out.push("ArrowDown");
     const h = s.p.y - s.goal.y, fall = (s.v.y + Math.sqrt(Math.max(0, s.v.y * s.v.y + 24 * Math.max(.1, h - 1.5)))) / 12, mx = s.p.x + s.v.x * .95 * fall - s.goal.x - s.gv.x * fall, mz = s.p.z + s.v.z * .95 * fall - s.goal.z - s.gv.z * fall; if (!s.fall && s.load <= 0 && h > 2 && h < 16 && Math.hypot(mx, mz) < (moving ? 1.6 : 1.3)) out.push("Space"); return out;
+  },
+  "Claw Machine"(G) {
+    const s = G.s, out = []; if (s.mode !== "aim") return out; const w = s.want[s.n], q = s.toys.find(t => t.on && t.kind === w.kind && t.hue === w.hue); if (!q) return out; const e = q.a + s.turn + s.dir * (s.drop + .03), x = Math.sin(e) * q.d, z = Math.cos(e) * q.d, ex = x - s.x - s.vx * .16, ez = z - s.z - s.vz * .16;
+    if (Math.abs(ex) > .1) out.push(ex > 0 ? "ArrowRight" : "ArrowLeft"); if (Math.abs(ez) > .1) out.push(ez > 0 ? "ArrowDown" : "ArrowUp"); if (Math.hypot(x - s.x - s.ox * .3, z - s.z - s.oz * .3) < .24 && Math.hypot(s.ox, s.oz) < .2 && Math.hypot(s.wx, s.wz) < .6) return ["Space"]; return out;
   }
 };
