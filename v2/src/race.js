@@ -78,16 +78,16 @@ GAMES.push({
     [[1, 11, 3], [-1, 13, -1]].forEach(([way, many]) => { for (let i = 0; i < many; i++) { const kind = ["car", "van", "car", "truck", "car"][Math.floor(r() * 5)], o = vehicle(kind, kind === "truck" ? ["#e9e4d8", "#3d7fc4", "#d4552f"][Math.floor(r() * 3)] : colors[Math.floor(r() * colors.length)]); cars.push({ o, way, u: (i + .28 + r() * .42) * span / many + (way > 0 ? 190 : 60), v: way > 0 ? flow[0] : flow[1], d: way * 2.5 }); } });
     const mine = vehicle("sport", "#e02a1f", true);
 
-    const s = { u: 0, d: 2.5, x: 0, z: 0, a: 0, v: 0, st: 0, stun: 0, safe: 0, gate: 0, L, cars, roll: 0, pitch: 0 };
+    const s = { u: 0, d: 2.5, x: 0, z: 0, a: 0, v: 0, st: 0, stun: 0, safe: 0, gate: 0, top: 0, L, cars, roll: 0, pitch: 0 };
     function place(u) { const p = spot(u, 2.5); Object.assign(s, { u, d: 2.5, x: p.x, z: p.z, a: Math.atan(at(DX, u)), v: 0, st: 0, stun: 0, safe: 2.5 }); }
     place(12); s.safe = 0;
     function move(q, dt) { q.u += q.way * q.v * dt / Math.hypot(1, at(DX, q.u)); if (q.u > span) q.u -= span + 60; if (q.u < -60) q.u += span + 60; }
     function crash(why) { if (s.stun > 0) return; E.miss(W / 2, H * .62); s.stun = 1.1; s.why = why; const p = spot(s.u, s.d, .8); puffs.burst(p, ["#ffb02e", "#ff5a2a", "#4a4a50", "#d8d8d8"], 26, 9, .3, 1.1); s.v = 0; }
     const look = new V3(), eye = new V3(); let first = true, t = 0, dust = 0;
-    function drive(dt) { s.x += Math.sin(s.a) * s.v * dt; s.z -= Math.cos(s.a) * s.v * dt; const q = near(s.x, -s.z); s.u = q.u; s.d = q.d; }
+    function drive(dt) { s.x += Math.sin(s.a) * s.v * dt; s.z -= Math.cos(s.a) * s.v * dt; const q = near(s.x, -s.z); s.u = q.u; s.d = q.d; s.top = Math.max(s.top, s.u); }
     return {
       s, scene, camera, road: { at, X, Y, DX, bend, turn, near },
-      info: () => `${(clamp(s.u, 0, L) / 1000).toFixed(2)} / ${(L / 1000).toFixed(2)} km`, dial: () => [Math.round(s.v * 3.6), "km/h"], far: () => s.u / L,
+      info: () => `${(clamp(s.u, 0, L) / 1000).toFixed(2)} / ${(L / 1000).toFixed(2)} km`, dial: () => [Math.round(s.v * 3.6), "km/h"], far: () => s.top / L,
       tick(dt) {
         cars.forEach(q => move(q, dt)); if (s.safe > 0) s.safe -= dt; if (s.stun > 0) { s.stun -= dt; if (s.stun <= 0) place(s.gate ? gates[s.gate - 1] + 2 : 12); return; }
         const [ax, ay] = axis(); s.st = damp(s.st, ax, ax ? 7 : 11, dt); if (ay < 0) s.v += (13 * (1 - s.v / 46)) * dt; else if (ay > 0) s.v = Math.max(0, s.v - 25 * dt); else s.v = Math.max(0, s.v - (1.6 + s.v * .1) * dt);
