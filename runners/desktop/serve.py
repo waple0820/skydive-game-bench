@@ -23,7 +23,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send_response(code); self.send_header("content-type", kind); self.send_header("content-length", str(len(body))); self.end_headers(); self.wfile.write(body)
 
     def do_GET(self):
-        self.reply(html, "text/html; charset=utf-8") if self.path == "/" else self.reply(code=404)
+        self.reply(html, "text/html; charset=utf-8") if self.path.split("?")[0] == "/" else self.reply(code=404)
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("content-length", 0)))

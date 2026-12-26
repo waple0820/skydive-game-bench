@@ -17,7 +17,7 @@ const stage = (() => {
   function shot(G, dt) {
     const s = R.getSize(new THREE.Vector2()), a = s.x / s.y; G.camera.aspect = a; G.draw(dt); G.camera.updateProjectionMatrix(); R.render(G.scene, G.camera);
     const k = G.inset ? Math.round(s.y * (G.insetSize || .36)) : 0, box = $("inset"); box.hidden = !k; if (!k) return;
-    const at = Math.round(s.y * .025), low = G.insetTop ? s.y - k - at : at; box.style.cssText = `width:${k}px;height:${k}px;left:${at}px;bottom:${low}px`; box.className = G.label ? "" : "cross" + (G.s.green ? " green" : ""); box.textContent = T(G.label || "");
+    const at = Math.round(s.y * .025), low = G.insetTop ? s.y - k - at : at; box.style.cssText = `width:${k}px;height:${k}px;left:${at}px;bottom:${low}px`; box.className = (G.label ? "" : "cross") + (G.s.green ? " green" : ""); box.textContent = T(G.label || "");
     R.setScissorTest(true); R.setViewport(at, low, k, k); R.setScissor(at, low, k, k); R.shadowMap.autoUpdate = false; G.inset((c, scene) => R.render(scene || G.scene, c)); R.shadowMap.autoUpdate = true; R.setScissorTest(false); R.setViewport(0, 0, s.x, s.y);
   }
   return {

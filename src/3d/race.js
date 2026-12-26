@@ -78,7 +78,7 @@ GAMES.push({
     const mine = vehicle("sport", "#e02a1f", true);
 
     const s = { u: 0, d: 2.5, x: 0, z: 0, a: 0, v: 0, st: 0, stun: 0, safe: 0, gate: 0, top: 0, L, cars, roll: 0, pitch: 0 };
-    function place(u) { const p = spot(u, 2.5); Object.assign(s, { u, d: 2.5, x: p.x, z: p.z, a: Math.atan(at(DX, u)), v: 0, st: 0, stun: 0, safe: 2.5 }); }
+    function place(u) { const p = spot(u, 2.5); Object.assign(s, { u, d: 2.5, x: p.x, z: p.z, a: Math.atan(at(DX, u)), v: 0, st: 0, stun: 0, safe: 2.5 }); cars.forEach(q => { const g = q.u - u; if (q.way > 0 ? g > -35 && g < 50 : g > -10 && g < 110) q.u += 120; }); } // a clear road after a crash
     place(12); s.safe = 0;
     function move(q, dt) { q.u += q.way * q.v * dt / Math.hypot(1, at(DX, q.u)); if (q.u > span) q.u -= span + 60; if (q.u < -60) q.u += span + 60; }
     function crash(why) { if (s.stun > 0) return; E.miss(W / 2, H * .62); s.stun = 1.1; s.why = why; const p = spot(s.u, s.d, .8); puffs.burst(p, ["#ffb02e", "#ff5a2a", "#4a4a50", "#d8d8d8"], 26, 9, .3, 1.1); s.v = 0; }

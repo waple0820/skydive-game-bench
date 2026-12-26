@@ -44,7 +44,7 @@
   "Block Well": "立体方块",
   "Blocks fall into a well, 4 by 4 cells wide. The arrow keys push the block away, toward you, left and right. A, S and D tip it over three ways, and Space drops it. The white frame shows where it will land. A full layer disappears. Clear 4 layers. If the well fills up it is emptied, and your layers still count.": "方块落进 4×4 格的深井。方向键把方块往远、近、左、右推，A、S、D 朝三个方向翻转，空格直接落下，白框是落点。填满一层就消除，消 4 层过关。井满了会清空，已消的层数保留。",
   "Forklift": "叉车仓库",
-  "↑ and ↓ drive, ← and → steer, W raises the fork, S lowers it. Slide the lowered fork straight under a crate, raise it, drive to the floor square of the same color, lower the crate inside the square and back out. Deliver all 4. Two crates stand up on a shelf. Crashing into walls or racks is a mistake.": "↑ ↓ 前进后退，← → 转向，W 升起货叉，S 放下。把放低的货叉笔直插到箱子底下，升起来，开到同色方框，把箱子放进框里再退出来。送完 4 箱过关，其中两箱在货架上。撞墙或撞货架算失误。",
+  "↑ and ↓ drive, ← and → steer, W raises the fork, S lowers it. Slide the lowered fork straight under a crate, from any side. The small picture gets a green frame when it is in place. Raise it, drive to the floor square of the same color, lower the crate inside the square and back out. Deliver all 4. Two crates stand up on a shelf. Crashing into walls or racks is a mistake.": "↑ ↓ 前进后退，← → 转向，W 升起货叉，S 放下。把放低的货叉从任意一面笔直插到箱子底下，到位时小窗边框变绿，再升起来，开到同色方框，把箱子放进框里再退出来。送完 4 箱过关，其中两箱在货架上。撞墙或撞货架算失误。",
   "# / # m": "# / # 米", "Pads # / #": "平台 # / #", "Goals # / # · computer #": "进球 # / # · 电脑 #", "Goals # / #": "进球 # / #", "power, green is # to #": "力度，绿色区间 # 到 #", "Crystals # / #": "水晶 # / #", "All # crystals, back to the gate": "# 颗水晶已找齐，回大门",
   "Layers # / #": "已消 # / # 层", "cells to fall": "格后落地", "From the front": "正面看", "m, fork height": "米，货叉高度"
   });
