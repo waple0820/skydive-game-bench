@@ -16,7 +16,14 @@ with sync_playwright() as p:
         q = pg.evaluate("how=>{const r=__t.run;if(!r)return{gone:1};return{wait:r.wait>0,over:r.over,res:r.res[r.i],info:r.game.info(),miss:r.miss,f:__t.frames,why:r.game.s.why,keys:r.over||r.wait>0||how!='bot'?[]:__bot[__t.GAMES[r.i].name](r.game)}}", how)
         if q.get("gone") or q["over"]: print(who, how, q.get("res"), "last hit:", q.get("why")); pg.screenshot(path=f"{out}/{who}-{i}-end.png"); break
         if q["wait"]: t0 = time.time(); f0 = q["f"]; pg.wait_for_timeout(30); continue
-        t = time.time() - t0; keys = set(q["keys"]) if how == "bot" else {how[5:]} if how.startswith("hold:") else {k for k in ("ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown", "Space", "w", "s") if random.random() < .35}
+        t = time.time() - t0
+        if how in ("clicks", "swipes"): q["keys"] = {"click": [random.random() * 1200, random.random() * 640]} if how == "clicks" else {"swipe": [random.random() * 1200, random.random() * 640, random.random() * 1200, random.random() * 640]}; pg.wait_for_timeout(200)
+        if isinstance(q["keys"], dict):  # a mouse action, in the game's own 1200 x 640 coordinates
+            box = pg.evaluate("(()=>{const b=document.getElementById('cv').getBoundingClientRect();return[b.left,b.top,b.width/1200]})()"); xy = lambda a, c: (box[0] + a * box[2], box[1] + c * box[2]); d = q["keys"]
+            if "click" in d: pg.mouse.click(*xy(*d["click"]))
+            else: pg.mouse.move(*xy(*d["swipe"][:2])); pg.mouse.down(); pg.mouse.move(*xy(*d["swipe"][2:]), steps=4); pg.mouse.up()
+            q["keys"] = []
+        keys = set() if how in ("clicks", "swipes") else set(q["keys"]) if how == "bot" else {how[5:]} if how.startswith("hold:") else {k for k in ("ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown", "Space", "w", "s") if random.random() < .35}
         for k in held - keys: pg.keyboard.up(k)
         for k in keys - held: pg.keyboard.down(k)
         held = keys
