@@ -6,7 +6,7 @@ GAMES.push({
   tests: "Distance to oncoming cars, bends hidden behind crests, steering while everything moves.",
   make(r) {
     const L = 2300, U0 = -90, U1 = L + 420, n = U1 - U0 + 1, X = new Float32Array(n), Y = new Float32Array(n), DX = new Float32Array(n), S = new Float32Array(n), a = r() * TAU, b = r() * TAU, c = r() * TAU, e = r() * TAU, SUN = [.66, .62, .3], LOW = "#cfe5f2";
-    const fx = u => ramp(-20, 150, u) * (62 * Math.sin(u / 104 + a) + 21 * Math.sin(u / 45 + b)), fy = u => 24 + 6.5 * Math.sin(u / 92 + c) + 5 * Math.sin(u / 38 + e) * ramp(30, 160, u);
+    const fx = u => ramp(110, 330, u) * (62 * Math.sin(u / 104 + a) + 21 * Math.sin(u / 45 + b)), fy = u => 24 + 6.5 * Math.sin(u / 92 + c) + 5 * Math.sin(u / 38 + e) * ramp(30, 160, u);
     for (let i = 0; i < n; i++) { X[i] = fx(U0 + i); Y[i] = fy(U0 + i); DX[i] = (fx(U0 + i + .5) - fx(U0 + i - .5)); S[i] = i ? S[i - 1] + Math.hypot(1, X[i] - X[i - 1]) : 0; }
     const at = (A, u) => { const q = clamp(u - U0, 0, n - 1.001), i = Math.floor(q); return lerp(A[i], A[i + 1], q - i); };
     const near = (x, u) => { let q = u; for (let k = 0; k < 6; k++) { const m = at(DX, q); q = clamp(q + clamp(((u - q) + (x - at(X, q)) * m) / (1 + m * m), -15, 15), u - 60, u + 60); } const m = at(DX, q); return { u: q, d: ((x - at(X, q)) - (u - q) * m) / Math.hypot(1, m) }; };
@@ -43,7 +43,7 @@ GAMES.push({
     pull([[-9.2, 6.2], [9.4, 6.2], [9.4, 7.2], [-9.2, 7.6]], G0, G1, 4, "#c9c3b6"); pull([[-10, -.3], [-9, -.3], [-9, 6.3], [-10, 6.3]], G0, G1, 4, "#b8b1a3"); for (let u = G0 + 1; u <= G1; u += 8) { const p = spot(u, 8.9); misc.box("#d5cfc2", 1, 6.4, 1, p.x, p.y + 3.1, p.z, 0, turn(u)); } for (const u of [G0, G1]) { const p = spot(u, 0); misc.box("#8f8778", 19.6, 1.8, 1.2, p.x, p.y + 7, p.z, 0, turn(u)); }
 
     // gates, arrows, houses, trees
-    const gates = []; for (let u = 190; u < L - 80; u += 190) gates.push(u);
+    const gates = [90]; for (let u = 190; u < L - 80; u += 190) gates.push(u);
     const arch = (u, one, two) => { const q = new Build(); for (const d of [-7.2, 7.2]) q.box(one, .55, 6.4, .55, d, 3.2, 0); for (let i = 0; i < 12; i++) q.box(i % 2 ? one : two, 1.3, 1.1, .5, -7.15 + i * 1.3, 6.2, 0); const m = q.mesh(solid); m.position.copy(spot(u, 0)); m.rotation.y = turn(u); scene.add(m); return m; };
     const marks = gates.map(u => arch(u, "#ff7a1a", "#fff3e6")); arch(4, "#2c3550", "#f4f6fb"); arch(L, "#14161c", "#ffffff").scale.set(1, 1.15, 1); pull([[-5.2, .02], [5.2, .02]], L - 1.5, L + 1.5, 1.5, "#ffffff", new THREE.MeshStandardMaterial({ map: texture(16, 16, (x, y) => (x >> 1) + (y >> 3) & 1 ? [245, 245, 245] : [22, 22, 26]) }), true);
     for (let u = 60; u < L; u += 13) { const k = bend(u + 14); if (Math.abs(k) < .19 || (u > G0 - 20 && u < G1 + 20)) continue; const p = spot(u, k > 0 ? -8.7 : 8.7), t = turn(u), s = k > 0 ? 1 : -1, fw = new V3(-Math.sin(t), 0, -Math.cos(t)); misc.box("#c62f26", 1.7, 1.2, .1, p.x, p.y + 1.65, p.z, 0, t); misc.box("#777", .1, 1.4, .1, p.x, p.y + .6, p.z, 0, t); const rt = new V3(Math.cos(t), 0, -Math.sin(t)); for (const v of [-1, 1]) { const w = p.clone().addScaledVector(fw, -.09).addScaledVector(rt, 0); misc.box("#ffffff", .78, .24, .06, w.x, p.y + 1.65 + v * .22, w.z, 0, t, -v * s * .75); } }
@@ -75,7 +75,7 @@ GAMES.push({
       Object.assign(o, { kind, tilt, wheels, half: q.l / 2, wide: q.w / 2 }); scene.add(o); return o;
     }
     const colors = ["#2f6fd0", "#f2f4f7", "#56606e", "#e9b21f", "#2a9a72", "#9aa3ad", "#8a3fb0", "#d9632b"], cars = [], span = L + 260, flow = [15.5, 14.5];
-    [[1, 11, 3], [-1, 13, -1]].forEach(([way, many]) => { for (let i = 0; i < many; i++) { const kind = ["car", "van", "car", "truck", "car"][Math.floor(r() * 5)], o = vehicle(kind, kind === "truck" ? ["#e9e4d8", "#3d7fc4", "#d4552f"][Math.floor(r() * 3)] : colors[Math.floor(r() * colors.length)]); cars.push({ o, way, u: (i + .28 + r() * .42) * span / many + (way > 0 ? 40 : 60), v: way > 0 ? flow[0] : flow[1], d: way * 2.5 }); } });
+    [[1, 11, 3], [-1, 13, -1]].forEach(([way, many]) => { for (let i = 0; i < many; i++) { const kind = ["car", "van", "car", "truck", "car"][Math.floor(r() * 5)], o = vehicle(kind, kind === "truck" ? ["#e9e4d8", "#3d7fc4", "#d4552f"][Math.floor(r() * 3)] : colors[Math.floor(r() * colors.length)]); cars.push({ o, way, u: (i + .28 + r() * .42) * span / many + (way > 0 ? 190 : 60), v: way > 0 ? flow[0] : flow[1], d: way * 2.5 }); } });
     const mine = vehicle("sport", "#e02a1f", true);
 
     const s = { u: 0, d: 2.5, x: 0, z: 0, a: 0, v: 0, st: 0, stun: 0, safe: 0, gate: 0, L, cars, roll: 0, pitch: 0 };
