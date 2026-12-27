@@ -2727,10 +2727,10 @@ return stage;
   window.addEventListener("keyup", function (e) { delete held[plain(e.key)]; });
   window.addEventListener("blur", function () { held = {}; });
 
-  // Giving up needs a second click, so a stray one cannot end a level.
+  // Giving up needs a second click, so a stray one cannot end a level. The keyboard goes back to the game after the first: Space on the button would count as the second.
   var arm = null, armT = 0;
   function calm() { if (arm) { arm.classList.remove("sure"); arm.textContent = arm.dataset.t; arm = null; } clearTimeout(armT); }
-  function twice(b, ask, f) { b.addEventListener("click", function () { if (!run || run.over) return; if (arm === b) { calm(); f(); return; } calm(); arm = b; b.dataset.t = b.textContent; b.textContent = T(ask); b.classList.add("sure"); armT = setTimeout(calm, 15000); }); }
+  function twice(b, ask, f) { b.addEventListener("click", function () { if (!run || run.over) return; if (arm === b) { calm(); f(); return; } calm(); arm = b; b.dataset.t = b.textContent; b.textContent = T(ask); b.classList.add("sure"); armT = setTimeout(calm, 15000); cv.focus({ preventScroll: true }); }); }
   twice($("skip"), "Click again to give up", function () { finish("giveup"); });
   twice($("quit"), "Click again to leave", function () { cut(); if (run.one) home(); else { run.over = true; report(); } });
   $("redo").addEventListener("click", function () { if (!live()) return; run.game = deal(run.i); run.steps++; cv.focus({ preventScroll: true }); });

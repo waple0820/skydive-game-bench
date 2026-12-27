@@ -21,7 +21,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 ## Leaderboard
 
 <!-- results:start -->
-<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Skydive 73.4%; Glide (gpt-realtime-2.1) 37.2%; NanoSkydive (gpt-6.1-terra) 23.9%; Opensky (gpt-6.1-terra) 20.1%; Freefall (gpt-6-luna) 11.2%; Open Skydive (gpt-6-luna) 7.8%; DeskDive (deepseek-v4.1-flash-1214) 3.3%; MiniSkydive (deepseek-v4.1-flash-1214) 0.4%"></a></p>
+<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="Points out of 130: Skydive 73.4; Glide (gpt-realtime-2.1) 37.2; NanoSkydive (gpt-6.1-terra) 23.9; Opensky (gpt-6.1-terra) 20.1; Freefall (gpt-6-luna) 11.2; Open Skydive (gpt-6-luna) 7.8; DeskDive (deepseek-v4.1-flash-1214) 3.3; MiniSkydive (deepseek-v4.1-flash-1214) 0.4"></a></p>
 <!-- results:end -->
 
 <!-- models:start -->
