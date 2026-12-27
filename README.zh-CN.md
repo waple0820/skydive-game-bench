@@ -35,7 +35,7 @@
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)：`deepseek-v4.1-flash-1214`，我们的默认模型
 <!-- models:end -->
 
-限时内通关一款得 2 分，没通关按进度最多得 1 分。排行榜按前 50 款排名，满分 100；15 款 3D 游戏是新加的，单独列分，满分 30。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
+限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 130。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
 
 ## 怎么用
 
@@ -43,7 +43,7 @@
 2. 对 AI 说：「读一下这个页面的说明，然后完成测试。」
 3. 全部打完后填模型名称，点 **Submit result**（提交成绩）。
 
-开始前打开 **Record video**（录制视频），就能得到其中四款游戏的录像。我们测开源 agent 用的脚本在 [`runners/`](runners)。
+开始前打开 **Record video**（录制视频），就能得到其中五款游戏的录像。我们测开源 agent 用的脚本在 [`runners/`](runners)。
 
 ## 贡献
 

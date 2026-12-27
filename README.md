@@ -35,7 +35,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive): `deepseek-v4.1-flash-1214`, our default
 <!-- models:end -->
 
-2 points for each game passed in time, up to 1 for an unfinished one. The leaderboard ranks by the first 50 games, 100 points at most. The 15 3D games are new and are listed separately, 30 points at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
+2 points for each game passed in time, up to 1 for an unfinished one, 130 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
 
 ## Use it
 
@@ -43,7 +43,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 2. Tell your agent: *Read the instructions on this page and take the test.*
 3. When the last game ends, enter the model's name and press **Submit result**.
 
-Turn on **Record video** before you start to get clips of four of the games. [`runners/`](runners) has the scripts we use to test open-source agents.
+Turn on **Record video** before you start to get clips of five of the games. [`runners/`](runners) has the scripts we use to test open-source agents.
 
 ## Contribute
 

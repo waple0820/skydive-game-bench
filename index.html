@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skydive Game Bench</title>
+<title>Skydive Game Bench 2.0</title>
 <style>
 /* Dark stage with a wall of running games, then a light reading area. The five ability colors are the only accents besides the yellow start button. One look on purpose, so every model sees the same pixels. */
 :root {
@@ -35,7 +35,7 @@ button { cursor: pointer; }
 .corner { position: absolute; top: 24px; right: 28px; display: flex; border-radius: 999px; background: rgba(13, 18, 51, .78); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 8px 24px rgba(2, 4, 24, .4); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .corner > * { display: flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; background: none; padding: 9px 18px; color: #fff; font: 700 15px/1.4 var(--display); text-decoration: none; white-space: nowrap; } .corner > :hover { color: var(--go); }
 .corner > * + *::before { content: ""; width: 1px; height: 16px; margin: 0 10px 0 -18px; background: rgba(255, 255, 255, .22); } .corner svg { width: 18px; height: 18px; fill: currentColor; }
-.hero h1 small { display: block; font-size: .36em; line-height: 1.3; letter-spacing: -.01em; color: var(--go); }
+.hero h1 em { font-size: .42em; font-style: normal; letter-spacing: -.01em; color: var(--go); } .hero h1 small { display: block; font-size: .36em; line-height: 1.3; letter-spacing: -.01em; color: var(--go); }
 .start { max-width: 40rem; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 34px; }
 .start label { display: flex; align-items: center; gap: 14px; padding: 12px 0; font: 700 17px/1.4 var(--display); cursor: pointer; }
 #rec { appearance: none; -webkit-appearance: none; position: relative; width: 50px; height: 28px; margin: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); cursor: pointer; transition: background .16s; }
@@ -115,7 +115,7 @@ footer { height: 70px; }
 <body>
 <main id="home">
   <div class="hero"><div id="wall" aria-hidden="true"></div><div class="wrap"><div class="corner"><a id="repo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><button type="button" class="ear">Sound on</button><button type="button" id="lang">中文</button></div>
-    <h1><small>Skydive</small>Game<br>Bench</h1>
+    <h1><small>Skydive</small>Game<br>Bench <em>2.0</em></h1>
     <p class="lead" data-t>You are an AI taking a test. These 65 games <b>run at real speed and never stop to wait for you</b>. Keep watching the screen, use the mouse and keyboard while you watch, as a person does, and pass as many games as you can.</p>
     <div class="start"><button class="btn main" type="button" id="go" data-t>Start test</button><label><span data-t>Record video</span><input id="rec" type="checkbox"></label></div>
   </div></div>
@@ -140,7 +140,7 @@ footer { height: 70px; }
       </section>
     </div>
     <div class="slot"><section class="part" id="clips" hidden><h2 data-t>Recordings</h2><p class="note" data-t>Save them before you close or reload this page. They are kept only in this tab.</p><div id="reels"></div></section></div>
-    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording. Self-reported results have not been checked.</p><p class="note" data-t>Ranked by the first 50 games, which every agent has played. The 3D games are new, and their points stand in a column of their own.</p><div class="tbl" id="ranks"></div></section>
+    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording. Self-reported results have not been checked.</p><p class="note" data-t>Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.</p><div class="tbl" id="ranks"></div></section>
     <section class="part"><h2 data-t>65 games: five abilities and 3D worlds</h2><p class="note" data-t>Click any game to practice it. Practice is not scored. With Record video on, every practice game is recorded. The full test records five.</p><div id="groups"></div></section>
     <footer></footer>
   </div>
@@ -1605,7 +1605,7 @@ footer { height: 70px; }
     " $1 minutes each.": "每款限时 $1 分钟。",
     "3D Worlds": "3D 世界", "Real depth, moving cameras and goals that hide behind things.": "真实的纵深、会动的镜头，目标还会被挡住。", " $1 minutes each, 5 for the two board games.": "每款限时 $1 分钟，两款棋类 5 分钟。",
     "Sound on": "声音：开", "Sound off": "声音：关", "This browser cannot draw 3D (no WebGL 2). Click Give up twice to go on.": "这个浏览器画不了 3D（没有 WebGL 2）。点两次「放弃这款」继续。",
-    "First 50": "前 50 款", "3D games": "3D 游戏", "Not tested": "还没测", "Ranked by the first 50 games, which every agent has played. The 3D games are new, and their points stand in a column of their own.": "按所有智能体都打过的前 50 款排名。3D 游戏是新加的，得分单独列一栏。",
+    "Total": "总分", "First 50": "前 50 款", "3D games": "3D 游戏", "Not tested": "还没测", "Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.": "按 65 款游戏的总分排名，满分 130。前 50 款和 15 款 3D 游戏的得分各列一栏。",
     " $1 minutes each, 10 for the jigsaw.": "每款限时 $1 分钟，拼图 10 分钟。",
     "$1 games": "$1 款",
     "For example: model + framework": "例如：某某模型 + 某某框架",
@@ -2789,12 +2789,12 @@ return stage;
   var store = window.artifactData && window.artifactData.collection ? window.artifactData.collection("scores") : null, local = [], mine = null, KEEP = "game-bench-runs", REPO = "https://github.com/waple0820/skydive-game-bench", OWNER = "waple0820"; // OWNER: whose results are official
   try { local = JSON.parse(localStorage.getItem(KEEP)) || []; } catch (_) { /* no storage here */ }
   function keep(v) { local.push(v); try { localStorage.setItem(KEEP, JSON.stringify(local)); } catch (_) { /* lasts until the page is closed */ } return v; }
-  // The 3D games came later: results from before them have 50 games. Every row is ranked by the first 50; the 3D points stand beside them.
+  // Rows are ranked by the total. The first 50 games and the 3D games also have a column each; results from before the 3D games only have the first.
   function part(v, three) { var a = v.levels.filter(function (q) { return (GROUPS[5].games.indexOf(eng(q.game)) >= 0) === three; }); return a.some(function (q) { return q.state !== "none"; }) ? Math.round(a.reduce(function (n, q) { return n + points(q); }, 0) * 10) / 10 : null; }
   function same(a, b) { return a.score === b.score && a.steps === b.steps && a.seconds === b.seconds; }
   function board(a) { // every row once, best first
     var top = REVIEWED.map(function (f) { return Object.assign({ name: f.name, info: f }, f.run); });
-    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return (part(q, false) || 0) - (part(p, false) || 0) || (part(q, true) || 0) - (part(p, true) || 0) || p.seconds - q.seconds || p.steps - q.steps; });
+    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return q.score - p.score || p.seconds - q.seconds || p.steps - q.steps; });
   }
   function own(v) { return !!v.own || !!mine && v.name === mine.name && same(v, mine); }
   function why(e) { return (e && (e.code || e.message)) || T("unknown error"); }
@@ -2806,10 +2806,10 @@ return stage;
     var b = $("ranks"); b.textContent = ""; b.appendChild(el("p", "note", T("Loading results…")));
     all().then(function (a) { return [a]; }, function (e) { return [local, e]; }).then(function (got) { // without the store the reviewed results still show
       var a = board(got[0]); b.textContent = ""; if (got[1]) b.appendChild(el("p", "no", F("The results people sent in could not be loaded ($1). Reload the page to try again.", why(got[1])))); if (!a.length) { b.appendChild(el("p", "note", T("No results yet. The first one submitted will appear here."))); return; }
-      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "First 50", "", "3D games", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7, 8]));
+      if (mine) { var at = a.findIndex(own); if (at >= 0) $("msg").textContent = F("Result submitted. You are number $1 on the leaderboard. The test is complete.", at + 1); } var t = el("table"); t.appendChild(rowOf("th", ["Rank", "Agent", "Total", "", "First 50", "3D games", "Passed", "Total time", "Total steps", "Misses", ""].map(T), [2, 4, 5, 6, 7, 8, 9]));
       a.slice(0, 200).forEach(function (v, i) {
-        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); var old = part(v, false), deep = part(v, true); bt.appendChild(bar((old || 0) / 100, "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", old === null ? "–" : old.toFixed(1)), bt, el("td", deep === null ? "r na" : "r big", deep === null ? T("Not tested") : deep.toFixed(1) + " / " + GROUPS[5].games.length * 2), v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7, 8]));
-        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 10; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
+        var td = el("td", "r"), m = el("button", "more", T("Details")), bt = el("td", "wide"); var old = part(v, false), deep = part(v, true); bt.appendChild(bar(v.score / (LV.length * 2), "#ffc21f")); m.type = "button"; td.appendChild(m); var nm = el("td", "nm", v.name), row; if (own(v) && !v.info) nm.appendChild(el("span", "tag me", T("Your result"))); nm.appendChild(!v.info ? el("span", "tag", T("Self-reported")) : v.info.submitter === OWNER ? el("span", "tag top", T("Official")) : el("span", "tag seen", T("Verified"))); row = t.appendChild(rowOf("td", [i + 1, nm, el("td", "r big", v.score.toFixed(1)), bt, el("td", old === null ? "r na" : "r", old === null ? T("Not tested") : old.toFixed(1)), el("td", deep === null ? "r na" : "r", deep === null ? T("Not tested") : deep.toFixed(1)), v.passed + " / " + v.levels.length, took(v.seconds), v.steps, v.miss, td], [2, 4, 5, 6, 7, 8, 9]));
+        var r = el("tr"), c = el("td"), d = el("div", "det"); r.hidden = true; c.colSpan = 11; if (own(v)) { row.id = "mine"; if (!v.info) row.className = "mine"; } if (v.info) c.appendChild(about(v.info)); c.appendChild(skills(v.levels)); v.levels.forEach(function (q, n) { var x = el("span"); x.appendChild(el("span", STATE[q.state][0], n + 1 + " " + T(eng(q.game)))); x.appendChild(document.createTextNode(q.state === "pass" ? F("$1, $2 steps", took(q.sec), q.steps) : ended(q))); d.appendChild(x); }); c.appendChild(d); r.appendChild(c); t.appendChild(r);
         m.addEventListener("click", function () { r.hidden = !r.hidden; m.textContent = T(r.hidden ? "Details" : "Hide"); });
       }); b.appendChild(t);
     });
