@@ -47,6 +47,7 @@ MODELS = {"Skydive": ("", "built-in model"), "Glide": ("gpt-realtime-2.1", "buil
           "Freefall": ("gpt-6-luna", "project default"), "Open Skydive": ("gpt-6-luna", "project default"), "DeskDive": ("deepseek-v4.1-flash-1214", "our default"), "MiniSkydive": ("deepseek-v4.1-flash-1214", "our default")}
 ZH = {"built-in model": "产品自带模型", "built in": "产品自带", "project default": "项目默认", "our default": "我们的默认模型"}
 SOON = ()  # shown before they have a result
+MOST = 130  # points for passing all 65 games
 FONT = "ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Segoe UI',system-ui,sans-serif"
 esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
@@ -70,18 +71,18 @@ def agent(d):
 
 def chart():
     """The leaderboard: one bar per result."""
-    rows, top, step = results(), 34, 78
-    h = top * 2 + step * len(rows) - 14
-    out = f'<rect width="1000" height="{h}" rx="22" fill="#111742"/>'
+    rows, top, step = results(), 62, 78
+    h = top + 34 + step * len(rows) - 14
+    out = f'<rect width="1000" height="{h}" rx="22" fill="#111742"/>' + words(964, 40, 16, "#aeb7e6", f"points out of {MOST}", 600, "end")
     for i, d in enumerate(rows):
         y, r = top + i * step, d["run"]
-        w = r["score"] and max(10, round(520 * r["score"] / 100))
+        w = r["score"] and max(10, round(520 * r["score"] / MOST))
         out += words(36, y + 29, 25, "#fff", agent(d), 800) + words(36, y + 53, 16, "#aeb7e6", d["name"].partition("(")[2].rstrip(")") or "ChatGPT desktop app", 500)
         out += f'<rect x="270" y="{y + 8}" width="520" height="44" rx="10" fill="#1f2860"/><rect x="270" y="{y + 8}" width="{w}" height="44" rx="10" fill="{"#ffc21f" if i == 0 else "#5b7cff"}"/>'
         inside = w > 250
         out += words(270 + w + (-16 if inside else 14), y + 36, 17, "#2a1b00" if inside and i == 0 else "#fff" if inside else "#aeb7e6", f"{r['passed']} of {len(r['levels'])} games passed", 600, "end" if inside else "start")
-        out += words(964, y + 41, 32, "#fff", f"{r['score']:.1f}%", 800, "end")
-    return svg(1000, h, out, "Leaderboard: " + ", ".join(f"{d['name']} {d['run']['score']:.1f}%" for d in rows))
+        out += words(964, y + 41, 32, "#fff", f"{r['score']:.1f}", 800, "end")
+    return svg(1000, h, out, f"Leaderboard, points out of {MOST}: " + ", ".join(f"{d['name']} {d['run']['score']:.1f}" for d in rows))
 
 
 def card(name, sides):
@@ -125,7 +126,7 @@ def videos():
 
 def board():
     (ROOT / "docs/leaderboard.svg").write_text(chart(), encoding="utf-8")
-    alt = "; ".join(f"{d['name']} {d['run']['score']:.1f}%" for d in results())
+    alt = f"Points out of {MOST}: " + "; ".join(f"{d['name']} {d['run']['score']:.1f}" for d in results())
     return f'<p align="center"><a href="https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P"><img src="docs/leaderboard.svg" width="98%" alt="{alt}"></a></p>'
 
 
