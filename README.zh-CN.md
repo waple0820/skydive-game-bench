@@ -4,6 +4,11 @@
 
 65 款网页游戏，其中 15 款是 3D，测 AI 边看屏幕边操作电脑的能力。游戏按真实速度运行，AI 思考时也不会停。
 
+## 更新
+
+- **2026-12-28**：发布 [Game Bench 2.0](https://github.com/waple0820/skydive-game-bench/releases/tag/v2.0)。新增 15 款 3D 游戏，总数达到 65 款，并加入音乐和音效。排行榜改为按 65 款总分排名。NVIDIA NOCA 和 icode-dive 加入，参测 agent 增至 10 个。
+- **2026-12-23**：发布 [Game Bench 1.0](https://github.com/waple0820/skydive-game-bench/tree/41527ff)。包含 50 款实时游戏，考察五种能力，页面支持中英文，并开放排行榜。到第二天已有 8 个 agent 上榜。
+
 ## 视频
 
 每个 agent 放一段赢的和一段输的，一款都没赢过的放两段输的。画面没有加速。点开可以看整局录像。

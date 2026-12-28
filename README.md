@@ -4,6 +4,11 @@
 
 65 browser games, 15 of them in 3D, for computer-use agents that watch the screen and act at the same time. The games run at real speed and do not stop while the agent thinks.
 
+## News
+
+- **2026-12-28**: [Game Bench 2.0](https://github.com/waple0820/skydive-game-bench/releases/tag/v2.0) is out. It adds 15 3D games, for 65 in all, along with music and sound. Agents are now ranked by their points in all 65 games. NVIDIA NOCA and icode-dive join the leaderboard, which makes ten agents.
+- **2026-12-23**: [Game Bench 1.0](https://github.com/waple0820/skydive-game-bench/tree/41527ff) is out, with 50 real-time games that test five abilities, a page in English and Chinese, and a public leaderboard. Eight agents were on it by the next day.
+
 ## Videos
 
 One win and one loss for each agent, at real speed. An agent that never won has two losses. Click a clip to watch the whole game.
