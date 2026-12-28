@@ -155,9 +155,11 @@
   // Rows are ranked by the total. The first 50 games and the 3D games also have a column each; results from before the 3D games only have the first.
   function part(v, three) { var a = v.levels.filter(function (q) { return (GROUPS[5].games.indexOf(eng(q.game)) >= 0) === three; }); return a.length ? Math.round(a.reduce(function (n, q) { return n + points(q); }, 0) * 10) / 10 : null; }
   function same(a, b) { return a.score === b.score && a.steps === b.steps && a.seconds === b.seconds; }
+  // A record sent in before the 3D games came is the beginning of the reviewed result that has them.
+  function begins(q, v) { return v.levels.length < q.levels.length && v.levels.every(function (l, i) { return l.sec === q.levels[i].sec && l.steps === q.levels[i].steps; }); }
   function board(a) { // every row once, best first
     var top = REVIEWED.map(function (f) { return Object.assign({ name: f.name, info: f }, f.run); });
-    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return q.score - p.score || p.seconds - q.seconds || p.steps - q.steps; });
+    return top.concat(a.filter(function (v) { return !top.some(function (q) { if (!same(q, v) && !begins(q, v)) return false; q.own = q.own || v.own; return true; }); })).sort(function (p, q) { return q.score - p.score || p.seconds - q.seconds || p.steps - q.steps; });
   }
   function own(v) { return !!v.own || !!mine && v.name === mine.name && same(v, mine); }
   function why(e) { return (e && (e.code || e.message)) || T("unknown error"); }
