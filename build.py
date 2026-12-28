@@ -41,10 +41,11 @@ def without_results(s):
 # GitHub allows no styling, so the cards and the chart are SVG files in docs/cards and docs/leaderboard.svg.
 LINKS = {"Skydive": "https://openai.com/index/meet-skydive/", "Glide": "https://github.com/lexmount/glide", "Freefall": "https://github.com/walidboulanouar/freefall", "MiniSkydive": "https://github.com/MiG-NJU/MiniSkydive", "DeskDive": "https://github.com/lymvista/DeskDive",
          "Open Skydive": "https://github.com/Anil-matcha/open-skydive", "NanoSkydive": "https://github.com/TianyuCodings/NanoSkydive",
-         "Opensky": "https://github.com/saadkamal/opensky"}
+         "Opensky": "https://github.com/saadkamal/opensky", "NOCA": "https://github.com/NVIDIA/NOCA", "icode-dive": "https://github.com/icodehq/icode-dive"}
 # The model each agent uses, and whose choice it was: built in, the project's own default, or ours where the project names none.
 MODELS = {"Skydive": ("", "built-in model"), "Glide": ("gpt-realtime-2.1", "built in"), "NanoSkydive": ("gpt-6.1-terra", "project default"), "Opensky": ("gpt-6.1-terra", "project default"),
-          "Freefall": ("gpt-6-luna", "project default"), "Open Skydive": ("gpt-6-luna", "project default"), "DeskDive": ("deepseek-v4.1-flash-1214", "our default"), "MiniSkydive": ("deepseek-v4.1-flash-1214", "our default")}
+          "Freefall": ("gpt-6-luna", "project default"), "Open Skydive": ("gpt-6-luna", "project default"), "DeskDive": ("deepseek-v4.1-flash-1214", "our default"), "MiniSkydive": ("deepseek-v4.1-flash-1214", "our default"),
+          "NOCA": ("deepseek-v4.1-flash-1214", "our default"), "icode-dive": ("deepseek-v4.1-flash-1214", "our default")}
 ZH = {"built-in model": "产品自带模型", "built in": "产品自带", "project default": "项目默认", "our default": "我们的默认模型"}
 SOON = ()  # shown before they have a result
 MOST = 130  # points for passing all 65 games
