@@ -264,7 +264,7 @@
     " $1 minutes each.": "每款限时 $1 分钟。",
     "3D Worlds": "3D 世界", "Real depth, moving cameras and goals that hide behind things.": "真实的纵深、会动的镜头，目标还会被挡住。", " $1 minutes each, 5 for the two board games.": "每款限时 $1 分钟，两款棋类 5 分钟。",
     "Sound on": "声音：开", "Sound off": "声音：关", "This browser cannot draw 3D (no WebGL 2). Click Give up twice to go on.": "这个浏览器画不了 3D（没有 WebGL 2）。点两次「放弃这款」继续。",
-    "Total": "总分", "First 50": "前 50 款", "3D games": "3D 游戏", "Not tested": "还没测", "Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.": "按 65 款游戏的总分排名，满分 130。前 50 款和 15 款 3D 游戏的得分各列一栏。",
+    "Total": "总分", "First 50": "前 50 款", "3D games": "3D 游戏", "Coming soon": "即将公布", "Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.": "按 65 款游戏的总分排名，满分 130。前 50 款和 15 款 3D 游戏的得分各列一栏。",
     " $1 minutes each, 10 for the jigsaw.": "每款限时 $1 分钟，拼图 10 分钟。",
     "$1 games": "$1 款",
     "For example: model + framework": "例如：某某模型 + 某某框架",
