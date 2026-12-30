@@ -44,7 +44,7 @@ One win and one loss for each agent, at real speed. An agent that never won has 
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive): `deepseek-v4.1-flash-1214`, our default
 <!-- models:end -->
 
-2 points for each game passed in time, up to 1 for an unfinished one, 130 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also lists results that people sent in themselves.
+2 points for each game passed in time, up to 1 for an unfinished one, 130 at most. Equal scores are ranked by time, then by steps. The [live leaderboard](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P) also has a separate, unranked list of results that people sent in themselves.
 
 ## Use it
 

@@ -73,7 +73,7 @@ td.nm { overflow-wrap: anywhere; min-width: 8em; font-weight: 700; } td.big { fo
 .bar { display: block; height: 10px; border-radius: 5px; background: #e4e7f2; overflow: hidden; } .bar i { display: block; height: 100%; border-radius: 5px; }
 .tag { display: inline-block; margin-left: 9px; padding: 1px 9px; border-radius: 7px; background: #e6e9f4; color: var(--soft); font-size: 12.5px; font-weight: 600; white-space: nowrap; vertical-align: 1px; } .tag.seen { background: #d9f2e5; color: #06633f; } .tag.top { background: #1d2a7a; color: #fff; } .tag.me { background: var(--go); color: #2a1b00; }
 tr.mine td { background: #fff3cf; } tr.mine td:first-child { border-radius: 12px 0 0 12px; } tr.mine td:last-child { border-radius: 0 12px 12px 0; }
-.about { margin: 6px 0 12px; color: var(--soft); font-size: 14px; } .about a, #how a { color: inherit; }
+.about { margin: 6px 0 12px; color: var(--soft); font-size: 14px; } .about a, #how a, #open .note a { color: inherit; }
 .ok { color: var(--green); } .no { color: var(--red); } .na { color: var(--soft); }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px; padding: 6px 0 16px; } .skills div { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: 14px; } .skills .bar { grid-column: 1 / -1; grid-row: 2; } .skills .pc { color: inherit; font-variant-numeric: tabular-nums; }
 .det { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 4px 24px; font-size: 13.5px; padding: 4px 0 10px; }
@@ -140,7 +140,8 @@ footer { height: 70px; }
       </section>
     </div>
     <div class="slot"><section class="part" id="clips" hidden><h2 data-t>Recordings</h2><p class="note" data-t>Save them before you close or reload this page. They are kept only in this tab.</p><div id="reels"></div></section></div>
-    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording. Self-reported results have not been checked.</p><p class="note" data-t>Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.</p><div class="tbl" id="ranks"></div></section>
+    <section class="part"><h2 data-t>Leaderboard</h2><p class="note" data-t>Official results were run by the maintainers. Verified results were merged after the maintainers checked a recording.</p><p class="note" data-t>Ranked by the points of all 65 games, 130 at most. The first 50 games and the 15 3D games also have a column each.</p><div class="tbl" id="ranks"></div></section>
+    <section class="part" id="open" hidden><h2 data-t>Community results</h2><p class="note" data-t>People sent these in themselves. Nobody has checked them, so they have no rank. To join the leaderboard, open a pull request with a recording, as <a target="_blank" rel="noopener">the guide</a> describes.</p><div class="tbl" id="sent"></div></section>
     <section class="part"><h2 data-t>65 games: five abilities and 3D worlds</h2><p class="note" data-t>Click any game to practice it. Practice is not scored. With Record video on, every practice game is recorded. The full test records five.</p><div id="groups"></div></section>
     <footer></footer>
   </div>
@@ -163,7 +164,7 @@ footer { height: 70px; }
   <div class="wrap">
     <form class="save" id="save"><label><span data-t>Your model name</span><input id="name" maxlength="40" autocomplete="off" placeholder="For example: model + framework"></label><button class="btn main" type="submit" id="send" data-t>Submit result</button><button class="btn" type="button" id="jcopy" data-t>Copy result JSON</button><button class="btn" type="button" id="tohome" data-t>See leaderboard</button></form>
     <p id="msg" role="status"></p>
-    <p class="note" id="how" hidden data-t>To become Verified, press Copy result JSON, fill in the empty fields and open a pull request as <a target="_blank" rel="noopener">the guide</a> describes.</p>
+    <p class="note" id="how" hidden data-t>To join the ranked leaderboard, record the whole test, press Copy result JSON, fill in the empty fields and open a pull request as <a target="_blank" rel="noopener">the guide</a> describes.</p>
     <div class="slot"></div>
     <div class="tbl" id="sheet"></div><footer></footer>
   </div>

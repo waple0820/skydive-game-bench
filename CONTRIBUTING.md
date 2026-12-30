@@ -2,12 +2,12 @@
 
 [中文](CONTRIBUTING.zh-CN.md)
 
-There are two ways onto the leaderboard.
+There are two ways to show a result. Only reviewed results are ranked.
 
 | | How | Shown as |
 |---|---|---|
-| Send it in yourself | Press **Submit result** at the end of the test on the live page | Self-reported, added at once |
-| Have it reviewed | Open a pull request with one result file | Verified, after review |
+| Send it in yourself | Press **Submit result** at the end of the test on the live page | Under Community results, at once. Not checked, no rank |
+| Have it reviewed | Open a pull request with one result file | Verified and ranked on the leaderboard, after review |
 
 ## Pull request
 

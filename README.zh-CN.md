@@ -44,7 +44,7 @@
 - [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)：`deepseek-v4.1-flash-1214`，我们的默认模型
 <!-- models:end -->
 
-限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 130。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)还包括大家自己提交的成绩。
+限时内通关一款得 2 分，没通关按进度最多得 1 分，满分 130。总分相同比用时，再比步数。[线上排行榜](https://yours.lexmount.com/artifact-site/s/ALJn_HAWlm4P)下面另有一块「社区自测」，放大家自己提交的成绩，不排名次。
 
 ## 怎么用
 
