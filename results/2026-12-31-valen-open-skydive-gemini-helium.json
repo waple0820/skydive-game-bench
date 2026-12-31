@@ -1,0 +1,542 @@
+{
+  "format": 1,
+  "name": "Valen Open Skydive (gemini-helium)",
+  "agent": "Open Skydive (Valen-Team/open-skydive)",
+  "model": "gemini-helium",
+  "version": "0.7.0",
+  "date": "2026-12-31",
+  "setup": "Playwright Chrome (1280x800) on macOS arm64. Open Skydive v0.7.0 visual runner (tools/visual/runner.mjs) with gemini-helium (MINIMAL thinking), screenshot-only observation and Playwright mouse/keyboard input. Standard prompt from runners/desktop/run.sh.",
+  "evidence": "https://huggingface.co/datasets/Valen-Team/Open-Skydive-Benchmarks/resolve/main/skydive-game-bench/2026-12-31-valen-open-skydive-gemini-helium.webm",
+  "submitter": "Liuziyu77",
+  "notes": "One continuous run (seed 1, all 65 games, 3034 model calls, median latency 3.47s). Two transient errors during games 2 and 5 triggered automatic runner restarts without reloading the page; the agent completed game 65 and submitted on the results page.",
+  "run": {
+    "seed": 1,
+    "score": 35.4,
+    "passed": 14,
+    "seconds": 13256.9,
+    "steps": 5238,
+    "miss": 1771,
+    "levels": [
+      {
+        "game": "Mole Patrol",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 37,
+        "miss": 169,
+        "far": 0
+      },
+      {
+        "game": "Fruit Slicer",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 40,
+        "miss": 146,
+        "far": 0
+      },
+      {
+        "game": "Falling Notes",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 10,
+        "miss": 340,
+        "far": 0
+      },
+      {
+        "game": "Road Crossing",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 46,
+        "miss": 29,
+        "far": 0
+      },
+      {
+        "game": "Dusk Runner",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 48,
+        "miss": 82,
+        "far": 0.03
+      },
+      {
+        "game": "Canyon Glider",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 46,
+        "miss": 34,
+        "far": 0
+      },
+      {
+        "game": "Star Dodge",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 47,
+        "miss": 32,
+        "far": 0.1
+      },
+      {
+        "game": "Space Squadron",
+        "state": "pass",
+        "sec": 164.6,
+        "steps": 38,
+        "miss": 10,
+        "far": 1
+      },
+      {
+        "game": "Big Fish, Small Fish",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 40,
+        "miss": 25,
+        "far": 0
+      },
+      {
+        "game": "Knife Wheel",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 50,
+        "miss": 19,
+        "far": 0.33
+      },
+      {
+        "game": "Snake",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 42,
+        "miss": 35,
+        "far": 0
+      },
+      {
+        "game": "Brick Breaker",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 63,
+        "miss": 20,
+        "far": 0
+      },
+      {
+        "game": "Table Tennis",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 44,
+        "miss": 46,
+        "far": 0.4
+      },
+      {
+        "game": "Slalom",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 120,
+        "miss": 94,
+        "far": 0.08
+      },
+      {
+        "game": "Race Track",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 71,
+        "miss": 39,
+        "far": 0
+      },
+      {
+        "game": "Platform Dash",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 161,
+        "miss": 24,
+        "far": 0.07
+      },
+      {
+        "game": "Sky Hopper",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 120,
+        "miss": 7,
+        "far": 0.43
+      },
+      {
+        "game": "Marble Maze",
+        "state": "pass",
+        "sec": 175.9,
+        "steps": 142,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Moon Landing",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 144,
+        "miss": 42,
+        "far": 0
+      },
+      {
+        "game": "Meteor Belt",
+        "state": "timeout",
+        "sec": 180,
+        "steps": 171,
+        "miss": 10,
+        "far": 0.4
+      },
+      {
+        "game": "Traffic Control",
+        "state": "pass",
+        "sec": 85.5,
+        "steps": 27,
+        "miss": 7,
+        "far": 1
+      },
+      {
+        "game": "Train Switch",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 54,
+        "miss": 46,
+        "far": 0
+      },
+      {
+        "game": "Control Tower",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 50,
+        "miss": 14,
+        "far": 0
+      },
+      {
+        "game": "Tower Defense",
+        "state": "pass",
+        "sec": 144,
+        "steps": 18,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Tank Battle",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 165,
+        "miss": 73,
+        "far": 0
+      },
+      {
+        "game": "Bomb Hunter",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 172,
+        "miss": 14,
+        "far": 0.2
+      },
+      {
+        "game": "Maze Heist",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 86,
+        "miss": 37,
+        "far": 0.08
+      },
+      {
+        "game": "Block Drop",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 183,
+        "miss": 3,
+        "far": 0.63
+      },
+      {
+        "game": "Gem Match",
+        "state": "pass",
+        "sec": 271.9,
+        "steps": 70,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Box Pusher",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 200,
+        "miss": 0,
+        "far": 0
+      },
+      {
+        "game": "Five in a Row",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 31,
+        "miss": 3,
+        "far": 0
+      },
+      {
+        "game": "Four in a Row",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 33,
+        "miss": 4,
+        "far": 0
+      },
+      {
+        "game": "Free Cell Seven",
+        "state": "pass",
+        "sec": 168.7,
+        "steps": 94,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Pair Link",
+        "state": "pass",
+        "sec": 235.6,
+        "steps": 102,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Car Escape",
+        "state": "pass",
+        "sec": 72,
+        "steps": 11,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Number Merge",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 109,
+        "miss": 0,
+        "far": 0.71
+      },
+      {
+        "game": "Tactics",
+        "state": "pass",
+        "sec": 157.4,
+        "steps": 42,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Dark Maze",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 102,
+        "miss": 0,
+        "far": 0.25
+      },
+      {
+        "game": "Dungeon Crawl",
+        "state": "pass",
+        "sec": 167.2,
+        "steps": 105,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Trade Route",
+        "state": "pass",
+        "sec": 93.8,
+        "steps": 31,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Tower Stack",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 27,
+        "miss": 15,
+        "far": 0
+      },
+      {
+        "game": "Mini Golf",
+        "state": "pass",
+        "sec": 76.1,
+        "steps": 19,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Pool",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 41,
+        "miss": 2,
+        "far": 0.5
+      },
+      {
+        "game": "Bowling",
+        "state": "pass",
+        "sec": 44,
+        "steps": 6,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Catapult",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 56,
+        "miss": 0,
+        "far": 0.8
+      },
+      {
+        "game": "Bubble Shooter",
+        "state": "pass",
+        "sec": 235.5,
+        "steps": 55,
+        "miss": 0,
+        "far": 1
+      },
+      {
+        "game": "Missile Defense",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 59,
+        "miss": 138,
+        "far": 0.05
+      },
+      {
+        "game": "Parking",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 190,
+        "miss": 14,
+        "far": 0
+      },
+      {
+        "game": "Typing Defense",
+        "state": "giveup",
+        "sec": 51.3,
+        "steps": 1,
+        "miss": 18,
+        "far": 0
+      },
+      {
+        "game": "100-Piece Jigsaw",
+        "state": "timeout",
+        "sec": 600,
+        "steps": 116,
+        "miss": 0,
+        "far": 0.23
+      },
+      {
+        "game": "Coast Race",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 267,
+        "miss": 14,
+        "far": 0.03
+      },
+      {
+        "game": "Paper Plane",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 73,
+        "miss": 39,
+        "far": 0.25
+      },
+      {
+        "game": "Rail Runner",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 69,
+        "miss": 38,
+        "far": 0.09
+      },
+      {
+        "game": "Sky Marble",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 147,
+        "miss": 6,
+        "far": 0.25
+      },
+      {
+        "game": "Lunar Hop",
+        "state": "giveup",
+        "sec": 36.7,
+        "steps": 29,
+        "miss": 0,
+        "far": 0
+      },
+      {
+        "game": "Drone Delivery",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 97,
+        "miss": 4,
+        "far": 0.2
+      },
+      {
+        "game": "Forklift",
+        "state": "giveup",
+        "sec": 61.4,
+        "steps": 44,
+        "miss": 0,
+        "far": 0
+      },
+      {
+        "game": "Claw Machine",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 235,
+        "miss": 12,
+        "far": 0
+      },
+      {
+        "game": "Free Kick",
+        "state": "giveup",
+        "sec": 35.3,
+        "steps": 13,
+        "miss": 2,
+        "far": 0
+      },
+      {
+        "game": "Fruit Storm",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 50,
+        "miss": 21,
+        "far": 0.05
+      },
+      {
+        "game": "City Shield",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 51,
+        "miss": 20,
+        "far": 0.32
+      },
+      {
+        "game": "Air Hockey",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 66,
+        "miss": 12,
+        "far": 0.2
+      },
+      {
+        "game": "Crystal Maze",
+        "state": "timeout",
+        "sec": 240,
+        "steps": 124,
+        "miss": 1,
+        "far": 0.2
+      },
+      {
+        "game": "Block Well",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 176,
+        "miss": 7,
+        "far": 0
+      },
+      {
+        "game": "Bead Towers",
+        "state": "timeout",
+        "sec": 300,
+        "steps": 62,
+        "miss": 4,
+        "far": 0.47
+      }
+    ]
+  }
+}
